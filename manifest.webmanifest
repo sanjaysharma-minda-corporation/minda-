@@ -1,0 +1,17 @@
+{
+  "name": "Spark Minda | MCL Noida — Transformation Journey",
+  "short_name": "MCL Noida PPT",
+  "description": "Spark Minda MCL Noida Journey & Transformation Presentation",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#072f52",
+  "theme_color": "#072f52",
+  "icons": [
+    {
+      "src": "assets/images/spark-minda-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
