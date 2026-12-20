@@ -6,7 +6,7 @@ Static slideshow package for GitHub Pages. The HTML, CSS and JavaScript stay tog
 
 - `index.html` — webpage, styling and slideshow code
 - `assets/images/` — original photos and Spark Minda logo
-- `assets/audio/narration.wav` — narration audio
+- `assets/audio/narration.mp3` — narration audio
 - `data/slides.json` — slide text/timings, image paths and image metadata
 - `.nojekyll` — GitHub Pages marker
 

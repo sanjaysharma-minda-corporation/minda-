@@ -546,9 +546,9 @@ body.captions-off .narration{display:none}
   min-height:0;
   border-radius:var(--radius);
   overflow:hidden;
-  background:#0a2540;
-  border:1px solid #cfdceb;
-  box-shadow:0 10px 28px #0a2d4d1a;
+  background:#eaf2f9;
+  border:1px solid #d2e1ee;
+  box-shadow:0 8px 24px #0a2d4d14;
   cursor:zoom-in;
   display:block;
 }
@@ -557,17 +557,135 @@ body.captions-off .narration{display:none}
   inset:-18px;
   background-size:cover;
   background-position:center;
-  filter:blur(22px) brightness(.9) saturate(1.15);
-  opacity:.55;
-  transform:scale(1.1);
+  filter:blur(24px) brightness(1.06) saturate(1.12);
+  opacity:.34;
+  transform:scale(1.12);
   pointer-events:none;
 }
 .photo.contain.light-bg{
-  background:#eaf2f9;
+  background:#f4f8fc;
 }
 .photo.contain.light-bg .photo-ambient{
-  opacity:.24;
-  filter:blur(26px) brightness(1.08) saturate(1.1);
+  opacity:.18;
+  filter:blur(28px) brightness(1.12) saturate(1.05);
+}
+
+/* =========================================================
+   CINEMA RAIL — Full-height smooth scrolling photo gallery!
+   Every photo keeps its TRUE natural aspect ratio at 100% height:
+   ZERO dark bars, ZERO cropping, MASSIVE readable photos!
+   ========================================================= */
+.cinema-rail{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  border-radius:var(--radius);
+  background:transparent;
+}
+.cinema-rail::before,.cinema-rail::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  width:28px;
+  z-index:5;
+  pointer-events:none;
+}
+.cinema-rail::before{left:0;background:linear-gradient(90deg,#f5f9fd,transparent)}
+.cinema-rail::after{right:0;background:linear-gradient(270deg,#f5f9fd,transparent)}
+.cinema-track{
+  height:100%;
+  width:max-content;
+  display:flex;
+  align-items:stretch;
+  gap:12px;
+  padding:2px 4px;
+  animation:cinemaScroll var(--rail-speed,34s) linear infinite;
+  will-change:transform;
+}
+.cinema-rail:hover .cinema-track,
+.cinema-rail.paused .cinema-track,
+.slide:not(.active) .cinema-track{
+  animation-play-state:paused;
+}
+@keyframes cinemaScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.cinema-card{
+  position:relative;
+  height:100%;
+  width:auto;
+  aspect-ratio:var(--ratio,4/3);
+  flex:0 0 auto;
+  margin:0;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid #d2e1ee;
+  box-shadow:0 8px 22px #0a2d4d16;
+  cursor:zoom-in;
+}
+.cinema-card img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .45s ease;
+}
+.cinema-card.is-doc img{
+  object-fit:contain;
+  background:#ffffff;
+}
+.cinema-card:hover img{transform:scale(1.022)}
+.cinema-card .photo-caption{bottom:8px;left:8px;right:36px}
+.cinema-card .photo-zoom-hint{bottom:8px;right:8px}
+.rail-toggle-btn{
+  border:1px solid var(--line);
+  background:#eaf3fb;
+  color:var(--navy);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:99px;
+  cursor:pointer;
+}
+.rail-toggle-btn:hover{background:#d7e9f8}
+
+/* Intro live preload bar */
+.preload-wrap{
+  margin-top:clamp(10px,1.8vh,16px);
+  width:min(340px,100%);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.preload-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#a9d2f2;
+}
+.preload-meta.ready{color:#8df2b8}
+.preload-track{
+  height:5px;
+  border-radius:99px;
+  background:#ffffff24;
+  overflow:hidden;
+}
+.preload-fill{
+  height:100%;
+  width:0%;
+  border-radius:99px;
+  background:linear-gradient(90deg,#38a8f0,#7ef2c0);
+  transition:width .25s ease;
 }
 .photo img{
   position:relative;
@@ -898,6 +1016,440 @@ body.captions-off .narration{display:none}
   flex:1 1 auto;
   min-height:0;
 }
+
+/* Slide 4: Cat & Lion Shadow — Ashok Minda Ji's Quote */
+.quote-lion-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#051e35;
+  border:1px solid #2b4e6e;
+  box-shadow:0 16px 40px #04192c40;
+}
+.quote-lion-stage .bg-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% center;
+  cursor:zoom-in;
+}
+.quote-lion-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#031628e6 0%,#041d34c9 36%,#041d3448 60%,transparent 82%);
+}
+.quote-lion-copy{
+  position:relative;
+  z-index:2;
+  height:100%;
+  width:min(54%,640px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  padding:clamp(18px,3.2vw,52px);
+  color:#fff;
+  pointer-events:none;
+}
+.ql-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  padding:5px 12px;
+  border-radius:99px;
+  border:1px solid #e0ab4e66;
+  background:#d89b3c1f;
+  color:#ffd982;
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:850;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.ql-quote{
+  margin:0;
+  font-size:clamp(18px,2.35vw,34px);
+  line-height:1.24;
+  font-weight:750;
+  letter-spacing:-.02em;
+  color:#f6fbff;
+  text-shadow:0 4px 20px #00000066;
+}
+.ql-quote em{
+  font-style:normal;
+  color:#ffd470;
+  font-weight:900;
+}
+.ql-rule{
+  width:68px;
+  height:3px;
+  border-radius:9px;
+  background:linear-gradient(90deg,#e7b14c,#6bc4ff);
+}
+.ql-author strong{
+  display:block;
+  font-size:clamp(13px,1.25vw,18px);
+  letter-spacing:.02em;
+  color:#fff;
+}
+.ql-author span{
+  display:block;
+  font-size:clamp(10px,.85vw,12px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#b6d5ee;
+  margin-top:2px;
+}
+.ql-pillars{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:2px;
+}
+.ql-pillars span{
+  font-size:clamp(9px,.75vw,10.5px);
+  font-weight:750;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#e4f1fb;
+  padding:4px 9px;
+  border-radius:6px;
+  border:1px solid #ffffff2b;
+  background:#ffffff12;
+}
+
+/* Slide 5: Three Dedicated Teams */
+.teams-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.team-card{
+  position:relative;
+  display:grid;
+  grid-template-rows:1.65fr auto;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid var(--line);
+  box-shadow:0 10px 26px #06294a14;
+  min-height:0;
+}
+.team-card-media{
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+  background:#eaf2f9;
+}
+.team-card-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 26%;
+  display:block;
+  cursor:zoom-in;
+  transition:transform .5s ease;
+}
+.team-card-media:hover img{transform:scale(1.03)}
+.team-chip{
+  position:absolute;
+  left:10px;
+  top:10px;
+  padding:4px 10px;
+  border-radius:99px;
+  background:#05223de0;
+  backdrop-filter:blur(6px);
+  border:1px solid #6ec4ff66;
+  color:#8cd3ff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.team-card-body{
+  padding:clamp(11px,1.5vw,18px);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  background:linear-gradient(155deg,#06294a,#0a4576);
+  color:#fff;
+  position:relative;
+}
+.team-card-body::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#2da3f0,#ffd470);
+}
+.team-loc{
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:850;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#7dcbff;
+}
+.team-lines{
+  font-size:clamp(16px,1.75vw,25px);
+  line-height:1.08;
+  font-weight:900;
+  letter-spacing:-.025em;
+  color:#fff;
+}
+.team-leader{
+  margin-top:2px;
+  padding-top:7px;
+  border-top:1px solid #ffffff22;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.team-leader small{
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#ffd982;
+  font-weight:800;
+}
+.team-leader strong{
+  font-size:clamp(12px,1.15vw,16px);
+  color:#eef7ff;
+  font-weight:750;
+}
+
+/* Slide 14: Agni Poetry Slide */
+.poetry-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#041b33;
+  border:1px solid #2b4a66;
+  box-shadow:0 16px 42px #04192c45;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(18px,3.2vw,48px) clamp(20px,5vw,76px);
+  text-align:center;
+}
+.poetry-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center bottom;
+  opacity:.95;
+  pointer-events:none;
+}
+.poetry-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center,#041b3366 0%,#031426b3 100%);
+  pointer-events:none;
+}
+.poetry-inner{
+  position:relative;
+  z-index:2;
+  max-width:960px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(8px,1.6vh,16px);
+}
+.poetry-kicker{
+  font-size:clamp(9px,.82vw,11px);
+  font-weight:850;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:#ffd470;
+}
+.poetry-rule{
+  width:72px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ffd470,transparent);
+  margin:2px 0 6px;
+}
+.poetry-line{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  font-size:clamp(15px,2.05vw,29px);
+  line-height:1.32;
+  color:#dcebfa;
+  opacity:.86;
+  transition:opacity .55s ease,color .55s ease,transform .55s ease,text-shadow .55s ease;
+}
+.poetry-line.lead{
+  font-size:clamp(20px,2.65vw,38px);
+  font-weight:700;
+  font-style:normal;
+  letter-spacing:-.01em;
+}
+.poetry-line.lit{
+  opacity:1;
+  color:#ffffff;
+  transform:scale(1.015);
+  text-shadow:0 0 26px #ffd47055;
+}
+.poetry-line.lead.lit{
+  color:#ffe29a;
+}
+
+/* Slide 15: Determination & Recap (reuses closing-layout + 3 pillar badges) */
+.det-pillars{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+  position:relative;
+  z-index:1;
+}
+.det-pillars span{
+  padding:6px 12px;
+  border-radius:99px;
+  border:1px solid #ffffff30;
+  background:#ffffff14;
+  color:#e9f5ff;
+  font-size:clamp(9px,.8vw,11px);
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* Slide 16: Executive Exit / Finale Slide with Logo */
+.finale-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,2.2vh,22px);
+  padding:clamp(20px,4vw,52px);
+  text-align:center;
+  color:#fff;
+  background:
+    radial-gradient(circle at 50% 42%,#1163a455 0%,transparent 52%),
+    radial-gradient(circle at 18% 82%,#d89b3c24 0%,transparent 40%),
+    linear-gradient(155deg,#031628 0%,#06294a 52%,#094475 100%);
+  border:1px solid #2b4f71;
+  box-shadow:0 18px 46px #03152655;
+}
+.finale-stage::before{
+  content:"";
+  position:absolute;
+  width:min(72vw,680px);
+  height:min(72vw,680px);
+  border-radius:50%;
+  border:1px solid #ffffff16;
+  box-shadow:0 0 0 46px #ffffff06,0 0 0 92px #ffffff04;
+  pointer-events:none;
+}
+.finale-stage::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#0877c9,#ffd470,#38a8f0);
+}
+.finale-logo-box{
+  position:relative;
+  z-index:2;
+  padding:clamp(12px,2vh,20px) clamp(22px,3.6vw,42px);
+  border-radius:16px;
+  background:#ffffff;
+  box-shadow:0 20px 60px #00000050,0 0 0 1px #ffffff88;
+}
+.finale-logo-box img{
+  height:clamp(34px,6.2vh,64px);
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
+.finale-tagline{
+  position:relative;
+  z-index:2;
+  margin:0;
+  font-size:clamp(22px,3.8vw,54px);
+  line-height:1.02;
+  letter-spacing:-.04em;
+  font-weight:900;
+  color:#fff;
+}
+.finale-tagline span{
+  background:linear-gradient(90deg,#70c9ff,#ffe29a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.finale-thank{
+  position:relative;
+  z-index:2;
+  font-size:clamp(13px,1.5vw,21px);
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:#ffd982;
+}
+.finale-sub{
+  position:relative;
+  z-index:2;
+  font-size:clamp(10px,.9vw,12px);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#b6d5ee;
+  font-weight:700;
+}
+.finale-actions{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:6px;
+}
+.finale-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:clamp(9px,1.4vh,13px) clamp(15px,2vw,22px);
+  border-radius:10px;
+  border:1px solid #ffffff38;
+  background:#ffffff14;
+  color:#eef7ff;
+  font-size:clamp(11px,.9vw,13px);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.2s;
+}
+.finale-btn:hover{background:#ffffff28;transform:translateY(-1px)}
+.finale-btn.primary{
+  border-color:transparent;
+  background:linear-gradient(135deg,#0877c9,#2ba3f0);
+  box-shadow:0 12px 30px #00000040;
+}
+
+/* Hide redundant bottom narration bar on full-bleed self-contained slides */
+.slide.fullbleed-text .narration{display:none}
+.slide.fullbleed-text .slide-header{display:none}
 
 /* Slide 12: Closing */
 .closing-layout{
@@ -1308,6 +1860,39 @@ body.captions-off .narration{display:none}
   .ov-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .lb-media{padding:4px 44px}
   .lb-nav{width:34px;height:34px;font-size:20px}
+  .quote-lion-copy{width:62%;padding:14px 20px;gap:8px}
+  .ql-badge{font-size:8px;padding:3px 8px}
+  .ql-quote{font-size:15.5px;line-height:1.22}
+  .ql-author strong{font-size:11.5px}
+  .ql-author span{font-size:8.5px}
+  .ql-pillars{display:none}
+  .teams-grid{gap:7px}
+  .team-card{grid-template-rows:1.45fr auto}
+  .team-card-body{padding:6px 9px;gap:2px}
+  .cinema-track{gap:8px}
+  .cinema-rail::before,.cinema-rail::after{width:14px}
+  .preload-wrap{margin-top:8px;width:min(280px,100%)}
+  .preload-meta{font-size:9px}
+  .preload-track{height:4px}
+  .team-chip{font-size:8px;padding:2px 7px;top:6px;left:6px}
+  .team-loc{font-size:8px}
+  .team-lines{font-size:13.5px}
+  .team-leader{padding-top:4px}
+  .team-leader small{font-size:7.5px}
+  .team-leader strong{font-size:11px}
+  .poetry-stage{padding:14px 24px}
+  .poetry-inner{gap:6px}
+  .poetry-kicker{font-size:8px}
+  .poetry-rule{margin:0 0 2px}
+  .poetry-line{font-size:13.5px;line-height:1.25}
+  .poetry-line.lead{font-size:17px}
+  .finale-stage{gap:8px;padding:16px}
+  .finale-logo-box{padding:8px 18px;border-radius:11px}
+  .finale-logo-box img{height:30px}
+  .finale-tagline{font-size:24px}
+  .finale-thank{font-size:12px}
+  .finale-sub{font-size:8.5px}
+  .finale-btn{padding:7px 12px;font-size:10px}
 }
 
 /* Mirror compact rules for CSS-forced 90deg landscape (where media queries see portrait height!) */
@@ -1375,6 +1960,39 @@ body.force-landscape .intro-collage{gap:6px;padding:8px 8px 8px 2px}
 body.force-landscape .ov-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 body.force-landscape .lb-media{padding:4px 44px}
 body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
+body.force-landscape .quote-lion-copy{width:62%;padding:14px 20px;gap:8px}
+body.force-landscape .ql-badge{font-size:8px;padding:3px 8px}
+body.force-landscape .ql-quote{font-size:15.5px;line-height:1.22}
+body.force-landscape .ql-author strong{font-size:11.5px}
+body.force-landscape .ql-author span{font-size:8.5px}
+body.force-landscape .ql-pillars{display:none}
+body.force-landscape .teams-grid{gap:7px}
+body.force-landscape .team-card{grid-template-rows:1.45fr auto}
+body.force-landscape .team-card-body{padding:6px 9px;gap:2px}
+body.force-landscape .cinema-track{gap:8px}
+body.force-landscape .cinema-rail::before,body.force-landscape .cinema-rail::after{width:14px}
+body.force-landscape .preload-wrap{margin-top:8px;width:min(280px,100%)}
+body.force-landscape .preload-meta{font-size:9px}
+body.force-landscape .preload-track{height:4px}
+body.force-landscape .team-chip{font-size:8px;padding:2px 7px;top:6px;left:6px}
+body.force-landscape .team-loc{font-size:8px}
+body.force-landscape .team-lines{font-size:13.5px}
+body.force-landscape .team-leader{padding-top:4px}
+body.force-landscape .team-leader small{font-size:7.5px}
+body.force-landscape .team-leader strong{font-size:11px}
+body.force-landscape .poetry-stage{padding:14px 24px}
+body.force-landscape .poetry-inner{gap:6px}
+body.force-landscape .poetry-kicker{font-size:8px}
+body.force-landscape .poetry-rule{margin:0 0 2px}
+body.force-landscape .poetry-line{font-size:13.5px;line-height:1.25}
+body.force-landscape .poetry-line.lead{font-size:17px}
+body.force-landscape .finale-stage{gap:8px;padding:16px}
+body.force-landscape .finale-logo-box{padding:8px 18px;border-radius:11px}
+body.force-landscape .finale-logo-box img{height:30px}
+body.force-landscape .finale-tagline{font-size:24px}
+body.force-landscape .finale-thank{font-size:12px}
+body.force-landscape .finale-sub{font-size:8.5px}
+body.force-landscape .finale-btn{padding:7px 12px;font-size:10px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -1412,13 +2030,20 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
       <h1>Built back<br><span>stronger.</span></h1>
       <div class="intro-sub">Resilience · People · Manufacturing Excellence</div>
       <div class="intro-meta">
-        <span class="intro-pill">12 Slides</span>
+        <span class="intro-pill">16 Slides</span>
         <span class="intro-pill">38 External Awards</span>
-        <span class="intro-pill">Widescreen HD</span>
+        <span class="intro-pill">05:06 Narration</span>
       </div>
       <div class="intro-cta-row">
         <button class="start-btn" id="startBtn">▶ Play Presentation</button>
         <button class="intro-fs-btn" id="introFsBtn" title="Fullscreen Landscape">⛶ Fullscreen</button>
+      </div>
+      <div class="preload-wrap" id="preloadWrap">
+        <div class="preload-meta" id="preloadMeta">
+          <span id="preloadText">Preparing photos &amp; audio…</span>
+          <span id="preloadPct">0%</span>
+        </div>
+        <div class="preload-track"><div class="preload-fill" id="preloadFill"></div></div>
       </div>
     </div>
     <div class="intro-collage">
@@ -1443,9 +2068,9 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide" title="Previous slide">‹</button>
     <button class="ctrl-btn primary" id="playPause" aria-label="Pause or resume" title="Play / Pause (Space)">Ⅱ</button>
     <button class="ctrl-btn" id="nextBtn" aria-label="Next slide" title="Next slide">›</button>
-    <span id="slideLabel">01 / 12</span>
+    <span id="slideLabel">01 / 16</span>
     <div id="trackbar" title="Seek timeline"><div id="progress"></div></div>
-    <span id="timeLabel">00:00 / 02:21</span>
+    <span id="timeLabel">00:00 / 05:06</span>
     <button class="ctrl-btn text-pill active" id="ccBtn" title="Toggle captions for even larger photos">CC</button>
     <button class="ctrl-btn" id="ovBtn" title="Slide overview grid" aria-label="Slide overview">▦</button>
     <button class="ctrl-btn" id="fsBtn" title="Lock landscape fullscreen" aria-label="Fullscreen landscape">⛶</button>
@@ -1475,7 +2100,7 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
   </div>
 </div>
 
-<audio id="audio" preload="auto" src="assets/audio/narration.wav"></audio>
+<audio id="audio" preload="none" src="assets/audio/narration.mp3"></audio>
 
 <script>
 (async function () {
@@ -1505,6 +2130,131 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
   const lbCaption = document.getElementById('lbCaption');
   const lbCount = document.getElementById('lbCount');
   const lockNote = document.getElementById('lockNote');
+  const preloadFill = document.getElementById('preloadFill');
+  const preloadMeta = document.getElementById('preloadMeta');
+  const preloadText = document.getElementById('preloadText');
+  const preloadPct = document.getElementById('preloadPct');
+
+  /* ---------------------------------------------------------
+     EAGER PRELOADER: Audio Blob Cache + Decoded Image Cache
+     Starts immediately when link opens (before clicking Play!)
+     --------------------------------------------------------- */
+  const imgCache = new Map();
+  let audioBlobReady = false;
+  let audioBlobPromise = null;
+
+  function setPreloadUI(ratio, label, done = false) {
+    const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    if (preloadFill) preloadFill.style.width = pct + '%';
+    if (preloadPct) preloadPct.textContent = done ? '100%' : pct + '%';
+    if (preloadText) preloadText.textContent = label;
+    if (preloadMeta) preloadMeta.classList.toggle('ready', done);
+  }
+
+  function preloadAudioBlob(onProgress) {
+    if (audioBlobPromise) return audioBlobPromise;
+    audioBlobPromise = (async () => {
+      try {
+        const res = await fetch(deckData.audio || 'assets/audio/narration.mp3', { cache: 'force-cache' });
+        if (!res.ok || !res.body) return false;
+        const total = Number(res.headers.get('content-length')) || 2450000;
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          if (onProgress) onProgress(Math.min(1, received / total));
+        }
+        const blob = new Blob(chunks, { type: 'audio/mpeg' });
+        const blobUrl = URL.createObjectURL(blob);
+        const wasPlaying = !audioEl.paused;
+        const prevTime = audioEl.currentTime || 0;
+        if (!started || prevTime < 0.05) {
+          audioEl.src = blobUrl;
+          audioEl.load();
+          if (wasPlaying) audioEl.play().catch(() => {});
+        } else {
+          // Seamless swap after metadata loads so playback resumes at exact timestamp
+          const onMeta = () => {
+            audioEl.removeEventListener('loadedmetadata', onMeta);
+            try { audioEl.currentTime = prevTime; } catch (_) {}
+            if (wasPlaying) audioEl.play().catch(() => {});
+          };
+          audioEl.addEventListener('loadedmetadata', onMeta);
+          audioEl.src = blobUrl;
+          audioEl.load();
+        }
+        audioBlobReady = true;
+        return true;
+      } catch (_) {
+        // Graceful fallback to direct src streaming
+        return false;
+      }
+    })();
+    return audioBlobPromise;
+  }
+
+  function loadOneImage(url) {
+    if (imgCache.has(url)) return imgCache.get(url);
+    const p = new Promise(resolve => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        if (im.decode) {
+          im.decode().catch(() => {}).finally(() => resolve(im));
+        } else {
+          resolve(im);
+        }
+      };
+      im.onerror = () => resolve(null);
+      im.src = url;
+    });
+    imgCache.set(url, p);
+    return p;
+  }
+
+  async function preloadAllAssets() {
+    // Priority order: opening slides first, then remaining slides in order
+    const orderedUrls = [];
+    const seen = new Set();
+    const push = url => { if (url && !seen.has(url)) { seen.add(url); orderedUrls.push(url); } };
+    push(LOGO);
+    SLIDES.forEach(s => {
+      (SLIDE_GALLERIES[s.type] || s.photos || []).forEach(id => push(ASSETS[String(id)]));
+      (s.photos || []).forEach(id => push(ASSETS[String(id)]));
+    });
+
+    let imgRatio = 0;
+    let audRatio = 0;
+    let doneImgs = 0;
+    const totalImgs = Math.max(1, orderedUrls.length);
+    const refresh = () => {
+      const overall = imgRatio * 0.6 + audRatio * 0.4;
+      if (overall >= 0.999) {
+        setPreloadUI(1, '✓ Ready for instant playback', true);
+      } else {
+        setPreloadUI(overall, `Preloading… (${doneImgs}/${totalImgs} photos)`, false);
+      }
+    };
+
+    const audioTask = preloadAudioBlob(r => { audRatio = r; refresh(); }).then(() => { audRatio = 1; refresh(); });
+
+    // Load images in parallel batches of 6 for fast & smooth mobile loading
+    const batchSize = 6;
+    for (let i = 0; i < orderedUrls.length; i += batchSize) {
+      const slice = orderedUrls.slice(i, i + batchSize);
+      await Promise.all(slice.map(u => loadOneImage(u).then(() => {
+        doneImgs++;
+        imgRatio = doneImgs / totalImgs;
+        refresh();
+      })));
+    }
+    await audioTask;
+    setPreloadUI(1, '✓ Ready for instant playback', true);
+  }
 
   const cumulative = [0];
   for (const s of SLIDES) cumulative.push(cumulative[cumulative.length - 1] + s.duration);
@@ -1643,7 +2393,9 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     82: 'CII National 5S Excellence · Silver Award (2026)',
     83: 'ACMA 23rd Regional Quality Circle · 3rd Position (2026)',
     86: 'GASE Kaizen Maturity · Platinum Award (2026)',
-    88: 'CII Champions Trophy · 3 Star Champion Award (2026)'
+    88: 'CII Champions Trophy · 3 Star Champion Award (2026)',
+    catLion: 'Chairman Ashok Minda Ji · Cat & Lion Shadow Inspiration',
+    agni: 'Agni: The Great Teacher · Transformation & New Beginnings'
   };
 
   // Gallery sequence per slide for the fullscreen lightbox
@@ -1651,20 +2403,26 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     opening: [20, 18, 17, 19],
     production: [21, 22, 6],
     incident: [23, 24],
+    'quote-lion': ['catLion'],
+    'three-teams': [26, 31, 68],
+    support: [33, 34, 35, 26],
+    audit: [63, 64, 65, 66, 67],
     rebuild: [27, 28, 26, 29, 30, 31, 32],
-    customer: [26, 33, 34, 35],
     facility: [48, 49, 50, 45],
     leadership: [54, 56, 55, 57, 58],
     yamaha: [59, 60, 61, 62],
-    audit: [63, 64, 65, 66, 67],
     team: [68, 69, 70, 71],
     awards: [76, 78, 81, 82, 83, 86, 88],
-    closing: [48, 49, 50]
+    poetry: ['agni'],
+    determination: [48, 49, 50],
+    finale: []
   };
 
   const SLIDE_THUMBS = {
-    opening: 20, production: 21, incident: 23, rebuild: 27, customer: 26,
-    facility: 48, leadership: 54, yamaha: 59, audit: 63, team: 68, awards: 81, closing: 48
+    opening: 20, production: 21, incident: 23, 'quote-lion': 'catLion',
+    'three-teams': 26, support: 33, audit: 63, rebuild: 27,
+    facility: 48, leadership: 54, yamaha: 59, team: 68,
+    awards: 81, poetry: 'agni', determination: 48, finale: 'logo'
   };
 
   // Auto-select cover vs contain to keep photos HUGE without cropping text/portraits/panoramas
@@ -1717,6 +2475,68 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     const gallery = opts.gallery || [id];
     fig.addEventListener('click', () => openLightbox(gallery, id));
     return fig;
+  }
+
+  /* ---------------------------------------------------------
+     CINEMA RAIL — Full-height seamless scrolling photo gallery
+     (Zero dark bars, zero cropping, true natural aspect ratios!)
+     --------------------------------------------------------- */
+  function makeCinemaRail(ids, { speed = 34, isDoc = false, gallery = null } = {}) {
+    const rail = document.createElement('div');
+    rail.className = 'cinema-rail';
+    const track = document.createElement('div');
+    track.className = 'cinema-track';
+    track.style.setProperty('--rail-speed', speed + 's');
+    const gal = gallery || ids;
+
+    const addCard = id => {
+      const m = META[String(id)] || { ratio: 4 / 3 };
+      const ratio = m.ratio || 4 / 3;
+      const fig = document.createElement('figure');
+      fig.className = 'cinema-card' + (isDoc ? ' is-doc' : '');
+      fig.style.setProperty('--ratio', String(ratio));
+
+      const im = document.createElement('img');
+      im.src = ASSETS[String(id)];
+      im.alt = PHOTO_LABELS[id] || 'MCL Noida photograph';
+      im.loading = 'eager';
+      im.decoding = 'async';
+      fig.appendChild(im);
+
+      const cap = document.createElement('figcaption');
+      cap.className = 'photo-caption';
+      const span = document.createElement('span');
+      span.textContent = PHOTO_LABELS[id] || 'MCL Noida photograph';
+      cap.appendChild(span);
+      fig.appendChild(cap);
+
+      const zoom = document.createElement('span');
+      zoom.className = 'photo-zoom-hint';
+      zoom.textContent = '⤢';
+      zoom.setAttribute('aria-hidden', 'true');
+      fig.appendChild(zoom);
+
+      fig.addEventListener('click', () => openLightbox(gal, id));
+      return fig;
+    };
+
+    // Duplicate sequence for seamless infinite loop
+    ids.forEach(id => track.appendChild(addCard(id)));
+    ids.forEach(id => track.appendChild(addCard(id)));
+    rail.appendChild(track);
+
+    // Pause/resume button to put neatly in slide header
+    const toggle = document.createElement('button');
+    toggle.className = 'rail-toggle-btn';
+    toggle.textContent = '❚❚ Scroll';
+    toggle.title = 'Pause or resume photo scrolling';
+    toggle.addEventListener('click', e => {
+      e.stopPropagation();
+      const paused = rail.classList.toggle('paused');
+      toggle.textContent = paused ? '▶ Scroll' : '❚❚ Scroll';
+    });
+
+    return { rail, toggle };
   }
 
   /* ---------------------------------------------------------
@@ -1800,7 +2620,7 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
       grid.className = 'stage-view active grid-pair-wide-left';
       grid.append(
         makePhoto(21, { gallery: g, extra: 'accent-pink', label: 'PINK LINE · BRP Export Line', focus: 'center center' }),
-        makePhoto(22, { gallery: g, fit: 'contain', extra: 'accent-blue', label: 'PINK LINE · Women-led team' })
+        makePhoto(22, { gallery: g, fit: 'contain light', extra: 'accent-blue', label: 'PINK LINE · Women-led team' })
       );
       c.appendChild(grid);
     }
@@ -1821,56 +2641,95 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
       photos.className = 'incident-photos';
       photos.append(
         makePhoto(23, { gallery: g, label: 'Fire incident · exterior', focus: 'center 48%' }),
-        makePhoto(24, { gallery: g, fit: 'contain', label: 'Fire-damaged facility aftermath' })
+        makePhoto(24, { gallery: g, fit: 'contain light', label: 'Fire-damaged facility aftermath' })
       );
       c.append(card, photos);
     }
 
-    if (s.type === 'rebuild') {
-      c.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-hero-side',
-          build: el => el.append(
-            makePhoto(27, { gallery: g, focus: 'center 22%' }),
-            makePhoto(28, { gallery: g, focus: 'center 25%' }),
-            makePhoto(26, { gallery: g, focus: 'center 24%' })
-          )
-        },
-        {
-          cls: 'grid-triple-portrait',
-          build: el => el.append(
-            makePhoto(29, { gallery: g, fit: 'contain' }),
-            makePhoto(30, { gallery: g, fit: 'contain' }),
-            makePhoto(31, { gallery: g, focus: 'center 26%' })
-          )
-        },
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(31, { gallery: g, focus: 'center 26%' }),
-            makePhoto(32, { gallery: g, focus: 'center 26%' })
-          )
-        }
-      ]));
+    if (s.type === 'quote-lion') {
+      const box = document.createElement('div');
+      box.className = 'quote-lion-stage';
+      const img = document.createElement('img');
+      img.className = 'bg-art';
+      img.src = ASSETS.catLion;
+      img.alt = 'Small cat casting a roaring lion shadow';
+      img.addEventListener('click', () => openLightbox(['catLion'], 'catLion'));
+      const copy = document.createElement('div');
+      copy.className = 'quote-lion-copy';
+      copy.innerHTML =
+        '<div class="ql-badge">★ Chairman’s Words of Inspiration</div>' +
+        '<blockquote class="ql-quote">“Aaj aap us <em>billi</em> ki tarah hain, jisne sab kuch kho diya hai.<br>Lekin agar aap apni parchhai dekhenge…<br>toh aapko apne andar ek <em>sher</em> nazar aayega.”</blockquote>' +
+        '<div class="ql-rule"></div>' +
+        '<div class="ql-author"><strong>Mr. Ashok Minda Ji</strong><span>Chairman · Spark Minda Group</span></div>' +
+        '<div class="ql-pillars"><span>Capabilities</span><span>Strength</span><span>Potential</span></div>';
+      box.append(img, copy);
+      c.appendChild(box);
     }
 
-    if (s.type === 'customer') {
-      c.appendChild(buildStageViews(slideIndex, [
+    if (s.type === 'three-teams') {
+      const teams = [
         {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(26, { gallery: g, focus: 'center 22%' }),
-            makePhoto(33, { gallery: g, focus: 'center 20%' })
-          )
+          chip: 'Team 01',
+          loc: 'MCL Noida Plant',
+          lines: 'JCB Production Lines',
+          leader: 'Ravi Mittal Ji',
+          note: 'Immediate in-house setup',
+          photo: 26
         },
         {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(34, { gallery: g, focus: 'center 24%' }),
-            makePhoto(35, { gallery: g, focus: 'center 24%' })
-          )
+          chip: 'Team 02',
+          loc: 'Pune Plant',
+          lines: 'Honda Production Lines',
+          leader: 'Vinod Nandwani Ji',
+          note: 'Lines shifted & established',
+          photo: 31
+        },
+        {
+          chip: 'Team 03',
+          loc: 'Pantnagar Plant',
+          lines: 'Yamaha & Suzuki Lines',
+          leader: 'Mr. Mahender Singh Bhati Ji',
+          note: 'Support & uninterrupted run',
+          photo: 68
         }
-      ]));
+      ];
+      const grid = document.createElement('div');
+      grid.className = 'teams-grid';
+      teams.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        const media = document.createElement('div');
+        media.className = 'team-card-media';
+        const im = document.createElement('img');
+        im.src = ASSETS[String(t.photo)];
+        im.alt = `${t.loc} · ${t.lines}`;
+        im.addEventListener('click', () => openLightbox(g, t.photo));
+        const chip = document.createElement('span');
+        chip.className = 'team-chip';
+        chip.textContent = t.chip;
+        media.append(im, chip);
+        const body = document.createElement('div');
+        body.className = 'team-card-body';
+        body.innerHTML =
+          `<div class="team-loc">${t.loc}</div>` +
+          `<div class="team-lines">${t.lines}</div>` +
+          `<div class="team-leader"><small>${t.note}</small><strong>${t.leader}</strong></div>`;
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+      c.appendChild(grid);
+    }
+
+    if (s.type === 'support' || s.type === 'customer') {
+      const { rail, toggle } = makeCinemaRail([33, 34, 35, 26], { speed: 28, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
+    }
+
+    if (s.type === 'rebuild') {
+      const { rail, toggle } = makeCinemaRail([27, 28, 26, 29, 30, 31, 32], { speed: 40, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
     }
 
     if (s.type === 'facility') {
@@ -1885,86 +2744,27 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     }
 
     if (s.type === 'leadership') {
-      c.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(54, { gallery: g, focus: 'center 20%' }),
-            makePhoto(56, { gallery: g, focus: 'center 24%' })
-          )
-        },
-        {
-          cls: 'grid-triple-portrait',
-          build: el => el.append(
-            makePhoto(57, { gallery: g, fit: 'contain' }),
-            makePhoto(58, { gallery: g, fit: 'contain' }),
-            makePhoto(55, { gallery: g, focus: 'center 22%' })
-          )
-        }
-      ]));
+      const { rail, toggle } = makeCinemaRail([54, 56, 57, 58, 55], { speed: 32, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
     }
 
     if (s.type === 'yamaha') {
-      c.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(59, { gallery: g, focus: 'center 24%' }),
-            makePhoto(60, { gallery: g, focus: 'center 24%' })
-          )
-        },
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(61, { gallery: g, focus: 'center 24%' }),
-            makePhoto(62, { gallery: g, focus: 'center 24%' })
-          )
-        }
-      ]));
+      const { rail, toggle } = makeCinemaRail([59, 60, 61, 62], { speed: 28, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
     }
 
     if (s.type === 'audit') {
-      // Panoramas span FULL width in stacked horizontal bands so nothing is squeezed!
-      c.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-pano-stack',
-          build: el => el.append(
-            makePhoto(63, { gallery: g, fit: 'contain' }),
-            makePhoto(64, { gallery: g, fit: 'contain' })
-          )
-        },
-        {
-          cls: 'grid-pano-split',
-          build: el => {
-            const bottom = document.createElement('div');
-            bottom.className = 'pano-bottom-row';
-            bottom.append(
-              makePhoto(66, { gallery: g, fit: 'contain' }),
-              makePhoto(67, { gallery: g, focus: 'center 25%' })
-            );
-            el.append(makePhoto(65, { gallery: g, fit: 'contain' }), bottom);
-          }
-        }
-      ]));
+      const { rail, toggle } = makeCinemaRail([63, 64, 65, 66, 67], { speed: 38, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
     }
 
     if (s.type === 'team') {
-      c.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(68, { gallery: g, focus: 'center 42%' }),
-            makePhoto(69, { gallery: g, focus: 'center 25%' })
-          )
-        },
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(70, { gallery: g, fit: 'contain' }),
-            makePhoto(71, { gallery: g, focus: 'center 28%' })
-          )
-        }
-      ]));
+      const { rail, toggle } = makeCinemaRail([68, 69, 70, 71], { speed: 28, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      c.appendChild(rail);
     }
 
     if (s.type === 'awards') {
@@ -1979,46 +2779,42 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
         '<div class="award-kpi"><span>Other</span><b>6</b></div>';
       const wrap = document.createElement('div');
       wrap.className = 'awards-stage-wrap';
-      wrap.appendChild(buildStageViews(slideIndex, [
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(76, { gallery: g }),
-            makePhoto(78, { gallery: g })
-          )
-        },
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(81, { gallery: g }),
-            makePhoto(82, { gallery: g })
-          )
-        },
-        {
-          cls: 'grid-pair',
-          build: el => el.append(
-            makePhoto(83, { gallery: g }),
-            makePhoto(86, { gallery: g })
-          )
-        },
-        {
-          cls: 'grid-solo',
-          build: el => el.append(
-            makePhoto(88, { gallery: g })
-          )
-        }
-      ]));
+      const { rail, toggle } = makeCinemaRail([76, 78, 81, 82, 83, 86, 88], { speed: 44, isDoc: true, gallery: g });
+      slideControllers[slideIndex] = { count: 1, dotsEl: toggle, reset() {} };
+      wrap.appendChild(rail);
       c.append(kpis, wrap);
     }
 
-    if (s.type === 'closing') {
+    if (s.type === 'poetry') {
+      const box = document.createElement('div');
+      box.className = 'poetry-stage';
+      const bg = document.createElement('img');
+      bg.className = 'poetry-bg';
+      bg.src = ASSETS.agni;
+      bg.alt = 'Glowing transformative fire embers at dawn';
+      const inner = document.createElement('div');
+      inner.className = 'poetry-inner';
+      inner.innerHTML =
+        '<div class="poetry-kicker">Ant Mein · Transformation &amp; Renewal</div>' +
+        '<div class="poetry-rule"></div>' +
+        '<p class="poetry-line lead lit" data-at="0">“Agni ek mahaan shikshak hai.”</p>' +
+        '<p class="poetry-line" data-at="4.6">Sabhyataon ke itihaas mein, agni sadaiv parivartan ka prateek rahi hai.</p>' +
+        '<p class="poetry-line" data-at="9.0">Agni us naye nirmaan ke liye sthaan taiyaar karti hai… jo janm lene wala hai.</p>' +
+        '<p class="poetry-line" data-at="13.8">Jo kho gaya hai, woh spasht dikhai deta hai —<br>lekin jo naya janm le raha hai, woh abhi dikhai nahi deta.</p>' +
+        '<p class="poetry-line" data-at="20.0">Apne hriday mein yeh vishwas rakhein, ki yeh kshan kisi adbhut nayi shuruaat ka sanket hai.</p>';
+      box.append(bg, inner);
+      c.appendChild(box);
+    }
+
+    if (s.type === 'determination' || s.type === 'closing') {
       c.className += ' closing-layout';
       const panel = document.createElement('div');
       panel.className = 'closing-panel';
       panel.innerHTML =
-        '<small>MCL Noida · The Journey Continues</small>' +
+        '<small>MCL Noida · Our Spirit</small>' +
         '<strong>Built back<br>stronger.</strong>' +
-        '<p>Resilience · Teamwork · Quality</p>' +
+        '<p>Not just a facility rebuilt — proof of our never-give-up spirit.</p>' +
+        '<div class="det-pillars"><span>Determination</span><span>Teamwork</span><span>Resilience</span></div>' +
         `<div class="closing-logo"><img src="${LOGO}" alt="Spark Minda"></div>`;
       const grid = document.createElement('div');
       grid.className = 'grid-hero-side';
@@ -2030,6 +2826,41 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
       c.append(panel, grid);
     }
 
+    if (s.type === 'finale') {
+      const fin = document.createElement('div');
+      fin.className = 'finale-stage';
+      fin.innerHTML =
+        `<div class="finale-logo-box"><img src="${LOGO}" alt="Spark Minda logo"></div>` +
+        '<h2 class="finale-tagline">Stronger Together.<br><span>Moving Forward.</span></h2>' +
+        '<div class="finale-thank">Thank You</div>' +
+        '<div class="finale-sub">Spark Minda · MCL Noida Journey &amp; Transformation</div>' +
+        '<div class="finale-actions">' +
+        '<button class="finale-btn primary" id="replayBtn">↺ Replay Presentation</button>' +
+        '<button class="finale-btn" id="finaleOvBtn">▦ Browse Slides</button>' +
+        '<button class="finale-btn" id="exitCoverBtn">⎋ Exit to Cover</button>' +
+        '</div>';
+      fin.querySelector('#replayBtn').addEventListener('click', () => {
+        lastSeekAt = Date.now();
+        lastSeekTime = 0;
+        showSlide(0, true);
+        updateTimelineUI(0);
+        try { audioEl.currentTime = 0; } catch (_) {}
+        audioEl.play().catch(() => {});
+      });
+      fin.querySelector('#finaleOvBtn').addEventListener('click', openOverview);
+      fin.querySelector('#exitCoverBtn').addEventListener('click', () => {
+        audioEl.pause();
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        intro.style.display = 'grid';
+        deck.style.display = 'none';
+        controls.style.display = 'none';
+        started = false;
+      });
+      c.appendChild(fin);
+    }
+
     return c;
   }
 
@@ -2038,7 +2869,8 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
      --------------------------------------------------------- */
   SLIDES.forEach((s, i) => {
     const sec = document.createElement('section');
-    sec.className = 'slide';
+    const isFullbleed = ['quote-lion', 'poetry', 'finale'].includes(s.type);
+    sec.className = 'slide' + (isFullbleed ? ' fullbleed-text' : '');
     sec.id = 's' + i;
 
     const hdr = document.createElement('header');
@@ -2069,9 +2901,11 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     const card = document.createElement('button');
     card.className = 'ov-card';
     card.dataset.index = String(i);
-    const thumbId = SLIDE_THUMBS[s.type] || s.photos[0];
+    const thumbKey = SLIDE_THUMBS[s.type] ?? s.photos[0];
+    const thumbSrc = thumbKey === 'logo' ? LOGO : (ASSETS[String(thumbKey)] || LOGO);
+    const thumbStyle = thumbKey === 'logo' ? 'object-fit:contain;background:#fff;padding:12px;' : '';
     card.innerHTML =
-      `<div class="ov-thumb"><img src="${ASSETS[String(thumbId)]}" alt="${s.title}" loading="lazy"><span class="ov-num">${String(i + 1).padStart(2, '0')}</span></div>` +
+      `<div class="ov-thumb"><img src="${thumbSrc}" style="${thumbStyle}" alt="${s.title}" loading="lazy"><span class="ov-num">${String(i + 1).padStart(2, '0')}</span></div>` +
       `<div class="ov-meta"><strong>${s.title}</strong><span>${fmt(s.duration)} · ${s.eyebrow}</span></div>`;
     card.addEventListener('click', () => {
       closeOverview();
@@ -2094,6 +2928,12 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     document.querySelectorAll('.ov-card').forEach((el, j) => el.classList.toggle('current', j === current));
     slideLabel.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     if (resetView && slideControllers[current]) slideControllers[current].reset();
+    if (SLIDES[current].type === 'poetry') {
+      const litAll = audioEl.paused;
+      document.querySelectorAll('#s' + current + ' .poetry-line').forEach((p, idx) => {
+        p.classList.toggle('lit', litAll || idx === 0);
+      });
+    }
   }
 
   function updateTimelineUI(t) {
@@ -2113,6 +2953,9 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     } catch (_) {}
   }
 
+  // Start preloading ALL images and full audio MP3 immediately on page open!
+  preloadAllAssets();
+
   function start() {
     if (!document.body.classList.contains('force-landscape') &&
         (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960)) {
@@ -2125,7 +2968,9 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     controls.style.display = 'flex';
     showSlide(0, true);
     updateTimelineUI(0);
-    audioEl.currentTime = 0;
+    // Keep preloading if not yet done; start playback seamlessly
+    if (!audioBlobReady) preloadAudioBlob();
+    try { audioEl.currentTime = 0; } catch (_) {}
     audioEl.play().catch(() => {});
   }
 
@@ -2141,12 +2986,21 @@ body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
     if (idx !== current) showSlide(idx, true);
 
     // Sync photo view sets smoothly with elapsed slide time
+    const localT = Math.max(0, t - cumulative[idx]);
     const ctrl = slideControllers[idx];
     if (ctrl && ctrl.count > 1 && !ctrl.isManual()) {
-      const localT = Math.max(0, t - cumulative[idx]);
       const seg = SLIDES[idx].duration / ctrl.count;
       const vIdx = Math.min(ctrl.count - 1, Math.floor(localT / seg));
       ctrl.setView(vIdx, false);
+    }
+
+    // Light up poetry lines progressively as the voiceover recites them
+    if (SLIDES[idx].type === 'poetry') {
+      const lines = document.querySelectorAll('#s' + idx + ' .poetry-line');
+      lines.forEach(p => {
+        const at = parseFloat(p.dataset.at || '0');
+        p.classList.toggle('lit', localT >= at);
+      });
     }
 
     updateTimelineUI(t);

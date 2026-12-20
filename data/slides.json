@@ -1,1 +1,827 @@
-{"project":"Spark Minda MCL Noida - Journey & Transformation","logo":"assets/images/spark-minda-logo.png","introImages":["assets/images/photo-48.jpg","assets/images/photo-18.jpg","assets/images/photo-50.jpg"],"audio":"assets/audio/narration.wav","assets":{"6":"assets/images/photo-6.jpg","7":"assets/images/photo-7.jpg","10":"assets/images/photo-10.jpg","11":"assets/images/photo-11.jpg","12":"assets/images/photo-12.jpg","13":"assets/images/photo-13.jpg","14":"assets/images/photo-14.jpg","16":"assets/images/photo-16.jpg","17":"assets/images/photo-17.jpg","18":"assets/images/photo-18.jpg","19":"assets/images/photo-19.jpg","20":"assets/images/photo-20.jpg","21":"assets/images/photo-21.jpg","22":"assets/images/photo-22.jpg","23":"assets/images/photo-23.jpg","24":"assets/images/photo-24.jpg","26":"assets/images/photo-26.jpg","27":"assets/images/photo-27.jpg","28":"assets/images/photo-28.jpg","29":"assets/images/photo-29.jpg","30":"assets/images/photo-30.jpg","31":"assets/images/photo-31.jpg","32":"assets/images/photo-32.jpg","33":"assets/images/photo-33.jpg","34":"assets/images/photo-34.jpg","35":"assets/images/photo-35.jpg","36":"assets/images/photo-36.jpg","37":"assets/images/photo-37.jpg","38":"assets/images/photo-38.jpg","39":"assets/images/photo-39.jpg","40":"assets/images/photo-40.jpg","41":"assets/images/photo-41.jpg","42":"assets/images/photo-42.jpg","43":"assets/images/photo-43.jpg","44":"assets/images/photo-44.jpg","45":"assets/images/photo-45.jpg","46":"assets/images/photo-46.jpg","47":"assets/images/photo-47.jpg","48":"assets/images/photo-48.jpg","49":"assets/images/photo-49.jpg","50":"assets/images/photo-50.jpg","54":"assets/images/photo-54.jpg","55":"assets/images/photo-55.jpg","56":"assets/images/photo-56.jpg","57":"assets/images/photo-57.jpg","58":"assets/images/photo-58.jpg","59":"assets/images/photo-59.jpg","60":"assets/images/photo-60.jpg","61":"assets/images/photo-61.jpg","62":"assets/images/photo-62.jpg","63":"assets/images/photo-63.jpg","64":"assets/images/photo-64.jpg","65":"assets/images/photo-65.jpg","66":"assets/images/photo-66.jpg","67":"assets/images/photo-67.jpg","68":"assets/images/photo-68.jpg","69":"assets/images/photo-69.jpg","70":"assets/images/photo-70.jpg","71":"assets/images/photo-71.jpg","76":"assets/images/photo-76.png","78":"assets/images/photo-78.png","81":"assets/images/photo-81.png","82":"assets/images/photo-82.png","83":"assets/images/photo-83.png","86":"assets/images/photo-86.png","88":"assets/images/photo-88.png"},"meta":{"6":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image6.png"},"7":{"w":521,"h":398,"ratio":1.3090452261306533,"portrait":false,"panorama":false,"file":"image7.jpeg"},"10":{"w":502,"h":394,"ratio":1.2741116751269035,"portrait":false,"panorama":false,"file":"image10.jpeg"},"11":{"w":506,"h":412,"ratio":1.2281553398058251,"portrait":false,"panorama":false,"file":"image11.jpeg"},"12":{"w":506,"h":412,"ratio":1.2281553398058251,"portrait":false,"panorama":false,"file":"image12.jpeg"},"13":{"w":495,"h":412,"ratio":1.2014563106796117,"portrait":false,"panorama":false,"file":"image13.jpeg"},"14":{"w":506,"h":412,"ratio":1.2281553398058251,"portrait":false,"panorama":false,"file":"image14.jpeg"},"16":{"w":470,"h":388,"ratio":1.211340206185567,"portrait":false,"panorama":false,"file":"image16.jpeg"},"17":{"w":521,"h":373,"ratio":1.3967828418230563,"portrait":false,"panorama":false,"file":"image17.jpeg"},"18":{"w":1600,"h":1200,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image18.png"},"19":{"w":720,"h":1280,"ratio":0.5625,"portrait":true,"panorama":false,"file":"image19.png"},"20":{"w":1600,"h":1200,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image20.png"},"21":{"w":1920,"h":1445,"ratio":1.328719723183391,"portrait":false,"panorama":false,"file":"image21.png"},"22":{"w":375,"h":250,"ratio":1.5,"portrait":false,"panorama":false,"file":"image22.png"},"23":{"w":1940,"h":1080,"ratio":1.7962962962962963,"portrait":false,"panorama":true,"file":"image23.png"},"24":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image24.png"},"26":{"w":635,"h":477,"ratio":1.3312368972746331,"portrait":false,"panorama":false,"file":"image26.jpeg"},"27":{"w":1600,"h":1200,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image27.png"},"28":{"w":1600,"h":1200,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image28.png"},"29":{"w":1200,"h":1600,"ratio":0.75,"portrait":true,"panorama":false,"file":"image29.png"},"30":{"w":1200,"h":1600,"ratio":0.75,"portrait":true,"panorama":false,"file":"image30.png"},"31":{"w":648,"h":486,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image31.jpeg"},"32":{"w":648,"h":486,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image32.jpeg"},"33":{"w":635,"h":477,"ratio":1.3312368972746331,"portrait":false,"panorama":false,"file":"image33.jpeg"},"34":{"w":627,"h":496,"ratio":1.2641129032258065,"portrait":false,"panorama":false,"file":"image34.jpeg"},"35":{"w":662,"h":496,"ratio":1.3346774193548387,"portrait":false,"panorama":false,"file":"image35.jpeg"},"36":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image36.png"},"37":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image37.png"},"38":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image38.png"},"39":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image39.png"},"40":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image40.png"},"41":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image41.png"},"42":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image42.png"},"43":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image43.png"},"44":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image44.png"},"45":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image45.png"},"46":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image46.png"},"47":{"w":333,"h":250,"ratio":1.332,"portrait":false,"panorama":false,"file":"image47.png"},"48":{"w":1920,"h":1440,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image48.png"},"49":{"w":1920,"h":1440,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image49.png"},"50":{"w":2048,"h":1536,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image50.png"},"54":{"w":633,"h":519,"ratio":1.2196531791907514,"portrait":false,"panorama":false,"file":"image54.jpeg"},"55":{"w":608,"h":532,"ratio":1.1428571428571428,"portrait":false,"panorama":false,"file":"image55.jpeg"},"56":{"w":1280,"h":960,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image56.jpg"},"57":{"w":960,"h":1280,"ratio":0.75,"portrait":true,"panorama":false,"file":"image57.jpg"},"58":{"w":960,"h":1280,"ratio":0.75,"portrait":true,"panorama":false,"file":"image58.jpg"},"59":{"w":767,"h":652,"ratio":1.1763803680981595,"portrait":false,"panorama":false,"file":"image59.jpeg"},"60":{"w":838,"h":618,"ratio":1.3559870550161812,"portrait":false,"panorama":false,"file":"image60.jpeg"},"61":{"w":831,"h":689,"ratio":1.2060957910014514,"portrait":false,"panorama":false,"file":"image61.jpeg"},"62":{"w":1280,"h":960,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image62.png"},"63":{"w":721,"h":366,"ratio":1.969945355191257,"portrait":false,"panorama":true,"file":"image63.jpeg"},"64":{"w":959,"h":391,"ratio":2.452685421994885,"portrait":false,"panorama":true,"file":"image64.jpeg"},"65":{"w":960,"h":521,"ratio":1.8426103646833014,"portrait":false,"panorama":true,"file":"image65.jpeg"},"66":{"w":1062,"h":462,"ratio":2.2987012987012987,"portrait":false,"panorama":true,"file":"image66.jpeg"},"67":{"w":691,"h":438,"ratio":1.5776255707762556,"portrait":false,"panorama":false,"file":"image67.jpeg"},"68":{"w":967,"h":841,"ratio":1.149821640903686,"portrait":false,"panorama":false,"file":"image68.jpeg"},"69":{"w":828,"h":698,"ratio":1.186246418338109,"portrait":false,"panorama":false,"file":"image69.jpeg"},"70":{"w":1080,"h":1171,"ratio":0.9222886421861657,"portrait":false,"panorama":false,"file":"image70.jpeg"},"71":{"w":1774,"h":1186,"ratio":1.4957841483979764,"portrait":false,"panorama":false,"file":"image71.jpeg"},"76":{"w":1321,"h":1758,"ratio":0.7514220705346986,"portrait":true,"panorama":false,"file":"image76.png"},"78":{"w":1513,"h":1988,"ratio":0.7610663983903421,"portrait":true,"panorama":false,"file":"image78.png"},"81":{"w":2048,"h":1536,"ratio":1.3333333333333333,"portrait":false,"panorama":false,"file":"image81.png"},"82":{"w":1274,"h":762,"ratio":1.6719160104986877,"portrait":false,"panorama":false,"file":"image82.png"},"83":{"w":1282,"h":767,"ratio":1.6714471968709257,"portrait":false,"panorama":false,"file":"image83.png"},"86":{"w":1451,"h":802,"ratio":1.8092269326683292,"portrait":false,"panorama":true,"file":"image86.png"},"88":{"w":1415,"h":793,"ratio":1.7843631778058007,"portrait":false,"panorama":true,"file":"image88.png"}},"slides":[{"title":"SPARK MINDA GROUP","eyebrow":"MCL NOIDA · FACILITY JOURNEY","text":"Spark Minda Group automotive components industry ka ek jaana-maana naam hai, jo innovation, quality aur customer satisfaction ke liye jaana jaata hai. Aaj hum Spark Minda ki MCL Noida facility ki journey aur transformation ke baare mein jaanenge.","type":"opening","photos":[7,10,11,12,13,14,16,17,18,19,20],"words":38,"duration":14.0},{"title":"WOMEN-LED PRODUCTION. STRONGER CAPABILITY.","eyebrow":"PINK LINE · BRP EXPORT LINE","text":"Hamari Pink Line women employees dwara operate, supervise aur manage ki jaati hai. Iske saath hamari BRP Export Line bhi manufacturing capabilities ko showcase karti hai.","type":"production","photos":[21,6,22],"words":26,"duration":10.46},{"title":"A CHALLENGE THAT MADE US STRONGER","eyebrow":"THE FIRE INCIDENT · OUR RESPONSE","text":"Ek unfortunate fire incident ke karan hamari facility ko kaafi nuksaan hua. Lekin hum ruke nahi, balki is challenge ko ek learning opportunity banakar dobara aur majbooti se khade hue.","type":"incident","photos":[23,24],"words":30,"duration":10.560000000000002},{"title":"REBUILDING WITH PURPOSE","eyebrow":"LEADERSHIP GUIDANCE · RE-ESTABLISHING THE FACILITY","text":"Humare Chairman Ashok Minda Ji aur Akash Minda Ji ki guidance aur management ke support se humne facility ko dobara establish karne ka kaam shuru kiya. Hamara focus sirf operations restart karna nahi, balki pehle se behtar infrastructure develop karna tha.","type":"rebuild","photos":[26,27,28,29,30,31,32],"words":41,"duration":13.5},{"title":"CUSTOMER CONFIDENCE & COLLABORATION","eyebrow":"CUSTOMER VISITS · REVIEW · COORDINATION","text":"Is transformation ke dauran hamare customers ne facility visit karke naye developments aur production arrangements ko review kiya. Isse customer confidence aur coordination ko majboot karne mein madad mili.","type":"customer","photos":[26,33,34,35],"words":29,"duration":10.019999999999996},{"title":"THE NEW FACILITY","eyebrow":"IMPROVED INFRASTRUCTURE · BETTER MATERIAL FLOW","text":"Yeh hamari newly developed facility hai, jahan organised production areas, improved infrastructure aur better material management par focus kiya gaya hai. Hamari poori team ne is setup ko establish karne mein important role nibhaya hai.","type":"facility","photos":[36,37,38,39,40,41,42,43,44,45,46,47,48,49,50],"words":35,"duration":12.04},{"title":"LEADERSHIP VISIT & LINE READINESS","eyebrow":"ASHOK MINDA JI · AKASH MINDA JI · YAMAHA · SUZUKI · HERO","text":"Hamare Chairman Mr. Ashok Minda Ji aur Mr. Akash Minda ne MCL Noida facility visit karke naye production line setups ka review kiya. Is dauran Yamaha, Suzuki aur Hero ki production lines ko bhi dekha gaya.","type":"leadership","photos":[54,55,56,57,58],"words":36,"duration":11.920000000000002},{"title":"YAMAHA CUSTOMER VISIT","eyebrow":"CUSTOMER HANDHOLDING · ON-THE-SPOT APPROVALS","text":"Yamaha customer team ne hamare naye line setup aur on-time delivery efforts ko appreciate kiya. Visit ke dauran customer handholding aur on-the-spot approvals bhi kiye gaye.","type":"yamaha","photos":[59,60,61,62],"words":26,"duration":9.120000000000005},{"title":"YAMAHA AUDIT & QUALITY REVIEW","eyebrow":"MCL NOIDA · MR. AKUTAGAWA SHIN-SAN","text":"MCL Noida mein Mr. Akutagawa Shin-san dwara Yamaha audit visit kiya gaya. Is visit mein hamare manufacturing processes aur quality systems ko review karne ka avsar mila.","type":"audit","photos":[63,64,65,66,67],"words":27,"duration":9.819999999999993},{"title":"RECOGNISING OUR PEOPLE","eyebrow":"BUSINESS HEAD · HOD APPRECIATION","text":"Hamare Business Head Mr. Mahinder Singh Bhati Ji ne sabhi HODs ko unke valuable contributions aur dedicated efforts ke liye appreciate kiya. Yeh success hamari poori team ki hard work aur coordination ka result hai.","type":"team","photos":[68,69,70,71],"words":35,"duration":13.920000000000002},{"title":"38 EXTERNAL AWARDS & ACCOLADES","eyebrow":"REAL CERTIFICATES · CUSTOMER RECOGNITION · QUALITY","text":"Hamari organisation ko ab tak 38 external awards mil chuke hain, jo hamari quality aur continuous improvement ko represent karte hain. Yeh achievements hamari team ki dedication aur customers ke trust ka result hain.","type":"awards","photos":[76,78,81,82,83,86,88],"words":34,"duration":12.899999999999991},{"title":"BUILT BACK STRONGER","eyebrow":"RESILIENCE · TEAMWORK · CONTINUOUS IMPROVEMENT","text":"Ek challenging situation se lekar ek stronger manufacturing setup tak, yeh journey hamari determination aur teamwork ko dikhati hai. Hum aage bhi isi commitment ke saath naye milestones achieve karte rahenge. Thank you.","type":"closing","photos":[48,49,50,45],"words":33,"duration":13.680000000000007}]}
+{
+  "project": "Spark Minda MCL Noida - Journey & Transformation",
+  "logo": "assets/images/spark-minda-logo.png",
+  "introImages": [
+    "assets/images/photo-48.jpg",
+    "assets/images/photo-18.jpg",
+    "assets/images/photo-50.jpg"
+  ],
+  "audio": "assets/audio/narration.mp3",
+  "assets": {
+    "6": "assets/images/photo-6.jpg",
+    "7": "assets/images/photo-7.jpg",
+    "10": "assets/images/photo-10.jpg",
+    "11": "assets/images/photo-11.jpg",
+    "12": "assets/images/photo-12.jpg",
+    "13": "assets/images/photo-13.jpg",
+    "14": "assets/images/photo-14.jpg",
+    "16": "assets/images/photo-16.jpg",
+    "17": "assets/images/photo-17.jpg",
+    "18": "assets/images/photo-18.jpg",
+    "19": "assets/images/photo-19.jpg",
+    "20": "assets/images/photo-20.jpg",
+    "21": "assets/images/photo-21.jpg",
+    "22": "assets/images/photo-22.jpg",
+    "23": "assets/images/photo-23.jpg",
+    "24": "assets/images/photo-24.jpg",
+    "26": "assets/images/photo-26.jpg",
+    "27": "assets/images/photo-27.jpg",
+    "28": "assets/images/photo-28.jpg",
+    "29": "assets/images/photo-29.jpg",
+    "30": "assets/images/photo-30.jpg",
+    "31": "assets/images/photo-31.jpg",
+    "32": "assets/images/photo-32.jpg",
+    "33": "assets/images/photo-33.jpg",
+    "34": "assets/images/photo-34.jpg",
+    "35": "assets/images/photo-35.jpg",
+    "36": "assets/images/photo-36.jpg",
+    "37": "assets/images/photo-37.jpg",
+    "38": "assets/images/photo-38.jpg",
+    "39": "assets/images/photo-39.jpg",
+    "40": "assets/images/photo-40.jpg",
+    "41": "assets/images/photo-41.jpg",
+    "42": "assets/images/photo-42.jpg",
+    "43": "assets/images/photo-43.jpg",
+    "44": "assets/images/photo-44.jpg",
+    "45": "assets/images/photo-45.jpg",
+    "46": "assets/images/photo-46.jpg",
+    "47": "assets/images/photo-47.jpg",
+    "48": "assets/images/photo-48.jpg",
+    "49": "assets/images/photo-49.jpg",
+    "50": "assets/images/photo-50.jpg",
+    "54": "assets/images/photo-54.jpg",
+    "55": "assets/images/photo-55.jpg",
+    "56": "assets/images/photo-56.jpg",
+    "57": "assets/images/photo-57.jpg",
+    "58": "assets/images/photo-58.jpg",
+    "59": "assets/images/photo-59.jpg",
+    "60": "assets/images/photo-60.jpg",
+    "61": "assets/images/photo-61.jpg",
+    "62": "assets/images/photo-62.jpg",
+    "63": "assets/images/photo-63.jpg",
+    "64": "assets/images/photo-64.jpg",
+    "65": "assets/images/photo-65.jpg",
+    "66": "assets/images/photo-66.jpg",
+    "67": "assets/images/photo-67.jpg",
+    "68": "assets/images/photo-68.jpg",
+    "69": "assets/images/photo-69.jpg",
+    "70": "assets/images/photo-70.jpg",
+    "71": "assets/images/photo-71.jpg",
+    "76": "assets/images/photo-76.jpg",
+    "78": "assets/images/photo-78.jpg",
+    "81": "assets/images/photo-81.jpg",
+    "82": "assets/images/photo-82.jpg",
+    "83": "assets/images/photo-83.jpg",
+    "86": "assets/images/photo-86.jpg",
+    "88": "assets/images/photo-88.jpg",
+    "catLion": "assets/images/cat-lion-shadow.jpg",
+    "agni": "assets/images/agni-transformation.jpg"
+  },
+  "meta": {
+    "6": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image6.png"
+    },
+    "7": {
+      "w": 521,
+      "h": 398,
+      "ratio": 1.3090452261306533,
+      "portrait": false,
+      "panorama": false,
+      "file": "image7.jpeg"
+    },
+    "10": {
+      "w": 502,
+      "h": 394,
+      "ratio": 1.2741116751269035,
+      "portrait": false,
+      "panorama": false,
+      "file": "image10.jpeg"
+    },
+    "11": {
+      "w": 506,
+      "h": 412,
+      "ratio": 1.2281553398058251,
+      "portrait": false,
+      "panorama": false,
+      "file": "image11.jpeg"
+    },
+    "12": {
+      "w": 506,
+      "h": 412,
+      "ratio": 1.2281553398058251,
+      "portrait": false,
+      "panorama": false,
+      "file": "image12.jpeg"
+    },
+    "13": {
+      "w": 495,
+      "h": 412,
+      "ratio": 1.2014563106796117,
+      "portrait": false,
+      "panorama": false,
+      "file": "image13.jpeg"
+    },
+    "14": {
+      "w": 506,
+      "h": 412,
+      "ratio": 1.2281553398058251,
+      "portrait": false,
+      "panorama": false,
+      "file": "image14.jpeg"
+    },
+    "16": {
+      "w": 470,
+      "h": 388,
+      "ratio": 1.211340206185567,
+      "portrait": false,
+      "panorama": false,
+      "file": "image16.jpeg"
+    },
+    "17": {
+      "w": 521,
+      "h": 373,
+      "ratio": 1.3968,
+      "portrait": false,
+      "panorama": false,
+      "file": "image17.jpeg"
+    },
+    "18": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image18.png"
+    },
+    "19": {
+      "w": 720,
+      "h": 1280,
+      "ratio": 0.5625,
+      "portrait": true,
+      "panorama": false,
+      "file": "image19.png"
+    },
+    "20": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image20.png"
+    },
+    "21": {
+      "w": 1280,
+      "h": 963,
+      "ratio": 1.3292,
+      "portrait": false,
+      "panorama": false,
+      "file": "image21.png"
+    },
+    "22": {
+      "w": 375,
+      "h": 250,
+      "ratio": 1.5,
+      "portrait": false,
+      "panorama": false,
+      "file": "image22.png"
+    },
+    "23": {
+      "w": 1280,
+      "h": 712,
+      "ratio": 1.7978,
+      "portrait": false,
+      "panorama": true,
+      "file": "image23.png"
+    },
+    "24": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image24.png"
+    },
+    "26": {
+      "w": 635,
+      "h": 477,
+      "ratio": 1.3312,
+      "portrait": false,
+      "panorama": false,
+      "file": "image26.jpeg"
+    },
+    "27": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image27.png"
+    },
+    "28": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image28.png"
+    },
+    "29": {
+      "w": 960,
+      "h": 1280,
+      "ratio": 0.75,
+      "portrait": true,
+      "panorama": false,
+      "file": "image29.png"
+    },
+    "30": {
+      "w": 960,
+      "h": 1280,
+      "ratio": 0.75,
+      "portrait": true,
+      "panorama": false,
+      "file": "image30.png"
+    },
+    "31": {
+      "w": 648,
+      "h": 486,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image31.jpeg"
+    },
+    "32": {
+      "w": 648,
+      "h": 486,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image32.jpeg"
+    },
+    "33": {
+      "w": 635,
+      "h": 477,
+      "ratio": 1.3312,
+      "portrait": false,
+      "panorama": false,
+      "file": "image33.jpeg"
+    },
+    "34": {
+      "w": 627,
+      "h": 496,
+      "ratio": 1.2641,
+      "portrait": false,
+      "panorama": false,
+      "file": "image34.jpeg"
+    },
+    "35": {
+      "w": 662,
+      "h": 496,
+      "ratio": 1.3347,
+      "portrait": false,
+      "panorama": false,
+      "file": "image35.jpeg"
+    },
+    "36": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image36.png"
+    },
+    "37": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image37.png"
+    },
+    "38": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image38.png"
+    },
+    "39": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image39.png"
+    },
+    "40": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image40.png"
+    },
+    "41": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image41.png"
+    },
+    "42": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image42.png"
+    },
+    "43": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image43.png"
+    },
+    "44": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image44.png"
+    },
+    "45": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image45.png"
+    },
+    "46": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image46.png"
+    },
+    "47": {
+      "w": 333,
+      "h": 250,
+      "ratio": 1.332,
+      "portrait": false,
+      "panorama": false,
+      "file": "image47.png"
+    },
+    "48": {
+      "w": 1500,
+      "h": 1125,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image48.png"
+    },
+    "49": {
+      "w": 1500,
+      "h": 1125,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image49.png"
+    },
+    "50": {
+      "w": 1500,
+      "h": 1125,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image50.png"
+    },
+    "54": {
+      "w": 633,
+      "h": 519,
+      "ratio": 1.2197,
+      "portrait": false,
+      "panorama": false,
+      "file": "image54.jpeg"
+    },
+    "55": {
+      "w": 608,
+      "h": 532,
+      "ratio": 1.1429,
+      "portrait": false,
+      "panorama": false,
+      "file": "image55.jpeg"
+    },
+    "56": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image56.jpg"
+    },
+    "57": {
+      "w": 960,
+      "h": 1280,
+      "ratio": 0.75,
+      "portrait": true,
+      "panorama": false,
+      "file": "image57.jpg"
+    },
+    "58": {
+      "w": 960,
+      "h": 1280,
+      "ratio": 0.75,
+      "portrait": true,
+      "panorama": false,
+      "file": "image58.jpg"
+    },
+    "59": {
+      "w": 767,
+      "h": 652,
+      "ratio": 1.1764,
+      "portrait": false,
+      "panorama": false,
+      "file": "image59.jpeg"
+    },
+    "60": {
+      "w": 838,
+      "h": 618,
+      "ratio": 1.356,
+      "portrait": false,
+      "panorama": false,
+      "file": "image60.jpeg"
+    },
+    "61": {
+      "w": 831,
+      "h": 689,
+      "ratio": 1.2061,
+      "portrait": false,
+      "panorama": false,
+      "file": "image61.jpeg"
+    },
+    "62": {
+      "w": 1280,
+      "h": 960,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image62.png"
+    },
+    "63": {
+      "w": 721,
+      "h": 366,
+      "ratio": 1.9699,
+      "portrait": false,
+      "panorama": true,
+      "file": "image63.jpeg"
+    },
+    "64": {
+      "w": 959,
+      "h": 391,
+      "ratio": 2.4527,
+      "portrait": false,
+      "panorama": true,
+      "file": "image64.jpeg"
+    },
+    "65": {
+      "w": 960,
+      "h": 521,
+      "ratio": 1.8426,
+      "portrait": false,
+      "panorama": true,
+      "file": "image65.jpeg"
+    },
+    "66": {
+      "w": 1062,
+      "h": 462,
+      "ratio": 2.2987,
+      "portrait": false,
+      "panorama": true,
+      "file": "image66.jpeg"
+    },
+    "67": {
+      "w": 691,
+      "h": 438,
+      "ratio": 1.5776,
+      "portrait": false,
+      "panorama": false,
+      "file": "image67.jpeg"
+    },
+    "68": {
+      "w": 967,
+      "h": 841,
+      "ratio": 1.1498,
+      "portrait": false,
+      "panorama": false,
+      "file": "image68.jpeg"
+    },
+    "69": {
+      "w": 828,
+      "h": 698,
+      "ratio": 1.1862,
+      "portrait": false,
+      "panorama": false,
+      "file": "image69.jpeg"
+    },
+    "70": {
+      "w": 1080,
+      "h": 1171,
+      "ratio": 0.9223,
+      "portrait": false,
+      "panorama": false,
+      "file": "image70.jpeg"
+    },
+    "71": {
+      "w": 1280,
+      "h": 855,
+      "ratio": 1.4971,
+      "portrait": false,
+      "panorama": false,
+      "file": "image71.jpeg"
+    },
+    "76": {
+      "w": 1127,
+      "h": 1500,
+      "ratio": 0.7513,
+      "portrait": true,
+      "panorama": false,
+      "file": "image76.png"
+    },
+    "78": {
+      "w": 1141,
+      "h": 1500,
+      "ratio": 0.7607,
+      "portrait": true,
+      "panorama": false,
+      "file": "image78.png"
+    },
+    "81": {
+      "w": 1500,
+      "h": 1125,
+      "ratio": 1.3333,
+      "portrait": false,
+      "panorama": false,
+      "file": "image81.png"
+    },
+    "82": {
+      "w": 1274,
+      "h": 762,
+      "ratio": 1.6719,
+      "portrait": false,
+      "panorama": false,
+      "file": "image82.png"
+    },
+    "83": {
+      "w": 1282,
+      "h": 767,
+      "ratio": 1.6714,
+      "portrait": false,
+      "panorama": false,
+      "file": "image83.png"
+    },
+    "86": {
+      "w": 1451,
+      "h": 802,
+      "ratio": 1.8092,
+      "portrait": false,
+      "panorama": true,
+      "file": "image86.png"
+    },
+    "88": {
+      "w": 1415,
+      "h": 793,
+      "ratio": 1.7844,
+      "portrait": false,
+      "panorama": true,
+      "file": "image88.png"
+    },
+    "catLion": {
+      "w": 1344,
+      "h": 756,
+      "ratio": 1.7778,
+      "portrait": false,
+      "panorama": true,
+      "file": "assets/images/cat-lion-shadow.jpg"
+    },
+    "agni": {
+      "w": 1344,
+      "h": 756,
+      "ratio": 1.7778,
+      "portrait": false,
+      "panorama": true,
+      "file": "assets/images/agni-transformation.jpg"
+    }
+  },
+  "slides": [
+    {
+      "title": "SPARK MINDA GROUP",
+      "eyebrow": "MCL NOIDA · FACILITY JOURNEY",
+      "text": "Spark Minda Group automotive components industry ka ek jaana-maana naam hai, jo innovation, quality, aur customer satisfaction ke liye jaana jaata hai. Aaj hum Spark Minda ki MCL Noida facility ki ek bemisaal journey aur transformation ke baare mein jaanenge.",
+      "type": "opening",
+      "photos": [
+        20,
+        18,
+        17,
+        19
+      ],
+      "duration": 17.37
+    },
+    {
+      "title": "PINK LINE & BRP EXPORT LINE",
+      "eyebrow": "WOMEN-LED PRODUCTION · OPERATIONAL EXCELLENCE",
+      "text": "Hamari Pink Line, hamari women employees dwara successfully operate, supervise, aur manage ki jaati thi. Iske saath hi, hamari BRP Export Line bhi hamari manufacturing capabilities aur operational excellence ko showcase karti thi.",
+      "type": "production",
+      "photos": [
+        21,
+        22,
+        6
+      ],
+      "duration": 14.07
+    },
+    {
+      "title": "THE FIRE INCIDENT: A TURNING POINT",
+      "eyebrow": "FROM DARKEST HOUR TO NEW HOPE",
+      "text": "Lekin phir, ek unfortunate fire incident ke karan, hamari facility ko kaafi nuksaan hua. Par kehte hain na... sabse gehre andhere ke baad hi, ek nayi roshni aati hai. Isi mushkil waqt mein, ek nayi umeed ki shuruaat hui.",
+      "type": "incident",
+      "photos": [
+        23,
+        24
+      ],
+      "duration": 25.65
+    },
+    {
+      "title": "WORDS THAT INSPIRED US",
+      "eyebrow": "CHAIRMAN ASHOK MINDA JI · LEADERSHIP MESSAGE",
+      "text": "Aaj aap us billi ki tarah hain, jisne sab kuch kho diya hai. Lekin agar aap apni parchhai dekhenge... toh aapko apne andar ek sher nazar aayega.",
+      "type": "quote-lion",
+      "photos": [
+        "catLion"
+      ],
+      "duration": 35.9
+    },
+    {
+      "title": "THREE DEDICATED TEAMS",
+      "eyebrow": "ONE CONTINUITY PLAN · ACROSS THREE LOCATIONS",
+      "text": "Ashok Minda Ji ki guidance mein humne teen dedicated teams banayi — Ravi Mittal Ji (JCB, MCL Noida), Vinod Nandwani Ji (Honda, Pune Plant), aur Mr. Mahender Singh Bhati Ji (Yamaha & Suzuki, Pantnagar).",
+      "type": "three-teams",
+      "photos": [
+        26,
+        31,
+        68
+      ],
+      "duration": 36.04
+    },
+    {
+      "title": "PANTNAGAR & PUNE SUPPORT",
+      "eyebrow": "UNINTERRUPTED PRODUCTION & CUSTOMER DELIVERIES",
+      "text": "Is challenging period mein, Pantnagar aur Pune plants ne humara bahut saath diya. Humne in dono plants ki facilities aur support ke through apni production aur customer deliveries ko continue rakha.",
+      "type": "support",
+      "photos": [
+        33,
+        34,
+        35,
+        26
+      ],
+      "duration": 12.02
+    },
+    {
+      "title": "YAMAHA AUDIT AT PANTNAGAR",
+      "eyebrow": "MR. AKUTAGAWA SHIN-SAN · QUALITY REVIEW",
+      "text": "Saath hi, Pantnagar facility mein Mr. Akutagawa Shin-san dwara Yamaha audit visit bhi kiya gaya. Yeh humare liye continuous improvement aur quality standards ko aur strengthen karne ka ek important step tha.",
+      "type": "audit",
+      "photos": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "duration": 18.65
+    },
+    {
+      "title": "REBUILDING MCL NOIDA",
+      "eyebrow": "PARALLEL OPERATIONS & RECONSTRUCTION",
+      "text": "Usi dauran, humari teams ne MCL Noida mein ek nayi facility develop karne ka kaam bhi shuru kar diya — jahan operations bhi chalte rahe, aur rebuilding ka kaam bhi saath-saath aage badhta raha.",
+      "type": "rebuild",
+      "photos": [
+        27,
+        28,
+        26,
+        29,
+        30,
+        31,
+        32
+      ],
+      "duration": 13.94
+    },
+    {
+      "title": "THE NEW MCL NOIDA FACILITY",
+      "eyebrow": "A NEW CHAPTER · IMPROVED INFRASTRUCTURE",
+      "text": "Aur phir shuru hua ek naya adhyay — yeh hai humari newly developed MCL Noida facility. Improved infrastructure, organised production areas, aur better material management ke saath humne ek naye setup ki shuruaat ki.",
+      "type": "facility",
+      "photos": [
+        48,
+        49,
+        50
+      ],
+      "duration": 19.62
+    },
+    {
+      "title": "LEADERSHIP VISIT & LINE READINESS",
+      "eyebrow": "ASHOK MINDA JI · AKASH MINDA JI · YAMAHA · SUZUKI · HERO",
+      "text": "Humare Chairman Mr. Ashok Minda Ji aur Mr. Akash Minda Ji ne MCL Noida facility visit karke naye production line setups ka review kiya — Yamaha, Suzuki, aur Hero ki production lines ko bhi dekha gaya.",
+      "type": "leadership",
+      "photos": [
+        54,
+        56,
+        57,
+        58,
+        55
+      ],
+      "duration": 19.54
+    },
+    {
+      "title": "YAMAHA CUSTOMER VISIT",
+      "eyebrow": "CUSTOMER CONFIDENCE · ON-THE-SPOT APPROVALS",
+      "text": "Yamaha customer team ne humare naye line setup aur on-time delivery efforts ko appreciate kiya. Visit ke dauran customer handholding aur on-the-spot approvals bhi kiye gaye.",
+      "type": "yamaha",
+      "photos": [
+        59,
+        60,
+        61,
+        62
+      ],
+      "duration": 18.41
+    },
+    {
+      "title": "RECOGNISING OUR PEOPLE",
+      "eyebrow": "MR. MAHENDER SINGH BHATI JI · HOD APPRECIATION",
+      "text": "In sabhi efforts ke liye, humare Business Head, Mr. Mahender Singh Bhati Ji ne sabhi HODs ko unke valuable contributions aur dedicated efforts ke liye appreciate kiya.",
+      "type": "team",
+      "photos": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "duration": 9.48
+    },
+    {
+      "title": "38 EXTERNAL AWARDS & ACCOLADES",
+      "eyebrow": "QUALITY · TEAMWORK · CONTINUOUS IMPROVEMENT",
+      "text": "Aur garv ki baat yeh hai, ki humari organisation ko ab tak 38 external awards mil chuke hain. Yeh achievements humari poori team ki dedication aur customers ke trust ka result hain.",
+      "type": "awards",
+      "photos": [
+        76,
+        78,
+        81,
+        82,
+        83,
+        86,
+        88
+      ],
+      "duration": 16.23
+    },
+    {
+      "title": "AGNI: THE GREAT TEACHER",
+      "eyebrow": "REFLECTION · TRANSFORMATION · NEW BEGINNINGS",
+      "text": "Agni ek mahaan shikshak hai. Sabhyataon ke itihaas mein, agni sadaiv parivartan ka prateek rahi hai. Apne hriday mein yeh vishwas rakhein, ki yeh kshan kisi adbhut nayi shuruaat ka sanket hai.",
+      "type": "poetry",
+      "photos": [
+        "agni"
+      ],
+      "duration": 25.94
+    },
+    {
+      "title": "NEVER-GIVE-UP SPIRIT",
+      "eyebrow": "DETERMINATION · TEAMWORK · RESILIENCE",
+      "text": "Yeh sirf ek facility ka rebuilding nahi... balki humari determination, teamwork, aur never-give-up spirit ka pramaan hai.",
+      "type": "determination",
+      "photos": [
+        48,
+        49,
+        50
+      ],
+      "duration": 19.59
+    },
+    {
+      "title": "STRONGER TOGETHER. MOVING FORWARD.",
+      "eyebrow": "SPARK MINDA · THANK YOU",
+      "text": "Spark Minda... Stronger Together, Moving Forward. Thank You.",
+      "type": "finale",
+      "photos": [],
+      "duration": 3.97
+    }
+  ]
+}
