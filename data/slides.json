@@ -4,14 +4,14 @@
   "catLionBg": "assets/images/brand/cat-lion-shadow.jpg",
   "catLionOrig": "assets/images/brand/cat-lion-ppt-original.jpg",
   "agniBg": "assets/images/brand/agni-transformation.jpg",
-  "audio": "assets/audio/narration.mp3?v=1797781443",
+  "audio": "assets/audio/narration.mp3?v=1797782958",
   "slides": [
     {
       "folder": "slide-01",
       "title": "SPARK MINDA GROUP & MCL NOIDA",
       "eyebrow": "SLIDE 01 · INNOVATION · QUALITY · GROWTH",
       "type": "dynamic",
-      "duration": 31.58,
+      "duration": 32.63,
       "text": "Spark Minda Group automotive components industry ka ek jaana-maana naam hai. MCL Noida plant ek flourishing manufacturing facility thi — world-class infrastructure, advanced systems aur skilled team ke saath.",
       "photos": [
         {
@@ -70,14 +70,14 @@
           "doc": false
         }
       ],
-      "animation": "carousel3d"
+      "animation": "scroll"
     },
     {
       "folder": "slide-02",
       "title": "THE PINK LINE & ADVANCED INFRASTRUCTURE",
       "eyebrow": "SLIDE 02 · WOMEN-LED · IOT · INDEXING · GALLERY",
       "type": "dynamic",
-      "duration": 32,
+      "duration": 33.07,
       "text": "Hamari Pink Line women employees dwara operate, supervise aur manage ki jaati thi. IoT-enabled facilities, dedicated testing lab, automatic indexing systems aur plant policy gallery humari pehchaan thi.",
       "photos": [
         {
@@ -146,14 +146,15 @@
           "panorama": false,
           "doc": false
         }
-      ]
+      ],
+      "animation": "ferris"
     },
     {
       "folder": "slide-03",
       "title": "WORLD-CLASS MANUFACTURING CAPABILITIES",
       "eyebrow": "SLIDE 03 · PAINT SHOP · ED FACILITY · BRP EXPORT",
       "type": "dynamic",
-      "duration": 30.27,
+      "duration": 31.28,
       "text": "Fully developed Paint Shop, world-class ED facility (locks & keyless systems), BRP Export Line, advanced automation aur department teamwork se humara plant continuously grow kar raha tha.",
       "photos": [
         {
@@ -211,14 +212,15 @@
           "panorama": false,
           "doc": false
         }
-      ]
+      ],
+      "animation": "carousel3d"
     },
     {
       "folder": "slide-04",
       "title": "THE UNFORTUNATE INCIDENT",
       "eyebrow": "SLIDE 04 · 30 MAY 2026 · 4:15 PM",
       "type": "incident",
-      "duration": 27.3,
+      "duration": 28.21,
       "text": "Lekin 30 May 2026 ko shaam 4:15 PM par ek unfortunate fire incident hua, jisse plant aur infrastructure ko kaafi nuksaan hua. Saalon ki mehnat se bani facility ko rebuild karna ek bada challenge tha.",
       "photos": [
         {
@@ -251,28 +253,50 @@
       "title": "EMERGENCY RESPONSE & SAFE EVACUATION",
       "eyebrow": "SLIDE 05 · ERT 4:17 PM · ZERO INJURIES · 4:36 AM",
       "type": "ert",
-      "duration": 31.5,
+      "duration": 32.55,
       "text": "4:17 PM par ERT activate ki gayi aur sabhi associates ko safely evacuate karaya gaya — kisi ko koi injury nahi hui. 31 May subah 4:36 AM par fire extinguish kar diya gaya.",
       "photos": [
         {
-          "src": "assets/images/slide-05/image8.jpeg",
-          "name": "image8.jpeg",
-          "label": "Shop-Floor Quality & Safety KPI Board",
-          "w": 521,
-          "h": 412,
-          "ratio": 1.2646,
+          "src": "assets/images/slide-05/screenshot-2026-12-20-at-9.26.34-pm.png",
+          "name": "screenshot-2026-12-20-at-9.26.34-pm.png",
+          "label": "Screenshot 2026 12 20 At 9.26.34 Pm",
+          "w": 1196,
+          "h": 826,
+          "ratio": 1.4479,
           "portrait": false,
           "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-05/image17.jpeg",
-          "name": "image17.jpeg",
-          "label": "Safety Briefing & Floor Alignment",
-          "w": 521,
-          "h": 373,
-          "ratio": 1.3968,
+          "src": "assets/images/slide-05/screenshot-2026-12-20-at-9.25.51-pm.jpg",
+          "name": "screenshot-2026-12-20-at-9.25.51-pm.jpg",
+          "label": "Screenshot 2026 12 20 At 9.25.51 Pm",
+          "w": 1600,
+          "h": 870,
+          "ratio": 1.8391,
           "portrait": false,
+          "panorama": true,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-05/screenshot-2026-12-20-at-9.26.50-pm.jpg",
+          "name": "screenshot-2026-12-20-at-9.26.50-pm.jpg",
+          "label": "Screenshot 2026 12 20 At 9.26.50 Pm",
+          "w": 1464,
+          "h": 804,
+          "ratio": 1.8209,
+          "portrait": false,
+          "panorama": true,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-05/screenshot-2026-12-20-at-9.27.20-pm.png",
+          "name": "screenshot-2026-12-20-at-9.27.20-pm.png",
+          "label": "Screenshot 2026 12 20 At 9.27.20 Pm",
+          "w": 576,
+          "h": 1046,
+          "ratio": 0.5507,
+          "portrait": true,
           "panorama": false,
           "doc": false
         }
@@ -283,7 +307,7 @@
       "title": "THE WORDS THAT GAVE US STRENGTH",
       "eyebrow": "SLIDE 06 · CHAIRMAN ASHOK MINDA JI · CAT & LION",
       "type": "quote-lion",
-      "duration": 63.27,
+      "duration": 65.38,
       "text": "Aap jo ho abhi billi ke samaan ho, jiska sab kuch kho chuka hai… Lekin agar aap apni parchhai dekhoge, toh aap SHER ho! Aapke andar itni capabilities hain.",
       "photos": []
     },
@@ -292,7 +316,7 @@
       "title": "IMMEDIATE ACTIONS & COMMUNICATION",
       "eyebrow": "SLIDE 07 · SAFETY ADVISORY · WAR ROOM",
       "type": "info-gallery",
-      "duration": 36.35,
+      "duration": 37.56,
       "text": "Safety, customer communication aur business continuity par immediate focus raha. Group-wide Safety Advisory release ki gayi, MCL Noida mein War Room bana, aur customer-wise champions nominate hue.",
       "highlights": [
         {
@@ -341,7 +365,7 @@
       "title": "NOIDA CONTROL ROOM & TEN CFTs",
       "eyebrow": "SLIDE 08 · CENTRAL COMMAND · ZERO LINE STOPPAGE",
       "type": "info-gallery",
-      "duration": 31.29,
+      "duration": 32.33,
       "text": "Noida mein central Control Room Mr. Akash Minda Ji, Pramod Ji aur Mr. Sumit Doseja Ji ke leadership mein operate hua. Yahin se 10 dedicated Cross-Functional Teams (CFTs) form ki gayi.",
       "highlights": [
         {
@@ -390,7 +414,7 @@
       "title": "PANTNAGAR TEAM: YAMAHA, SUZUKI & PAINT SHOP",
       "eyebrow": "SLIDE 09 · SUPPORT CENTRE · PANTNAGAR",
       "type": "roster-gallery",
-      "duration": 32.21,
+      "duration": 33.28,
       "text": "Mr. Mahender Singh Bhati Ji aur Mr. L. M. Joshi Ji ke leadership mein team ne B. C. Sharma Ji aur Neeraj Sharma Ji ke saath Pantnagar mein restoration sambhala.",
       "roster": [
         {
@@ -466,7 +490,7 @@
       "title": "PUNE TEAM: HONDA & HERO",
       "eyebrow": "SLIDE 10 · SUPPORT CENTRE · PUNE",
       "type": "roster-gallery",
-      "duration": 31.25,
+      "duration": 32.29,
       "text": "Pune plant bhi recovery ka important support centre bana. Honda production Ganesh Kadam Ji ne aur Hero supplies Sukhpal Ji ne manage ki.",
       "roster": [
         {
@@ -484,35 +508,69 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-10/photo-31.jpg",
-          "name": "photo-31.jpg",
-          "label": "Pune Plant · Honda Line Support",
-          "w": 648,
-          "h": 486,
+          "src": "assets/images/slide-10/photo-2026-12-20-20-52-12.jpg",
+          "name": "photo-2026-12-20-20-52-12.jpg",
+          "label": "Photo 2026 12 20 20 52 12",
+          "w": 1280,
+          "h": 960,
           "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-10/photo-32.jpg",
-          "name": "photo-32.jpg",
-          "label": "Pune Plant · Hero Supply Readiness",
-          "w": 648,
-          "h": 486,
+          "src": "assets/images/slide-10/photo-2026-12-20-20-52-11.jpg",
+          "name": "photo-2026-12-20-20-52-11.jpg",
+          "label": "Photo 2026 12 20 20 52 11",
+          "w": 960,
+          "h": 1280,
+          "ratio": 0.75,
+          "portrait": true,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-10/photo-2026-12-20-20-52-11-2.jpg",
+          "name": "photo-2026-12-20-20-52-11-2.jpg",
+          "label": "Photo 2026 12 20 20 52 11 2",
+          "w": 1280,
+          "h": 960,
           "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
+        },
+        {
+          "src": "assets/images/slide-10/photo-2026-12-20-20-45-31.jpg",
+          "name": "photo-2026-12-20-20-45-31.jpg",
+          "label": "Photo 2026 12 20 20 45 31",
+          "w": 960,
+          "h": 1280,
+          "ratio": 0.75,
+          "portrait": true,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-10/photo-2026-12-20-20-54-43.jpg",
+          "name": "photo-2026-12-20-20-54-43.jpg",
+          "label": "Photo 2026 12 20 20 54 43",
+          "w": 576,
+          "h": 1280,
+          "ratio": 0.45,
+          "portrait": true,
+          "panorama": false,
+          "doc": false
         }
-      ]
+      ],
+      "animation": "pop"
     },
     {
       "folder": "slide-11",
       "title": "NOIDA TEAM: RESTORATION & SUPPORT",
       "eyebrow": "SLIDE 11 · FUNCTIONAL LEADERSHIP · MCL NOIDA",
       "type": "roster-gallery",
-      "duration": 41.37,
+      "duration": 42.75,
       "text": "MCL Noida mein JCB (Vinod Koul Ji), ED (Girish Ji & Shailendra Ji), Maintenance (Sanjay Sharma Ji), Purchase, Marketing aur Quality teams ne poori zimmedari sambhali.",
       "roster": [
         {
@@ -538,6 +596,10 @@
         {
           "role": "Quality",
           "name": "Mr. Anil Chaudhary Ji & Sanjeev Ji"
+        },
+        {
+          "role": "Product designing ",
+          "name": "Mr. Anil Gupta ji  , Mr. Atin Ji and Mr. Sainesh Sharma Ji "
         }
       ],
       "photos": [
@@ -585,14 +647,15 @@
           "panorama": false,
           "doc": false
         }
-      ]
+      ],
+      "animation": "fan"
     },
     {
       "folder": "slide-12",
       "title": "CUSTOMER APPROVALS & UNINTERRUPTED SUPPLIES",
       "eyebrow": "SLIDE 12 · ON-THE-SPOT APPROVALS · TRUST",
       "type": "dynamic",
-      "duration": 36.8,
+      "duration": 38.03,
       "text": "Pantnagar aur Pune plants ke liye on-the-spot customer approvals liye gaye. Parallel efforts se kisi bhi customer ki production line ko rukne nahi diya gaya.",
       "photos": [
         {
@@ -628,14 +691,15 @@
           "panorama": false,
           "doc": false
         }
-      ]
+      ],
+      "animation": "fade"
     },
     {
       "folder": "slide-13",
       "title": "RESTORATION MILESTONES: 31 MAY & 1 JUNE",
       "eyebrow": "SLIDE 13 · RAPID RESPONSE TIMELINE",
       "type": "timeline-gallery",
-      "duration": 44.48,
+      "duration": 45.96,
       "text": "31 May subah 11:00 AM se hi temporary readiness, IT restoration, Pantnagar & Pune allocation aur 10 CFTs form ho gayi. 1 June 10:00 AM permanent facility work start hua.",
       "events": [
         {
@@ -693,7 +757,7 @@
       "title": "PRODUCTION & INFRASTRUCTURE RESTORATION",
       "eyebrow": "SLIDE 14 · 2 JUNE – 7 JUNE MILESTONES",
       "type": "timeline-gallery",
-      "duration": 50.28,
+      "duration": 51.95,
       "text": "2 June store readiness, 3 June Electronic Division, 4 June Pantnagar invoicing & Noida Mechanical Assembly, 6 June Pune Honda & Hero, aur 7 June Control Unit supply shuru hui.",
       "events": [
         {
@@ -701,23 +765,23 @@
           "d": "Child Part & Finished Goods Store readiness"
         },
         {
-          "t": "03 Jun · 04:00 PM",
+          "t": " June",
           "d": "Electronic Division readiness at MCL Noida"
         },
         {
-          "t": "04 Jun · 02:00 AM",
+          "t": " June",
           "d": "Invoicing started from Pantnagar"
         },
         {
-          "t": "04 Jun · 06:00 PM",
+          "t": " June",
           "d": "Mechanical Assembly setup ready in Noida"
         },
         {
-          "t": "06 Jun · 05:00 PM",
+          "t": " June",
           "d": "Honda & Hero operations restored in Pune"
         },
         {
-          "t": "07 Jun",
+          "t": " June",
           "d": "Control Unit supply & inspection started"
         }
       ],
@@ -795,7 +859,7 @@
       "title": "REBUILDING A STRONGER MCL NOIDA",
       "eyebrow": "SLIDE 15 · STRONGER · ORGANISED · EFFICIENT",
       "type": "dynamic",
-      "duration": 29.41,
+      "duration": 30.39,
       "text": "Ek taraf Pantnagar aur Pune support kar rahe the, doosri taraf MCL Noida mein hum ek stronger, better organised aur more efficient manufacturing facility establish kar rahe the.",
       "photos": [
         {
@@ -871,7 +935,7 @@
       "title": "LEADERSHIP & CUSTOMER CONFIDENCE",
       "eyebrow": "SLIDE 16 · ASHOK MINDA JI · AKASH MINDA JI · YAMAHA",
       "type": "dynamic",
-      "duration": 30.86,
+      "duration": 31.89,
       "text": "Chairman Mr. Ashok Minda Ji aur Mr. Akash Minda Ji ne Yamaha, Suzuki aur Hero lines ka review kiya. Yamaha team ne naye setup aur on-time delivery ko appreciate kiya.",
       "photos": [
         {
@@ -936,7 +1000,7 @@
       "title": "YAMAHA AUDIT AT PANTNAGAR",
       "eyebrow": "SLIDE 17 · MR. AKUTAGAWA SHIN-SAN · QUALITY REVIEW",
       "type": "dynamic",
-      "duration": 22.22,
+      "duration": 22.96,
       "text": "Pantnagar facility mein Mr. Akutagawa Shin-san dwara Yamaha audit visit kiya gaya — manufacturing processes aur quality systems ka comprehensive review.",
       "photos": [
         {
@@ -1012,7 +1076,7 @@
       "title": "SAFETY, LEARNING & CONTINUOUS IMPROVEMENT",
       "eyebrow": "SLIDE 18 · GROUP SAFETY INITIATIVES",
       "type": "info-gallery",
-      "duration": 35.45,
+      "duration": 36.63,
       "text": "De-risking lines, 3rd-party safety audits, higher safety budget, GCEO/ED reviews, Gemba training by Sawamura San, Spark Minda Safety Manual aur preventive fire checks par focus raha.",
       "highlights": [
         {
@@ -1061,7 +1125,7 @@
       "title": "TEAM APPRECIATION & 38 EXTERNAL AWARDS",
       "eyebrow": "SLIDE 19 · HOD APPRECIATION · EXCELLENCE",
       "type": "awards-mixed",
-      "duration": 25.05,
+      "duration": 25.88,
       "text": "Business Head Mr. Mahender Singh Bhati Ji ne sabhi HODs ko appreciate kiya. Humari organisation ko ab tak 38 external awards mil chuke hain — team dedication aur trust ka result.",
       "photos": [
         {
@@ -1185,14 +1249,15 @@
           "panorama": true,
           "doc": true
         }
-      ]
+      ],
+      "animation": "fan"
     },
     {
       "folder": "slide-20",
       "title": "AGNI: THE GREAT TEACHER",
       "eyebrow": "SLIDE 20 · CLOSING POEM & REFLECTION",
       "type": "poetry",
-      "duration": 48.11,
+      "duration": 49.71,
       "text": "अग्नि एक महान शिक्षक है। सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है। अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।",
       "photos": []
     },
@@ -1201,7 +1266,7 @@
       "title": "STRONGER TOGETHER. MOVING FORWARD.",
       "eyebrow": "SLIDE 21 · SPARK MINDA · THANK YOU",
       "type": "finale",
-      "duration": 4.7,
+      "duration": 4.85,
       "text": "Spark Minda. Stronger Together. Moving Forward. Thank You.",
       "photos": []
     }
