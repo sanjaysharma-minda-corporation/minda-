@@ -1,0 +1,2999 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06294a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Spark Minda | MCL Noida — Journey &amp; Transformation</title>
+<style>
+:root{
+  --navy:#06294a;
+  --navy2:#0a4576;
+  --blue:#0877c9;
+  --blue2:#38a8f0;
+  --ink:#143652;
+  --muted:#5c768e;
+  --line:#d6e4ef;
+  --ice:#f1f7fc;
+  --pink:#dd438a;
+  --gold:#c6922c;
+  --radius:12px;
+  --hdr-h:58px;
+  --nar-h:48px;
+  --ctrl-h:44px;
+  --pad-x:18px;
+  --pad-y:10px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#06294a;
+  color:var(--ink);
+  font-family:Inter,"Segoe UI","Aptos",system-ui,-apple-system,Arial,sans-serif;
+  user-select:none;
+}
+button{font:inherit;color:inherit}
+
+/* =========================================================
+   STAGE — rotates cleanly when CSS Forced Landscape is active
+   ========================================================= */
+#stage{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#f4f9fd;
+  transform-origin:center center;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+body.force-landscape #stage{
+  position:fixed;
+  inset:auto;
+  top:50%;
+  left:50%;
+  width:100vh;
+  height:100vw;
+  width:100dvh;
+  height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+
+/* =========================================================
+   PORTRAIT ORIENTATION LOCK OVERLAY (Android / Touch Portrait)
+   ========================================================= */
+#rotate-lock{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:28px 24px;
+  text-align:center;
+  color:#fff;
+  background:
+    radial-gradient(circle at 20% 15%,#0e6ab055 0%,transparent 48%),
+    radial-gradient(circle at 85% 90%,#38a8f033 0%,transparent 45%),
+    linear-gradient(155deg,#041c33 0%,#06294a 55%,#094678 100%);
+}
+.rotate-logo{
+  width:168px;
+  max-width:60vw;
+  height:auto;
+  padding:10px 14px;
+  border-radius:10px;
+  background:#ffffff;
+  box-shadow:0 12px 34px #00000040;
+  margin-bottom:4px;
+}
+.phone-anim{
+  width:72px;
+  height:72px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  background:#ffffff14;
+  border:1px solid #ffffff2b;
+  box-shadow:0 16px 40px #00000033;
+}
+.phone-svg{
+  width:42px;
+  height:42px;
+  stroke:#63c1ff;
+  fill:none;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  animation:rotatePhone 2.4s ease-in-out infinite;
+}
+@keyframes rotatePhone{
+  0%,15%{transform:rotate(0deg)}
+  45%,75%{transform:rotate(-90deg)}
+  100%{transform:rotate(0deg)}
+}
+#rotate-lock h2{
+  margin:0;
+  font-size:clamp(22px,6.2vw,30px);
+  letter-spacing:-.035em;
+  line-height:1.1;
+  color:#fff;
+}
+#rotate-lock p{
+  margin:0;
+  max-width:320px;
+  font-size:14px;
+  line-height:1.5;
+  color:#cce3f5;
+}
+.lock-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+  width:min(290px,100%);
+  margin-top:6px;
+}
+.lock-primary{
+  border:0;
+  border-radius:10px;
+  padding:14px 18px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#fff;
+  background:linear-gradient(135deg,#0877c9,#259be8);
+  box-shadow:0 12px 30px #0877c955;
+  cursor:pointer;
+}
+.lock-primary:active{transform:scale(.98)}
+.lock-secondary{
+  border:1px solid #ffffff40;
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#e4f1fb;
+  background:#ffffff10;
+  cursor:pointer;
+}
+.lock-note{
+  font-size:11px;
+  color:#9dc4e2;
+  max-width:290px;
+  min-height:14px;
+}
+
+/* Show landscape lock on portrait mobile/tablet viewports unless forced landscape is active */
+@media (orientation:portrait) and (max-width:960px){
+  body:not(.force-landscape) #rotate-lock{display:flex}
+}
+/* Also ensure coarse-pointer portrait devices of any width get the lock */
+@media (orientation:portrait) and (pointer:coarse){
+  body:not(.force-landscape) #rotate-lock{display:flex}
+}
+
+/* =========================================================
+   INTRO COVER (Full-bleed executive widescreen)
+   ========================================================= */
+#intro{
+  position:absolute;
+  inset:0;
+  z-index:40;
+  display:grid;
+  grid-template-columns:42% 58%;
+  background:
+    radial-gradient(circle at 12% 18%,#0f6eb438 0%,transparent 48%),
+    linear-gradient(135deg,#041c33 0%,#06294a 52%,#0a487b 100%);
+  color:#fff;
+  overflow:hidden;
+}
+.intro-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(22px,4.5vw,72px) clamp(20px,3.2vw,52px);
+  position:relative;
+  z-index:2;
+}
+.intro-logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:8px 14px;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 12px 30px #0000002e;
+  margin-bottom:clamp(16px,3.5vh,40px);
+}
+.intro-logo-wrap img{
+  height:clamp(28px,4.2vh,44px);
+  width:auto;
+  object-fit:contain;
+  display:block;
+}
+.intro-kicker{
+  font-size:clamp(10px,.9vw,12px);
+  font-weight:800;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#79c8ff;
+}
+#intro h1{
+  margin:10px 0 12px;
+  font-size:clamp(34px,5.8vw,86px);
+  line-height:.92;
+  letter-spacing:-.055em;
+  font-weight:900;
+  color:#fff;
+}
+#intro h1 span{
+  background:linear-gradient(90deg,#5ec2ff,#9de0ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.intro-sub{
+  font-size:clamp(11px,1.05vw,16px);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#c4def2;
+  font-weight:650;
+  line-height:1.45;
+}
+.intro-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:clamp(12px,2.2vh,22px);
+}
+.intro-pill{
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:99px;
+  border:1px solid #ffffff28;
+  background:#ffffff10;
+  color:#dceefa;
+}
+.intro-cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:clamp(18px,3.2vh,34px);
+}
+.start-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:0;
+  border-radius:10px;
+  padding:clamp(11px,1.7vh,16px) clamp(18px,2.2vw,28px);
+  background:linear-gradient(135deg,#0877c9,#2ca4f0);
+  color:#fff;
+  font-size:clamp(12px,1vw,15px);
+  font-weight:850;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 14px 36px #00000040,0 0 0 1px #ffffff24 inset;
+  transition:transform .2s,box-shadow .2s;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px #00000050}
+.start-btn:active{transform:scale(.98)}
+.intro-fs-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #ffffff38;
+  border-radius:10px;
+  padding:clamp(11px,1.7vh,16px) clamp(13px,1.4vw,18px);
+  background:#ffffff10;
+  color:#e2f0fa;
+  font-size:clamp(11px,.88vw,13px);
+  font-weight:750;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .2s;
+}
+.intro-fs-btn:hover{background:#ffffff1f}
+
+/* Intro right visual collage — Top wide hero + bottom 2 landscape tiles */
+.intro-collage{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1.25fr 1fr;
+  gap:10px;
+  padding:14px 14px 14px 6px;
+  min-height:0;
+  min-width:0;
+}
+.intro-tile{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 20px 50px #00000042;
+  border:1px solid #ffffff26;
+  background:#0a3052;
+  min-height:0;
+}
+.intro-tile.big{grid-column:span 2}
+.intro-tile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  display:block;
+  transition:transform 6s ease;
+}
+.intro-tile:hover img{transform:scale(1.04)}
+.intro-tile span{
+  position:absolute;
+  left:10px;
+  bottom:10px;
+  padding:4px 9px;
+  border-radius:6px;
+  background:#05223dcc;
+  backdrop-filter:blur(6px);
+  border:1px solid #ffffff24;
+  color:#eaf5ff;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+/* =========================================================
+   MAIN DECK & SLIDE SHELL (Maximizes photo viewport!)
+   ========================================================= */
+#deck{
+  display:none;
+  position:absolute;
+  inset:0;
+  bottom:var(--ctrl-h);
+  overflow:hidden;
+  background:linear-gradient(155deg,#f8fbfe 0%,#edf5fc 100%);
+}
+body.captions-off{--nar-h:0px}
+.slide{
+  position:absolute;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  padding:var(--pad-y) var(--pad-x);
+  gap:8px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 96% 0%,#d7ecfc88 0%,transparent 34%),
+    linear-gradient(155deg,#ffffff 0%,#f1f7fc 100%);
+}
+.slide.active{
+  display:flex;
+  animation:slideFade .45s cubic-bezier(.2,.82,.2,1) both;
+}
+@keyframes slideFade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Unified slim header bar */
+.slide-header{
+  height:var(--hdr-h);
+  flex:0 0 var(--hdr-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:0 14px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  box-shadow:0 4px 16px #0d3a600b;
+  position:relative;
+  overflow:hidden;
+}
+.slide-header::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:linear-gradient(180deg,var(--blue),var(--blue2));
+}
+.hdr-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  flex:1;
+}
+.hdr-logo{
+  height:24px;
+  width:auto;
+  object-fit:contain;
+  flex:0 0 auto;
+  display:block;
+}
+.hdr-divider{
+  width:1px;
+  height:26px;
+  background:var(--line);
+  flex:0 0 auto;
+}
+.hdr-titles{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1px;
+}
+.eyebrow{
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--blue);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.slide-header h2{
+  margin:0;
+  font-size:clamp(16px,1.95vw,28px);
+  line-height:1.05;
+  letter-spacing:-.035em;
+  font-weight:900;
+  color:var(--navy);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.hdr-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+}
+.slide-num{
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.14em;
+  color:var(--navy);
+  background:var(--ice);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:5px 10px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Main photo canvas — takes ALL remaining height */
+.content{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  overflow:hidden;
+}
+
+/* Slim narration caption strip */
+.narration{
+  height:var(--nar-h);
+  flex:0 0 var(--nar-h);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 14px;
+  border-radius:9px;
+  background:linear-gradient(90deg,#06294a,#0c4575);
+  color:#fff;
+  box-shadow:0 4px 16px #06294a1f;
+  overflow:hidden;
+  transition:height .2s,opacity .2s;
+}
+body.captions-off .narration{display:none}
+.nar-tag{
+  flex:0 0 auto;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#79cbff;
+  padding:3px 7px;
+  border-radius:5px;
+  background:#ffffff14;
+  border:1px solid #ffffff20;
+}
+.narration p{
+  margin:0;
+  font-size:clamp(11px,1.05vw,14px);
+  line-height:1.28;
+  font-weight:500;
+  color:#eef6fc;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* =========================================================
+   SMART PHOTO FRAME (Edge-to-edge fill OR ambient-fit contain)
+   ========================================================= */
+.photo{
+  position:relative;
+  margin:0;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#0a2540;
+  border:1px solid #cfdceb;
+  box-shadow:0 10px 28px #0a2d4d1a;
+  cursor:zoom-in;
+  display:block;
+}
+.photo-ambient{
+  position:absolute;
+  inset:-18px;
+  background-size:cover;
+  background-position:center;
+  filter:blur(22px) brightness(.9) saturate(1.15);
+  opacity:.55;
+  transform:scale(1.1);
+  pointer-events:none;
+}
+.photo.contain.light-bg{
+  background:#eaf2f9;
+}
+.photo.contain.light-bg .photo-ambient{
+  opacity:.24;
+  filter:blur(26px) brightness(1.08) saturate(1.1);
+}
+.photo img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  display:block;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.photo.cover img{
+  object-fit:cover;
+  object-position:var(--focus,center 24%);
+}
+.photo.contain img{
+  object-fit:contain;
+  object-position:center;
+}
+.photo:hover img{transform:scale(1.025)}
+.photo.contain:hover img{transform:scale(1.015)}
+.photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ffffff2e;
+}
+.photo-caption{
+  position:absolute;
+  left:10px;
+  right:42px;
+  bottom:10px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  pointer-events:none;
+}
+.photo-caption span{
+  display:inline-block;
+  max-width:100%;
+  padding:5px 10px;
+  border-radius:7px;
+  background:#05223dc9;
+  backdrop-filter:blur(6px);
+  border:1px solid #ffffff26;
+  color:#fff;
+  font-size:clamp(9px,.76vw,11px);
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.photo-caption.subtle{opacity:0;transform:translateY(4px);transition:.22s}
+.photo:hover .photo-caption.subtle{opacity:1;transform:none}
+.photo-zoom-hint{
+  position:absolute;
+  right:9px;
+  bottom:9px;
+  z-index:3;
+  width:26px;
+  height:26px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  background:#05223db8;
+  border:1px solid #ffffff2e;
+  color:#fff;
+  font-size:12px;
+  opacity:.72;
+  transition:.2s;
+  pointer-events:none;
+}
+.photo:hover .photo-zoom-hint{opacity:1;background:#0877c9}
+
+/* Accent top bars for special cards */
+.photo.accent-pink{box-shadow:0 12px 30px #dd438a28;border-color:#eb9ec2}
+.photo.accent-pink::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pink);z-index:4;pointer-events:none;
+}
+.photo.accent-blue::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--blue);z-index:4;pointer-events:none;
+}
+
+/* =========================================================
+   AUTO-CYCLING SPOTLIGHT VIEWS (Every photo gets HUGE space!)
+   ========================================================= */
+.stage-views{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.stage-view{
+  position:absolute;
+  inset:0;
+  display:grid;
+  gap:10px;
+  min-height:0;
+  min-width:0;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(.992);
+  transition:opacity .48s cubic-bezier(.2,.8,.2,1),transform .48s cubic-bezier(.2,.8,.2,1),visibility .48s;
+}
+.stage-view.active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:scale(1);
+}
+.view-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 5px;
+  border-radius:99px;
+  background:#eaf3fb;
+  border:1px solid var(--line);
+}
+.view-dot{
+  border:0;
+  cursor:pointer;
+  height:20px;
+  min-width:22px;
+  padding:0 7px;
+  border-radius:99px;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.03em;
+  transition:.18s;
+}
+.view-dot:hover{background:#d4e7f7;color:var(--navy)}
+.view-dot.active{
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 2px 8px #0877c944;
+}
+
+/* Reusable grid presets for huge photos */
+.grid-hero-side{
+  display:grid;
+  grid-template-columns:1.42fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:10px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.grid-hero-side > :first-child{grid-row:span 2}
+
+.grid-pair{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr;
+}
+.grid-pair-wide-left{
+  grid-template-columns:1.35fr 1fr;
+  grid-template-rows:1fr;
+}
+.grid-solo{
+  grid-template-columns:1fr;
+  grid-template-rows:1fr;
+}
+.grid-triple-portrait{
+  grid-template-columns:.88fr .88fr 1.24fr;
+  grid-template-rows:1fr;
+}
+.grid-pano-stack{
+  grid-template-columns:1fr;
+  grid-template-rows:1fr 1fr;
+}
+.grid-pano-split{
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.pano-bottom-row{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:10px;
+  min-height:0;
+}
+
+/* Slide 3: Incident layout */
+.incident-layout{
+  display:grid;
+  grid-template-columns:clamp(148px,19%,230px) 1fr;
+  gap:12px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.incident-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(12px,1.8vw,24px);
+  border-radius:var(--radius);
+  background:linear-gradient(155deg,#052340,#0a578f);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px #06294a28;
+}
+.incident-card::after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  right:-110px;bottom:-110px;
+  border-radius:50%;
+  border:1px solid #ffffff2e;
+  box-shadow:0 0 0 22px #ffffff0c,0 0 0 44px #ffffff07;
+}
+.incident-card small{
+  font-size:9px;
+  letter-spacing:.2em;
+  font-weight:900;
+  color:#8cd0ff;
+  text-transform:uppercase;
+}
+.incident-card strong{
+  font-size:clamp(20px,2.4vw,38px);
+  line-height:.96;
+  letter-spacing:-.045em;
+  position:relative;
+  z-index:1;
+}
+.incident-steps{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:relative;
+  z-index:1;
+}
+.incident-steps span{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#dceefa;
+}
+.incident-steps i{
+  width:7px;height:7px;border-radius:50%;background:#5fc0ff;flex:0 0 auto;
+}
+.incident-photos{
+  display:grid;
+  grid-template-columns:1.38fr 1fr;
+  gap:10px;
+  min-width:0;
+  min-height:0;
+}
+
+/* Slide 11: Awards — HUGE readable certificates + slim KPI strip */
+.awards-layout{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.award-kpis{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:1.45fr repeat(4,1fr);
+  gap:8px;
+}
+.award-kpi-hero{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px;
+  border-radius:9px;
+  background:linear-gradient(120deg,#06294a,#0b619e);
+  color:#fff;
+  box-shadow:0 6px 18px #06294a22;
+}
+.award-kpi-hero strong{
+  font-size:clamp(26px,3.1vw,42px);
+  line-height:.85;
+  letter-spacing:-.06em;
+  color:#ffd87c;
+}
+.award-kpi-hero span{
+  font-size:clamp(9px,.75vw,11px);
+  line-height:1.18;
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#dceefa;
+}
+.award-kpi{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:9px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 4px 12px #0d3a6009;
+}
+.award-kpi span{
+  font-size:clamp(9px,.74vw,11px);
+  font-weight:850;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.award-kpi b{
+  font-size:clamp(20px,2.2vw,30px);
+  line-height:1;
+  color:var(--navy);
+  letter-spacing:-.04em;
+}
+.awards-stage-wrap{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+}
+
+/* Slide 4: Cat & Lion Shadow — Ashok Minda Ji's Quote */
+.quote-lion-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#051e35;
+  border:1px solid #2b4e6e;
+  box-shadow:0 16px 40px #04192c40;
+}
+.quote-lion-stage .bg-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% center;
+  cursor:zoom-in;
+}
+.quote-lion-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#031628e6 0%,#041d34c9 36%,#041d3448 60%,transparent 82%);
+}
+.quote-lion-copy{
+  position:relative;
+  z-index:2;
+  height:100%;
+  width:min(54%,640px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  padding:clamp(18px,3.2vw,52px);
+  color:#fff;
+  pointer-events:none;
+}
+.ql-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  padding:5px 12px;
+  border-radius:99px;
+  border:1px solid #e0ab4e66;
+  background:#d89b3c1f;
+  color:#ffd982;
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:850;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.ql-quote{
+  margin:0;
+  font-size:clamp(18px,2.35vw,34px);
+  line-height:1.24;
+  font-weight:750;
+  letter-spacing:-.02em;
+  color:#f6fbff;
+  text-shadow:0 4px 20px #00000066;
+}
+.ql-quote em{
+  font-style:normal;
+  color:#ffd470;
+  font-weight:900;
+}
+.ql-rule{
+  width:68px;
+  height:3px;
+  border-radius:9px;
+  background:linear-gradient(90deg,#e7b14c,#6bc4ff);
+}
+.ql-author strong{
+  display:block;
+  font-size:clamp(13px,1.25vw,18px);
+  letter-spacing:.02em;
+  color:#fff;
+}
+.ql-author span{
+  display:block;
+  font-size:clamp(10px,.85vw,12px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#b6d5ee;
+  margin-top:2px;
+}
+.ql-pillars{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:2px;
+}
+.ql-pillars span{
+  font-size:clamp(9px,.75vw,10.5px);
+  font-weight:750;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#e4f1fb;
+  padding:4px 9px;
+  border-radius:6px;
+  border:1px solid #ffffff2b;
+  background:#ffffff12;
+}
+
+/* Slide 5: Three Dedicated Teams */
+.teams-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.team-card{
+  position:relative;
+  display:grid;
+  grid-template-rows:1.18fr auto;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid var(--line);
+  box-shadow:0 12px 30px #06294a16;
+  min-height:0;
+}
+.team-card-media{
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+  background:#0a2540;
+}
+.team-card-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 26%;
+  display:block;
+  cursor:zoom-in;
+  transition:transform .5s ease;
+}
+.team-card-media:hover img{transform:scale(1.03)}
+.team-chip{
+  position:absolute;
+  left:10px;
+  top:10px;
+  padding:4px 10px;
+  border-radius:99px;
+  background:#05223de0;
+  backdrop-filter:blur(6px);
+  border:1px solid #6ec4ff66;
+  color:#8cd3ff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.team-card-body{
+  padding:clamp(11px,1.5vw,18px);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  background:linear-gradient(155deg,#06294a,#0a4576);
+  color:#fff;
+  position:relative;
+}
+.team-card-body::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#2da3f0,#ffd470);
+}
+.team-loc{
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:850;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#7dcbff;
+}
+.team-lines{
+  font-size:clamp(16px,1.75vw,25px);
+  line-height:1.08;
+  font-weight:900;
+  letter-spacing:-.025em;
+  color:#fff;
+}
+.team-leader{
+  margin-top:2px;
+  padding-top:7px;
+  border-top:1px solid #ffffff22;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.team-leader small{
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#ffd982;
+  font-weight:800;
+}
+.team-leader strong{
+  font-size:clamp(12px,1.15vw,16px);
+  color:#eef7ff;
+  font-weight:750;
+}
+
+/* Slide 14: Agni Poetry Slide */
+.poetry-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#041b33;
+  border:1px solid #2b4a66;
+  box-shadow:0 16px 42px #04192c45;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(18px,3.2vw,48px) clamp(20px,5vw,76px);
+  text-align:center;
+}
+.poetry-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center bottom;
+  opacity:.95;
+  pointer-events:none;
+}
+.poetry-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center,#041b3366 0%,#031426b3 100%);
+  pointer-events:none;
+}
+.poetry-inner{
+  position:relative;
+  z-index:2;
+  max-width:960px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(8px,1.6vh,16px);
+}
+.poetry-kicker{
+  font-size:clamp(9px,.82vw,11px);
+  font-weight:850;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:#ffd470;
+}
+.poetry-rule{
+  width:72px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ffd470,transparent);
+  margin:2px 0 6px;
+}
+.poetry-line{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  font-size:clamp(15px,2.05vw,29px);
+  line-height:1.32;
+  color:#dcebfa;
+  opacity:.86;
+  transition:opacity .55s ease,color .55s ease,transform .55s ease,text-shadow .55s ease;
+}
+.poetry-line.lead{
+  font-size:clamp(20px,2.65vw,38px);
+  font-weight:700;
+  font-style:normal;
+  letter-spacing:-.01em;
+}
+.poetry-line.lit{
+  opacity:1;
+  color:#ffffff;
+  transform:scale(1.015);
+  text-shadow:0 0 26px #ffd47055;
+}
+.poetry-line.lead.lit{
+  color:#ffe29a;
+}
+
+/* Slide 15: Determination & Recap (reuses closing-layout + 3 pillar badges) */
+.det-pillars{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+  position:relative;
+  z-index:1;
+}
+.det-pillars span{
+  padding:6px 12px;
+  border-radius:99px;
+  border:1px solid #ffffff30;
+  background:#ffffff14;
+  color:#e9f5ff;
+  font-size:clamp(9px,.8vw,11px);
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* Slide 16: Executive Exit / Finale Slide with Logo */
+.finale-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,2.2vh,22px);
+  padding:clamp(20px,4vw,52px);
+  text-align:center;
+  color:#fff;
+  background:
+    radial-gradient(circle at 50% 42%,#1163a455 0%,transparent 52%),
+    radial-gradient(circle at 18% 82%,#d89b3c24 0%,transparent 40%),
+    linear-gradient(155deg,#031628 0%,#06294a 52%,#094475 100%);
+  border:1px solid #2b4f71;
+  box-shadow:0 18px 46px #03152655;
+}
+.finale-stage::before{
+  content:"";
+  position:absolute;
+  width:min(72vw,680px);
+  height:min(72vw,680px);
+  border-radius:50%;
+  border:1px solid #ffffff16;
+  box-shadow:0 0 0 46px #ffffff06,0 0 0 92px #ffffff04;
+  pointer-events:none;
+}
+.finale-stage::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#0877c9,#ffd470,#38a8f0);
+}
+.finale-logo-box{
+  position:relative;
+  z-index:2;
+  padding:clamp(12px,2vh,20px) clamp(22px,3.6vw,42px);
+  border-radius:16px;
+  background:#ffffff;
+  box-shadow:0 20px 60px #00000050,0 0 0 1px #ffffff88;
+}
+.finale-logo-box img{
+  height:clamp(34px,6.2vh,64px);
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
+.finale-tagline{
+  position:relative;
+  z-index:2;
+  margin:0;
+  font-size:clamp(22px,3.8vw,54px);
+  line-height:1.02;
+  letter-spacing:-.04em;
+  font-weight:900;
+  color:#fff;
+}
+.finale-tagline span{
+  background:linear-gradient(90deg,#70c9ff,#ffe29a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.finale-thank{
+  position:relative;
+  z-index:2;
+  font-size:clamp(13px,1.5vw,21px);
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:#ffd982;
+}
+.finale-sub{
+  position:relative;
+  z-index:2;
+  font-size:clamp(10px,.9vw,12px);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#b6d5ee;
+  font-weight:700;
+}
+.finale-actions{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:6px;
+}
+.finale-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:clamp(9px,1.4vh,13px) clamp(15px,2vw,22px);
+  border-radius:10px;
+  border:1px solid #ffffff38;
+  background:#ffffff14;
+  color:#eef7ff;
+  font-size:clamp(11px,.9vw,13px);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.2s;
+}
+.finale-btn:hover{background:#ffffff28;transform:translateY(-1px)}
+.finale-btn.primary{
+  border-color:transparent;
+  background:linear-gradient(135deg,#0877c9,#2ba3f0);
+  box-shadow:0 12px 30px #00000040;
+}
+
+/* Hide redundant bottom narration bar on full-bleed self-contained slides */
+.slide.fullbleed-text .narration{display:none}
+.slide.fullbleed-text .slide-header{display:none}
+
+/* Slide 12: Closing */
+.closing-layout{
+  display:grid;
+  grid-template-columns:36% 64%;
+  gap:12px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.closing-panel{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(18px,3vw,48px);
+  border-radius:var(--radius);
+  background:linear-gradient(150deg,#052340,#0a578f);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 14px 36px #06294a2e;
+}
+.closing-panel::after{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:-120px;bottom:-130px;
+  border-radius:50%;
+  border:1px solid #ffffff2b;
+  box-shadow:0 0 0 28px #ffffff0a,0 0 0 56px #ffffff06;
+}
+.closing-panel small{
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#84cbff;
+  position:relative;
+  z-index:1;
+}
+.closing-panel strong{
+  font-size:clamp(30px,4.4vw,66px);
+  line-height:.94;
+  letter-spacing:-.055em;
+  margin:12px 0 14px;
+  position:relative;
+  z-index:1;
+}
+.closing-panel p{
+  margin:0;
+  font-size:clamp(11px,.95vw,14px);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:#cfe5f7;
+  position:relative;
+  z-index:1;
+}
+.closing-panel .closing-logo{
+  margin-top:clamp(14px,2.5vh,28px);
+  width:max-content;
+  background:#fff;
+  border-radius:8px;
+  padding:6px 12px;
+  position:relative;
+  z-index:1;
+}
+.closing-panel .closing-logo img{
+  height:24px;
+  display:block;
+  object-fit:contain;
+}
+
+/* =========================================================
+   CONTROL BAR
+   ========================================================= */
+#controlbar{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:var(--ctrl-h);
+  z-index:35;
+  display:none;
+  align-items:center;
+  gap:10px;
+  padding:0 var(--pad-x);
+  background:#ffffff;
+  border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px #072f520e;
+}
+.ctrl-btn{
+  width:32px;
+  height:32px;
+  flex:0 0 auto;
+  border:1px solid #d0dfec;
+  border-radius:8px;
+  background:#f4f9fd;
+  color:var(--navy);
+  font-size:15px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:.18s;
+}
+.ctrl-btn:hover{background:#e4f1fb;border-color:#98c4e8}
+.ctrl-btn.primary{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+  font-size:13px;
+}
+.ctrl-btn.primary:hover{background:#0660a5}
+.ctrl-btn.text-pill{
+  width:auto;
+  padding:0 9px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+.ctrl-btn.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+#slideLabel{
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.1em;
+  color:var(--navy);
+  min-width:52px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#trackbar{
+  flex:1;
+  height:7px;
+  border-radius:99px;
+  background:#dce8f3;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+#progress{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--blue2));
+  border-radius:99px;
+  transition:width .14s linear;
+}
+#timeLabel{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--muted);
+  min-width:82px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+/* =========================================================
+   LIGHTBOX (Full-screen photo & certificate zoom!)
+   ========================================================= */
+#lightbox{
+  position:absolute;
+  inset:0;
+  z-index:100;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:#031526ed;
+  backdrop-filter:blur(10px);
+}
+#lightbox.open{display:flex;animation:lbIn .2s ease both}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-media{
+  position:relative;
+  flex:1;
+  width:100%;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 52px;
+}
+.lb-media img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:10px;
+  box-shadow:0 24px 70px #00000080;
+  background:#06213a;
+}
+.lb-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid #ffffff38;
+  background:#ffffff1c;
+  color:#fff;
+  font-size:24px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.lb-nav:hover{background:#0877c9}
+.lb-prev{left:4px}
+.lb-next{right:4px}
+.lb-close{
+  position:absolute;
+  top:12px;
+  right:14px;
+  z-index:2;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #ffffff38;
+  background:#ffffff1c;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.lb-close:hover{background:#dd438a;border-color:#dd438a}
+.lb-bar{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding-top:10px;
+  color:#eef6fc;
+  font-size:13px;
+  font-weight:650;
+  text-align:center;
+}
+.lb-count{
+  padding:3px 9px;
+  border-radius:99px;
+  background:#ffffff1f;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.1em;
+}
+
+/* =========================================================
+   SLIDE OVERVIEW / SORTER MODAL (PPT Grid View)
+   ========================================================= */
+#overview{
+  position:absolute;
+  inset:0;
+  z-index:90;
+  display:none;
+  flex-direction:column;
+  padding:18px;
+  background:#051e35f2;
+  backdrop-filter:blur(10px);
+  color:#fff;
+}
+#overview.open{display:flex;animation:lbIn .2s ease both}
+.ov-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.ov-head h3{
+  margin:0;
+  font-size:16px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#bfe2fb;
+}
+.ov-grid{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  align-content:start;
+  padding-bottom:8px;
+}
+.ov-card{
+  border:1px solid #ffffff26;
+  border-radius:10px;
+  background:#0b3154;
+  padding:0;
+  overflow:hidden;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  transition:.18s;
+}
+.ov-card:hover{border-color:#5ec0ff;transform:translateY(-2px)}
+.ov-card.current{border-color:#38a8f0;box-shadow:0 0 0 2px #38a8f088}
+.ov-thumb{
+  aspect-ratio:16/9;
+  width:100%;
+  overflow:hidden;
+  background:#041a2f;
+  position:relative;
+}
+.ov-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.ov-num{
+  position:absolute;
+  left:6px;
+  top:6px;
+  padding:2px 7px;
+  border-radius:5px;
+  background:#05223ddd;
+  color:#79c8ff;
+  font-size:10px;
+  font-weight:900;
+}
+.ov-meta{
+  padding:8px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.ov-meta strong{
+  font-size:11px;
+  line-height:1.2;
+  color:#fff;
+  display:-webkit-box;
+  -webkit-line-clamp:1;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.ov-meta span{
+  font-size:9px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#9dc4e2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* =========================================================
+   COMPACT MOBILE LANDSCAPE (Real landscape OR Forced 90deg)
+   Maximizes photos to ~70–82% of phone screen height!
+   ========================================================= */
+@media (max-height:540px) and (orientation:landscape){
+  :root{
+    --hdr-h:38px;
+    --nar-h:32px;
+    --ctrl-h:34px;
+    --pad-x:10px;
+    --pad-y:6px;
+    --radius:8px;
+  }
+  .slide{gap:5px}
+  .slide-header{padding:0 10px}
+  .hdr-logo{height:18px}
+  .hdr-divider{height:18px}
+  .eyebrow{display:none}
+  .slide-header h2{font-size:15px}
+  .slide-num{font-size:9px;padding:3px 7px}
+  .narration{padding:0 9px;gap:8px;border-radius:7px}
+  .nar-tag{font-size:8px;padding:2px 5px}
+  .narration p{font-size:10.5px;-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+  .ctrl-btn{width:27px;height:27px;font-size:13px;border-radius:6px}
+  .ctrl-btn.text-pill{padding:0 6px;font-size:8.5px}
+  #slideLabel{font-size:9.5px;min-width:42px}
+  #timeLabel{font-size:9px;min-width:68px}
+  .stage-view,.grid-hero-side,.incident-layout,.incident-photos,.closing-layout,.pano-bottom-row,.award-kpis{gap:6px}
+  .incident-layout{grid-template-columns:138px 1fr}
+  .incident-card{padding:10px}
+  .incident-card strong{font-size:18px}
+  .incident-steps{gap:5px}
+  .incident-steps span{font-size:8.5px}
+  .award-kpi-hero{padding:4px 9px}
+  .award-kpi-hero strong{font-size:21px}
+  .award-kpi-hero span{font-size:8px}
+  .award-kpi{padding:4px 8px}
+  .award-kpi span{font-size:8px}
+  .award-kpi b{font-size:16px}
+  .photo-caption{left:6px;right:32px;bottom:6px}
+  .photo-caption span{font-size:8.5px;padding:3px 6px}
+  .photo-zoom-hint{width:20px;height:20px;font-size:10px;right:6px;bottom:6px}
+  .view-dots{padding:2px 4px;gap:3px}
+  .view-dot{height:17px;min-width:18px;font-size:9px;padding:0 5px}
+  .closing-panel{padding:14px}
+  .closing-panel strong{font-size:28px;margin:8px 0}
+  .closing-panel p{font-size:9.5px}
+  .closing-panel .closing-logo{margin-top:10px}
+  .closing-panel .closing-logo img{height:18px}
+  .intro-copy{padding:14px 20px}
+  .intro-logo-wrap{padding:5px 10px;margin-bottom:10px}
+  .intro-logo-wrap img{height:22px}
+  #intro h1{font-size:34px;margin:6px 0 8px}
+  .intro-sub{font-size:10px}
+  .intro-meta{margin-top:8px;gap:5px}
+  .intro-pill{font-size:8px;padding:3px 7px}
+  .intro-cta-row{margin-top:12px}
+  .start-btn,.intro-fs-btn{padding:9px 14px;font-size:10.5px}
+  .intro-collage{gap:6px;padding:8px 8px 8px 2px}
+  .ov-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .lb-media{padding:4px 44px}
+  .lb-nav{width:34px;height:34px;font-size:20px}
+  .quote-lion-copy{width:62%;padding:14px 20px;gap:8px}
+  .ql-badge{font-size:8px;padding:3px 8px}
+  .ql-quote{font-size:15.5px;line-height:1.22}
+  .ql-author strong{font-size:11.5px}
+  .ql-author span{font-size:8.5px}
+  .ql-pillars{display:none}
+  .teams-grid{gap:7px}
+  .team-card{grid-template-rows:1fr auto}
+  .team-card-body{padding:8px 10px;gap:3px}
+  .team-chip{font-size:8px;padding:2px 7px;top:6px;left:6px}
+  .team-loc{font-size:8px}
+  .team-lines{font-size:13.5px}
+  .team-leader{padding-top:4px}
+  .team-leader small{font-size:7.5px}
+  .team-leader strong{font-size:11px}
+  .poetry-stage{padding:14px 24px}
+  .poetry-inner{gap:6px}
+  .poetry-kicker{font-size:8px}
+  .poetry-rule{margin:0 0 2px}
+  .poetry-line{font-size:13.5px;line-height:1.25}
+  .poetry-line.lead{font-size:17px}
+  .finale-stage{gap:8px;padding:16px}
+  .finale-logo-box{padding:8px 18px;border-radius:11px}
+  .finale-logo-box img{height:30px}
+  .finale-tagline{font-size:24px}
+  .finale-thank{font-size:12px}
+  .finale-sub{font-size:8.5px}
+  .finale-btn{padding:7px 12px;font-size:10px}
+}
+
+/* Mirror compact rules for CSS-forced 90deg landscape (where media queries see portrait height!) */
+body.force-landscape{
+  --hdr-h:38px;
+  --nar-h:32px;
+  --ctrl-h:34px;
+  --pad-x:10px;
+  --pad-y:6px;
+  --radius:8px;
+}
+body.force-landscape .slide{gap:5px}
+body.force-landscape .slide-header{padding:0 10px}
+body.force-landscape .hdr-logo{height:18px}
+body.force-landscape .hdr-divider{height:18px}
+body.force-landscape .eyebrow{display:none}
+body.force-landscape .slide-header h2{font-size:15px}
+body.force-landscape .slide-num{font-size:9px;padding:3px 7px}
+body.force-landscape .narration{padding:0 9px;gap:8px;border-radius:7px}
+body.force-landscape .nar-tag{font-size:8px;padding:2px 5px}
+body.force-landscape .narration p{font-size:10.5px;-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+body.force-landscape .ctrl-btn{width:27px;height:27px;font-size:13px;border-radius:6px}
+body.force-landscape .ctrl-btn.text-pill{padding:0 6px;font-size:8.5px}
+body.force-landscape #slideLabel{font-size:9.5px;min-width:42px}
+body.force-landscape #timeLabel{font-size:9px;min-width:68px}
+body.force-landscape .stage-view,
+body.force-landscape .grid-hero-side,
+body.force-landscape .incident-layout,
+body.force-landscape .incident-photos,
+body.force-landscape .closing-layout,
+body.force-landscape .pano-bottom-row,
+body.force-landscape .award-kpis{gap:6px}
+body.force-landscape .incident-layout{grid-template-columns:138px 1fr}
+body.force-landscape .incident-card{padding:10px}
+body.force-landscape .incident-card strong{font-size:18px}
+body.force-landscape .incident-steps{gap:5px}
+body.force-landscape .incident-steps span{font-size:8.5px}
+body.force-landscape .award-kpi-hero{padding:4px 9px}
+body.force-landscape .award-kpi-hero strong{font-size:21px}
+body.force-landscape .award-kpi-hero span{font-size:8px}
+body.force-landscape .award-kpi{padding:4px 8px}
+body.force-landscape .award-kpi span{font-size:8px}
+body.force-landscape .award-kpi b{font-size:16px}
+body.force-landscape .photo-caption{left:6px;right:32px;bottom:6px}
+body.force-landscape .photo-caption span{font-size:8.5px;padding:3px 6px}
+body.force-landscape .photo-zoom-hint{width:20px;height:20px;font-size:10px;right:6px;bottom:6px}
+body.force-landscape .view-dots{padding:2px 4px;gap:3px}
+body.force-landscape .view-dot{height:17px;min-width:18px;font-size:9px;padding:0 5px}
+body.force-landscape .closing-panel{padding:14px}
+body.force-landscape .closing-panel strong{font-size:28px;margin:8px 0}
+body.force-landscape .closing-panel p{font-size:9.5px}
+body.force-landscape .closing-panel .closing-logo{margin-top:10px}
+body.force-landscape .closing-panel .closing-logo img{height:18px}
+body.force-landscape .intro-copy{padding:14px 20px}
+body.force-landscape .intro-logo-wrap{padding:5px 10px;margin-bottom:10px}
+body.force-landscape .intro-logo-wrap img{height:22px}
+body.force-landscape #intro h1{font-size:34px;margin:6px 0 8px}
+body.force-landscape .intro-sub{font-size:10px}
+body.force-landscape .intro-meta{margin-top:8px;gap:5px}
+body.force-landscape .intro-pill{font-size:8px;padding:3px 7px}
+body.force-landscape .intro-cta-row{margin-top:12px}
+body.force-landscape .start-btn,
+body.force-landscape .intro-fs-btn{padding:9px 14px;font-size:10.5px}
+body.force-landscape .intro-collage{gap:6px;padding:8px 8px 8px 2px}
+body.force-landscape .ov-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.force-landscape .lb-media{padding:4px 44px}
+body.force-landscape .lb-nav{width:34px;height:34px;font-size:20px}
+body.force-landscape .quote-lion-copy{width:62%;padding:14px 20px;gap:8px}
+body.force-landscape .ql-badge{font-size:8px;padding:3px 8px}
+body.force-landscape .ql-quote{font-size:15.5px;line-height:1.22}
+body.force-landscape .ql-author strong{font-size:11.5px}
+body.force-landscape .ql-author span{font-size:8.5px}
+body.force-landscape .ql-pillars{display:none}
+body.force-landscape .teams-grid{gap:7px}
+body.force-landscape .team-card{grid-template-rows:1fr auto}
+body.force-landscape .team-card-body{padding:8px 10px;gap:3px}
+body.force-landscape .team-chip{font-size:8px;padding:2px 7px;top:6px;left:6px}
+body.force-landscape .team-loc{font-size:8px}
+body.force-landscape .team-lines{font-size:13.5px}
+body.force-landscape .team-leader{padding-top:4px}
+body.force-landscape .team-leader small{font-size:7.5px}
+body.force-landscape .team-leader strong{font-size:11px}
+body.force-landscape .poetry-stage{padding:14px 24px}
+body.force-landscape .poetry-inner{gap:6px}
+body.force-landscape .poetry-kicker{font-size:8px}
+body.force-landscape .poetry-rule{margin:0 0 2px}
+body.force-landscape .poetry-line{font-size:13.5px;line-height:1.25}
+body.force-landscape .poetry-line.lead{font-size:17px}
+body.force-landscape .finale-stage{gap:8px;padding:16px}
+body.force-landscape .finale-logo-box{padding:8px 18px;border-radius:11px}
+body.force-landscape .finale-logo-box img{height:30px}
+body.force-landscape .finale-tagline{font-size:24px}
+body.force-landscape .finale-thank{font-size:12px}
+body.force-landscape .finale-sub{font-size:8.5px}
+body.force-landscape .finale-btn{padding:7px 12px;font-size:10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Portrait Landscape Lock Overlay (Android & Touch Portrait) -->
+<div id="rotate-lock" role="dialog" aria-modal="true" aria-label="Rotate device to landscape">
+  <img class="rotate-logo" src="assets/images/spark-minda-logo.png" alt="Spark Minda logo">
+  <div class="phone-anim" aria-hidden="true">
+    <svg class="phone-svg" viewBox="0 0 24 24">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+      <circle cx="12" cy="18.2" r="0.8" fill="#63c1ff" stroke="none"></circle>
+    </svg>
+  </div>
+  <h2>Landscape Mode Locked</h2>
+  <p>This presentation is designed in widescreen landscape so every photo and award certificate appears large and crisp.</p>
+  <div class="lock-actions">
+    <button class="lock-primary" id="lockLandscapeBtn">⟳ Lock Landscape &amp; Fullscreen</button>
+    <button class="lock-secondary" id="forceLandscapeBtn">View in Forced Landscape</button>
+  </div>
+  <div class="lock-note" id="lockNote">Tip: Rotate your phone sideways or tap above to lock fullscreen landscape.</div>
+</div>
+
+<!-- Main Presentation Stage -->
+<div id="stage">
+  <section id="intro">
+    <div class="intro-copy">
+      <div class="intro-logo-wrap">
+        <img src="assets/images/spark-minda-logo.png" alt="Spark Minda logo">
+      </div>
+      <div class="intro-kicker">MCL Noida · Facility Journey</div>
+      <h1>Built back<br><span>stronger.</span></h1>
+      <div class="intro-sub">Resilience · People · Manufacturing Excellence</div>
+      <div class="intro-meta">
+        <span class="intro-pill">16 Slides</span>
+        <span class="intro-pill">38 External Awards</span>
+        <span class="intro-pill">05:06 Narration</span>
+      </div>
+      <div class="intro-cta-row">
+        <button class="start-btn" id="startBtn">▶ Play Presentation</button>
+        <button class="intro-fs-btn" id="introFsBtn" title="Fullscreen Landscape">⛶ Fullscreen</button>
+      </div>
+    </div>
+    <div class="intro-collage">
+      <div class="intro-tile big">
+        <img src="assets/images/photo-48.jpg" alt="MCL Noida main manufacturing floor">
+        <span>New Facility Floor</span>
+      </div>
+      <div class="intro-tile">
+        <img src="assets/images/photo-18.jpg" alt="Team and leadership review on shop floor">
+        <span>Shop-Floor Excellence</span>
+      </div>
+      <div class="intro-tile">
+        <img src="assets/images/photo-50.jpg" alt="MCL Noida facility exterior">
+        <span>MCL Noida Campus</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="deck"></main>
+
+  <footer id="controlbar">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide" title="Previous slide">‹</button>
+    <button class="ctrl-btn primary" id="playPause" aria-label="Pause or resume" title="Play / Pause (Space)">Ⅱ</button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next slide" title="Next slide">›</button>
+    <span id="slideLabel">01 / 16</span>
+    <div id="trackbar" title="Seek timeline"><div id="progress"></div></div>
+    <span id="timeLabel">00:00 / 05:06</span>
+    <button class="ctrl-btn text-pill active" id="ccBtn" title="Toggle captions for even larger photos">CC</button>
+    <button class="ctrl-btn" id="ovBtn" title="Slide overview grid" aria-label="Slide overview">▦</button>
+    <button class="ctrl-btn" id="fsBtn" title="Lock landscape fullscreen" aria-label="Fullscreen landscape">⛶</button>
+  </footer>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo zoom viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close zoom">×</button>
+    <div class="lb-media">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+      <img id="lbImg" alt="Zoomed presentation photo">
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="lb-bar">
+      <span id="lbCaption"></span>
+      <span class="lb-count" id="lbCount">1 / 1</span>
+    </div>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div id="overview" role="dialog" aria-modal="true" aria-label="Slide overview">
+    <div class="ov-head">
+      <h3>Slide Overview · Jump to Slide</h3>
+      <button class="lb-close" style="position:static" id="ovClose" aria-label="Close overview">×</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto" src="assets/audio/narration.mp3"></audio>
+
+<script>
+(async function () {
+  const response = await fetch('data/slides.json');
+  if (!response.ok) throw new Error('Could not load data/slides.json (' + response.status + ')');
+  const deckData = await response.json();
+  const ASSETS = deckData.assets;
+  const META = deckData.meta;
+  const SLIDES = deckData.slides;
+  const LOGO = deckData.logo;
+
+  const deck = document.getElementById('deck');
+  const intro = document.getElementById('intro');
+  const controls = document.getElementById('controlbar');
+  const audioEl = document.getElementById('audio');
+  const progress = document.getElementById('progress');
+  const slideLabel = document.getElementById('slideLabel');
+  const timeLabel = document.getElementById('timeLabel');
+  const playPause = document.getElementById('playPause');
+  const ccBtn = document.getElementById('ccBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const ovBtn = document.getElementById('ovBtn');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('ovGrid');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbCount = document.getElementById('lbCount');
+  const lockNote = document.getElementById('lockNote');
+
+  const cumulative = [0];
+  for (const s of SLIDES) cumulative.push(cumulative[cumulative.length - 1] + s.duration);
+  const totalDuration = cumulative[cumulative.length - 1];
+
+  const fmt = t => {
+    t = Math.max(0, Math.floor(t));
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  };
+
+  /* ---------------------------------------------------------
+     LANDSCAPE LOCK & FULLSCREEN HELPERS (Android-first)
+     --------------------------------------------------------- */
+  function isHardwareLandscape() {
+    return window.innerWidth > window.innerHeight;
+  }
+
+  async function lockLandscapeFullscreen(allowForcedFallback = false) {
+    let locked = false;
+    try {
+      const root = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (root.requestFullscreen) {
+          await root.requestFullscreen({ navigationUI: 'hide' });
+        } else if (root.webkitRequestFullscreen) {
+          await root.webkitRequestFullscreen();
+        }
+      }
+    } catch (_) {}
+
+    try {
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        await screen.orientation.lock('landscape');
+        locked = true;
+      }
+    } catch (_) {}
+
+    if (isHardwareLandscape()) {
+      document.body.classList.remove('force-landscape');
+      return true;
+    }
+
+    if (allowForcedFallback) {
+      // Wait briefly to see if the OS finished rotating after lock()
+      await new Promise(r => setTimeout(r, 250));
+      if (!isHardwareLandscape()) {
+        document.body.classList.add('force-landscape');
+        if (lockNote) lockNote.textContent = 'Landscape view enabled.';
+        return true;
+      }
+    }
+    return locked;
+  }
+
+  function exitForceIfNaturalLandscape() {
+    if (isHardwareLandscape() && document.body.classList.contains('force-landscape')) {
+      document.body.classList.remove('force-landscape');
+    }
+  }
+  window.addEventListener('resize', exitForceIfNaturalLandscape);
+  window.addEventListener('orientationchange', () => setTimeout(exitForceIfNaturalLandscape, 180));
+
+  document.getElementById('lockLandscapeBtn').addEventListener('click', async () => {
+    const ok = await lockLandscapeFullscreen(true);
+    if (!ok && lockNote) {
+      lockNote.textContent = 'Auto-rotate is blocked by this browser. Rotate your phone sideways or tap "View in Forced Landscape".';
+    }
+  });
+  document.getElementById('forceLandscapeBtn').addEventListener('click', () => {
+    document.body.classList.add('force-landscape');
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+    }
+  });
+  document.getElementById('introFsBtn').addEventListener('click', () => lockLandscapeFullscreen(true));
+  fsBtn.addEventListener('click', async () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+      } catch (_) {}
+      document.body.classList.remove('force-landscape');
+    } else {
+      await lockLandscapeFullscreen(true);
+    }
+  });
+
+  /* ---------------------------------------------------------
+     LABELS & SMART PHOTO FIT RULES
+     --------------------------------------------------------- */
+  const PHOTO_LABELS = {
+    6: 'BRP Assembly Line overview',
+    17: 'Manufacturing team on shop floor',
+    18: 'Shop-floor review with leadership',
+    19: 'Surface treatment & automated tank line',
+    20: 'Production line & inspection operations',
+    21: 'Pink Line · BRP Export Line',
+    22: 'Pink Line · women-led operations',
+    23: 'Fire incident · exterior view',
+    24: 'Fire-damaged facility aftermath',
+    26: 'Production floor review & recovery',
+    27: 'Customer welcome & recovery review',
+    28: 'Plant information gallery walkthrough',
+    29: 'Rebuilding progress · shop floor',
+    30: 'Rebuilding progress · new setup',
+    31: 'Restored operations area',
+    32: 'Facility restoration milestone',
+    33: 'Customer team interaction on shop floor',
+    34: 'Customer line walkthrough',
+    35: 'Joint production review',
+    45: 'New testing & quality laboratory',
+    48: 'Main manufacturing floor',
+    49: 'Production & material flow zone',
+    50: 'MCL Noida facility exterior',
+    54: 'Leadership review on the production line',
+    55: 'Leadership walkthrough',
+    56: 'Line readiness review',
+    57: 'Shop-floor inspection',
+    58: 'Production line review',
+    59: 'Yamaha team discussion',
+    60: 'Yamaha customer review session',
+    61: 'Yamaha team on-floor alignment',
+    62: 'Yamaha line readiness check',
+    63: 'Yamaha audit · product & TPM hall review',
+    64: 'Yamaha audit · Mr. Akutagawa Shin-san on shop floor',
+    65: 'Yamaha audit · process inspection',
+    66: 'Yamaha audit · manufacturing line review',
+    67: 'Yamaha audit · closing review',
+    68: 'Business Head & HOD appreciation meeting',
+    69: 'Leadership recognition session',
+    70: 'Team appreciation & camaraderie',
+    71: 'Celebrating our people together',
+    76: 'Suzuki · Best Localization Through VA-VE (2026)',
+    78: 'Mahindra · Supplier Excellence Awards F25/F26',
+    81: 'Ather · Valued Partnership Award (2026)',
+    82: 'CII National 5S Excellence · Silver Award (2026)',
+    83: 'ACMA 23rd Regional Quality Circle · 3rd Position (2026)',
+    86: 'GASE Kaizen Maturity · Platinum Award (2026)',
+    88: 'CII Champions Trophy · 3 Star Champion Award (2026)',
+    catLion: 'Chairman Ashok Minda Ji · Cat & Lion Shadow Inspiration',
+    agni: 'Agni: The Great Teacher · Transformation & New Beginnings'
+  };
+
+  // Gallery sequence per slide for the fullscreen lightbox
+  const SLIDE_GALLERIES = {
+    opening: [20, 18, 17, 19],
+    production: [21, 22, 6],
+    incident: [23, 24],
+    'quote-lion': ['catLion'],
+    'three-teams': [26, 31, 68],
+    support: [33, 34, 35, 26],
+    audit: [63, 64, 65, 66, 67],
+    rebuild: [27, 28, 26, 29, 30, 31, 32],
+    facility: [48, 49, 50, 45],
+    leadership: [54, 56, 55, 57, 58],
+    yamaha: [59, 60, 61, 62],
+    team: [68, 69, 70, 71],
+    awards: [76, 78, 81, 82, 83, 86, 88],
+    poetry: ['agni'],
+    determination: [48, 49, 50],
+    finale: []
+  };
+
+  const SLIDE_THUMBS = {
+    opening: 20, production: 21, incident: 23, 'quote-lion': 'catLion',
+    'three-teams': 26, support: 33, audit: 63, rebuild: 27,
+    facility: 48, leadership: 54, yamaha: 59, team: 68,
+    awards: 81, poetry: 'agni', determination: 48, finale: 'logo'
+  };
+
+  // Auto-select cover vs contain to keep photos HUGE without cropping text/portraits/panoramas
+  function smartFitMode(id, forcedMode) {
+    if (forcedMode) return forcedMode;
+    const m = META[String(id)] || {};
+    const r = m.ratio || 1.33;
+    // Award certificates/flyers/trophies & extreme aspect ratios must never be cropped
+    if ([76, 78, 81, 82, 83, 86, 88].includes(Number(id))) return 'contain light';
+    if (r < 0.85 || r > 1.92) return 'contain';
+    return 'cover';
+  }
+
+  function makePhoto(id, opts = {}) {
+    const label = opts.label || PHOTO_LABELS[id] || 'MCL Noida photograph';
+    const mode = smartFitMode(id, opts.fit);
+    const fig = document.createElement('figure');
+    fig.className = 'photo ' + (mode === 'contain light' ? 'contain light-bg' : mode) + (opts.extra ? ' ' + opts.extra : '');
+    if (opts.focus) fig.style.setProperty('--focus', opts.focus);
+
+    if (mode.startsWith('contain')) {
+      const amb = document.createElement('div');
+      amb.className = 'photo-ambient';
+      amb.style.backgroundImage = `url("${ASSETS[String(id)]}")`;
+      fig.appendChild(amb);
+    }
+
+    const im = document.createElement('img');
+    im.src = ASSETS[String(id)];
+    im.alt = label;
+    im.loading = 'eager';
+    im.decoding = 'async';
+    fig.appendChild(im);
+
+    if (opts.showCaption !== false) {
+      const cap = document.createElement('figcaption');
+      cap.className = 'photo-caption' + (opts.subtle ? ' subtle' : '');
+      const span = document.createElement('span');
+      span.textContent = label;
+      cap.appendChild(span);
+      fig.appendChild(cap);
+    }
+
+    const zoom = document.createElement('span');
+    zoom.className = 'photo-zoom-hint';
+    zoom.textContent = '⤢';
+    zoom.setAttribute('aria-hidden', 'true');
+    fig.appendChild(zoom);
+
+    const gallery = opts.gallery || [id];
+    fig.addEventListener('click', () => openLightbox(gallery, id));
+    return fig;
+  }
+
+  /* ---------------------------------------------------------
+     MULTI-VIEW SPOTLIGHT STAGE (Synced to slide playback!)
+     --------------------------------------------------------- */
+  const slideControllers = []; // index -> { count, setView, getView, manual }
+
+  function buildStageViews(slideIndex, views) {
+    const wrap = document.createElement('div');
+    wrap.className = 'stage-views';
+    const viewEls = views.map((v, idx) => {
+      const el = document.createElement('div');
+      el.className = 'stage-view ' + (v.cls || '') + (idx === 0 ? ' active' : '');
+      v.build(el);
+      wrap.appendChild(el);
+      return el;
+    });
+
+    let activeIdx = 0;
+    let manual = false;
+    const dotEls = [];
+
+    function setView(idx, isManual = false) {
+      const target = Math.max(0, Math.min(viewEls.length - 1, idx));
+      if (isManual) manual = true;
+      if (target === activeIdx) return;
+      viewEls[activeIdx].classList.remove('active');
+      dotEls[activeIdx]?.classList.remove('active');
+      activeIdx = target;
+      viewEls[activeIdx].classList.add('active');
+      dotEls[activeIdx]?.classList.add('active');
+    }
+
+    let dotsEl = null;
+    if (viewEls.length > 1) {
+      dotsEl = document.createElement('div');
+      dotsEl.className = 'view-dots';
+      dotsEl.setAttribute('aria-label', 'Switch photo set');
+      viewEls.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.className = 'view-dot' + (idx === 0 ? ' active' : '');
+        b.textContent = String(idx + 1);
+        b.title = `Photo set ${idx + 1} of ${viewEls.length}`;
+        b.addEventListener('click', e => { e.stopPropagation(); setView(idx, true); });
+        dotsEl.appendChild(b);
+        dotEls.push(b);
+      });
+    }
+
+    slideControllers[slideIndex] = {
+      count: viewEls.length,
+      dotsEl,
+      setView,
+      reset() { manual = false; setView(0, false); },
+      isManual() { return manual; }
+    };
+    return wrap;
+  }
+
+  /* ---------------------------------------------------------
+     SLIDE CONTENT BUILDERS (Every photo BIG & readable!)
+     --------------------------------------------------------- */
+  function contentFor(s, slideIndex) {
+    const c = document.createElement('div');
+    c.className = 'content';
+    const g = SLIDE_GALLERIES[s.type] || s.photos;
+
+    if (s.type === 'opening') {
+      const grid = document.createElement('div');
+      grid.className = 'grid-hero-side';
+      grid.append(
+        makePhoto(20, { gallery: g, focus: 'center 30%' }),
+        makePhoto(18, { gallery: g, focus: 'center 22%' }),
+        makePhoto(17, { gallery: g, focus: 'center 25%' })
+      );
+      c.appendChild(grid);
+    }
+
+    if (s.type === 'production') {
+      const grid = document.createElement('div');
+      grid.className = 'stage-view active grid-pair-wide-left';
+      grid.append(
+        makePhoto(21, { gallery: g, extra: 'accent-pink', label: 'PINK LINE · BRP Export Line', focus: 'center center' }),
+        makePhoto(22, { gallery: g, fit: 'contain', extra: 'accent-blue', label: 'PINK LINE · Women-led team' })
+      );
+      c.appendChild(grid);
+    }
+
+    if (s.type === 'incident') {
+      c.className += ' incident-layout';
+      const card = document.createElement('div');
+      card.className = 'incident-card';
+      card.innerHTML =
+        '<small>The Turning Point</small>' +
+        '<strong>Challenge.<br>Response.<br>Rebuild.</strong>' +
+        '<div class="incident-steps">' +
+        '<span><i></i>Fire incident</span>' +
+        '<span><i></i>Learning &amp; action</span>' +
+        '<span><i></i>Built back stronger</span>' +
+        '</div>';
+      const photos = document.createElement('div');
+      photos.className = 'incident-photos';
+      photos.append(
+        makePhoto(23, { gallery: g, label: 'Fire incident · exterior', focus: 'center 48%' }),
+        makePhoto(24, { gallery: g, fit: 'contain', label: 'Fire-damaged facility aftermath' })
+      );
+      c.append(card, photos);
+    }
+
+    if (s.type === 'quote-lion') {
+      const box = document.createElement('div');
+      box.className = 'quote-lion-stage';
+      const img = document.createElement('img');
+      img.className = 'bg-art';
+      img.src = ASSETS.catLion;
+      img.alt = 'Small cat casting a roaring lion shadow';
+      img.addEventListener('click', () => openLightbox(['catLion'], 'catLion'));
+      const copy = document.createElement('div');
+      copy.className = 'quote-lion-copy';
+      copy.innerHTML =
+        '<div class="ql-badge">★ Chairman’s Words of Inspiration</div>' +
+        '<blockquote class="ql-quote">“Aaj aap us <em>billi</em> ki tarah hain, jisne sab kuch kho diya hai.<br>Lekin agar aap apni parchhai dekhenge…<br>toh aapko apne andar ek <em>sher</em> nazar aayega.”</blockquote>' +
+        '<div class="ql-rule"></div>' +
+        '<div class="ql-author"><strong>Mr. Ashok Minda Ji</strong><span>Chairman · Spark Minda Group</span></div>' +
+        '<div class="ql-pillars"><span>Capabilities</span><span>Strength</span><span>Potential</span></div>';
+      box.append(img, copy);
+      c.appendChild(box);
+    }
+
+    if (s.type === 'three-teams') {
+      const teams = [
+        {
+          chip: 'Team 01',
+          loc: 'MCL Noida Plant',
+          lines: 'JCB Production Lines',
+          leader: 'Ravi Mittal Ji',
+          note: 'Immediate in-house setup',
+          photo: 26
+        },
+        {
+          chip: 'Team 02',
+          loc: 'Pune Plant',
+          lines: 'Honda Production Lines',
+          leader: 'Vinod Nandwani Ji',
+          note: 'Lines shifted & established',
+          photo: 31
+        },
+        {
+          chip: 'Team 03',
+          loc: 'Pantnagar Plant',
+          lines: 'Yamaha & Suzuki Lines',
+          leader: 'Mr. Mahender Singh Bhati Ji',
+          note: 'Support & uninterrupted run',
+          photo: 68
+        }
+      ];
+      const grid = document.createElement('div');
+      grid.className = 'teams-grid';
+      teams.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        const media = document.createElement('div');
+        media.className = 'team-card-media';
+        const im = document.createElement('img');
+        im.src = ASSETS[String(t.photo)];
+        im.alt = `${t.loc} · ${t.lines}`;
+        im.addEventListener('click', () => openLightbox(g, t.photo));
+        const chip = document.createElement('span');
+        chip.className = 'team-chip';
+        chip.textContent = t.chip;
+        media.append(im, chip);
+        const body = document.createElement('div');
+        body.className = 'team-card-body';
+        body.innerHTML =
+          `<div class="team-loc">${t.loc}</div>` +
+          `<div class="team-lines">${t.lines}</div>` +
+          `<div class="team-leader"><small>${t.note}</small><strong>${t.leader}</strong></div>`;
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+      c.appendChild(grid);
+    }
+
+    if (s.type === 'support' || s.type === 'customer') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(33, { gallery: g, label: 'Pantnagar & Pune continuity review', focus: 'center 22%' }),
+            makePhoto(34, { gallery: g, label: 'Production & customer alignment', focus: 'center 22%' })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(35, { gallery: g, label: 'Ensuring customer deliveries', focus: 'center 24%' }),
+            makePhoto(26, { gallery: g, label: 'Dedicated recovery team review', focus: 'center 24%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'rebuild') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-hero-side',
+          build: el => el.append(
+            makePhoto(27, { gallery: g, focus: 'center 22%' }),
+            makePhoto(28, { gallery: g, focus: 'center 25%' }),
+            makePhoto(26, { gallery: g, focus: 'center 24%' })
+          )
+        },
+        {
+          cls: 'grid-triple-portrait',
+          build: el => el.append(
+            makePhoto(29, { gallery: g, fit: 'contain' }),
+            makePhoto(30, { gallery: g, fit: 'contain' }),
+            makePhoto(31, { gallery: g, focus: 'center 26%' })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(31, { gallery: g, focus: 'center 26%' }),
+            makePhoto(32, { gallery: g, focus: 'center 26%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'customer') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(26, { gallery: g, focus: 'center 22%' }),
+            makePhoto(33, { gallery: g, focus: 'center 20%' })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(34, { gallery: g, focus: 'center 24%' }),
+            makePhoto(35, { gallery: g, focus: 'center 24%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'facility') {
+      const grid = document.createElement('div');
+      grid.className = 'grid-hero-side';
+      grid.append(
+        makePhoto(48, { gallery: g, focus: 'center 42%' }),
+        makePhoto(49, { gallery: g, focus: 'center 45%' }),
+        makePhoto(50, { gallery: g, focus: 'center 40%' })
+      );
+      c.appendChild(grid);
+    }
+
+    if (s.type === 'leadership') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(54, { gallery: g, focus: 'center 20%' }),
+            makePhoto(56, { gallery: g, focus: 'center 24%' })
+          )
+        },
+        {
+          cls: 'grid-triple-portrait',
+          build: el => el.append(
+            makePhoto(57, { gallery: g, fit: 'contain' }),
+            makePhoto(58, { gallery: g, fit: 'contain' }),
+            makePhoto(55, { gallery: g, focus: 'center 22%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'yamaha') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(59, { gallery: g, focus: 'center 24%' }),
+            makePhoto(60, { gallery: g, focus: 'center 24%' })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(61, { gallery: g, focus: 'center 24%' }),
+            makePhoto(62, { gallery: g, focus: 'center 24%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'audit') {
+      // Panoramas span FULL width in stacked horizontal bands so nothing is squeezed!
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pano-stack',
+          build: el => el.append(
+            makePhoto(63, { gallery: g, fit: 'contain' }),
+            makePhoto(64, { gallery: g, fit: 'contain' })
+          )
+        },
+        {
+          cls: 'grid-pano-split',
+          build: el => {
+            const bottom = document.createElement('div');
+            bottom.className = 'pano-bottom-row';
+            bottom.append(
+              makePhoto(66, { gallery: g, fit: 'contain' }),
+              makePhoto(67, { gallery: g, focus: 'center 25%' })
+            );
+            el.append(makePhoto(65, { gallery: g, fit: 'contain' }), bottom);
+          }
+        }
+      ]));
+    }
+
+    if (s.type === 'team') {
+      c.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(68, { gallery: g, focus: 'center 42%' }),
+            makePhoto(69, { gallery: g, focus: 'center 25%' })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(70, { gallery: g, fit: 'contain' }),
+            makePhoto(71, { gallery: g, focus: 'center 28%' })
+          )
+        }
+      ]));
+    }
+
+    if (s.type === 'awards') {
+      c.className += ' awards-layout';
+      const kpis = document.createElement('div');
+      kpis.className = 'award-kpis';
+      kpis.innerHTML =
+        '<div class="award-kpi-hero"><strong>38</strong><span>External<br>Awards</span></div>' +
+        '<div class="award-kpi"><span>CII</span><b>25</b></div>' +
+        '<div class="award-kpi"><span>QCFI</span><b>5</b></div>' +
+        '<div class="award-kpi"><span>ACMA</span><b>2</b></div>' +
+        '<div class="award-kpi"><span>Other</span><b>6</b></div>';
+      const wrap = document.createElement('div');
+      wrap.className = 'awards-stage-wrap';
+      wrap.appendChild(buildStageViews(slideIndex, [
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(76, { gallery: g }),
+            makePhoto(78, { gallery: g })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(81, { gallery: g }),
+            makePhoto(82, { gallery: g })
+          )
+        },
+        {
+          cls: 'grid-pair',
+          build: el => el.append(
+            makePhoto(83, { gallery: g }),
+            makePhoto(86, { gallery: g })
+          )
+        },
+        {
+          cls: 'grid-solo',
+          build: el => el.append(
+            makePhoto(88, { gallery: g })
+          )
+        }
+      ]));
+      c.append(kpis, wrap);
+    }
+
+    if (s.type === 'poetry') {
+      const box = document.createElement('div');
+      box.className = 'poetry-stage';
+      const bg = document.createElement('img');
+      bg.className = 'poetry-bg';
+      bg.src = ASSETS.agni;
+      bg.alt = 'Glowing transformative fire embers at dawn';
+      const inner = document.createElement('div');
+      inner.className = 'poetry-inner';
+      inner.innerHTML =
+        '<div class="poetry-kicker">Ant Mein · Transformation &amp; Renewal</div>' +
+        '<div class="poetry-rule"></div>' +
+        '<p class="poetry-line lead lit" data-at="0">“Agni ek mahaan shikshak hai.”</p>' +
+        '<p class="poetry-line" data-at="4.6">Sabhyataon ke itihaas mein, agni sadaiv parivartan ka prateek rahi hai.</p>' +
+        '<p class="poetry-line" data-at="9.0">Agni us naye nirmaan ke liye sthaan taiyaar karti hai… jo janm lene wala hai.</p>' +
+        '<p class="poetry-line" data-at="13.8">Jo kho gaya hai, woh spasht dikhai deta hai —<br>lekin jo naya janm le raha hai, woh abhi dikhai nahi deta.</p>' +
+        '<p class="poetry-line" data-at="20.0">Apne hriday mein yeh vishwas rakhein, ki yeh kshan kisi adbhut nayi shuruaat ka sanket hai.</p>';
+      box.append(bg, inner);
+      c.appendChild(box);
+    }
+
+    if (s.type === 'determination' || s.type === 'closing') {
+      c.className += ' closing-layout';
+      const panel = document.createElement('div');
+      panel.className = 'closing-panel';
+      panel.innerHTML =
+        '<small>MCL Noida · Our Spirit</small>' +
+        '<strong>Built back<br>stronger.</strong>' +
+        '<p>Not just a facility rebuilt — proof of our never-give-up spirit.</p>' +
+        '<div class="det-pillars"><span>Determination</span><span>Teamwork</span><span>Resilience</span></div>' +
+        `<div class="closing-logo"><img src="${LOGO}" alt="Spark Minda"></div>`;
+      const grid = document.createElement('div');
+      grid.className = 'grid-hero-side';
+      grid.append(
+        makePhoto(48, { gallery: g, focus: 'center 42%' }),
+        makePhoto(49, { gallery: g, focus: 'center 45%' }),
+        makePhoto(50, { gallery: g, focus: 'center 40%' })
+      );
+      c.append(panel, grid);
+    }
+
+    if (s.type === 'finale') {
+      const fin = document.createElement('div');
+      fin.className = 'finale-stage';
+      fin.innerHTML =
+        `<div class="finale-logo-box"><img src="${LOGO}" alt="Spark Minda logo"></div>` +
+        '<h2 class="finale-tagline">Stronger Together.<br><span>Moving Forward.</span></h2>' +
+        '<div class="finale-thank">Thank You</div>' +
+        '<div class="finale-sub">Spark Minda · MCL Noida Journey &amp; Transformation</div>' +
+        '<div class="finale-actions">' +
+        '<button class="finale-btn primary" id="replayBtn">↺ Replay Presentation</button>' +
+        '<button class="finale-btn" id="finaleOvBtn">▦ Browse Slides</button>' +
+        '<button class="finale-btn" id="exitCoverBtn">⎋ Exit to Cover</button>' +
+        '</div>';
+      fin.querySelector('#replayBtn').addEventListener('click', () => {
+        lastSeekAt = Date.now();
+        lastSeekTime = 0;
+        showSlide(0, true);
+        updateTimelineUI(0);
+        try { audioEl.currentTime = 0; } catch (_) {}
+        audioEl.play().catch(() => {});
+      });
+      fin.querySelector('#finaleOvBtn').addEventListener('click', openOverview);
+      fin.querySelector('#exitCoverBtn').addEventListener('click', () => {
+        audioEl.pause();
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        intro.style.display = 'grid';
+        deck.style.display = 'none';
+        controls.style.display = 'none';
+        started = false;
+      });
+      c.appendChild(fin);
+    }
+
+    return c;
+  }
+
+  /* ---------------------------------------------------------
+     RENDER SLIDES & OVERVIEW
+     --------------------------------------------------------- */
+  SLIDES.forEach((s, i) => {
+    const sec = document.createElement('section');
+    const isFullbleed = ['quote-lion', 'poetry', 'finale'].includes(s.type);
+    sec.className = 'slide' + (isFullbleed ? ' fullbleed-text' : '');
+    sec.id = 's' + i;
+
+    const hdr = document.createElement('header');
+    hdr.className = 'slide-header';
+    hdr.innerHTML =
+      `<div class="hdr-left">` +
+      `<img class="hdr-logo" src="${LOGO}" alt="Spark Minda">` +
+      `<span class="hdr-divider"></span>` +
+      `<div class="hdr-titles"><div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2></div>` +
+      `</div>` +
+      `<div class="hdr-right"><span class="slide-num">${String(i + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}</span></div>`;
+
+    const body = contentFor(s, i);
+    const ctrl = slideControllers[i];
+    if (ctrl && ctrl.dotsEl) {
+      const hdrRight = hdr.querySelector('.hdr-right');
+      hdrRight.insertBefore(ctrl.dotsEl, hdrRight.firstChild);
+    }
+
+    const nar = document.createElement('div');
+    nar.className = 'narration';
+    nar.innerHTML = `<span class="nar-tag">Audio</span><p>${s.text}</p>`;
+
+    sec.append(hdr, body, nar);
+    deck.appendChild(sec);
+
+    // Build overview card
+    const card = document.createElement('button');
+    card.className = 'ov-card';
+    card.dataset.index = String(i);
+    const thumbKey = SLIDE_THUMBS[s.type] ?? s.photos[0];
+    const thumbSrc = thumbKey === 'logo' ? LOGO : (ASSETS[String(thumbKey)] || LOGO);
+    const thumbStyle = thumbKey === 'logo' ? 'object-fit:contain;background:#fff;padding:12px;' : '';
+    card.innerHTML =
+      `<div class="ov-thumb"><img src="${thumbSrc}" style="${thumbStyle}" alt="${s.title}" loading="lazy"><span class="ov-num">${String(i + 1).padStart(2, '0')}</span></div>` +
+      `<div class="ov-meta"><strong>${s.title}</strong><span>${fmt(s.duration)} · ${s.eyebrow}</span></div>`;
+    card.addEventListener('click', () => {
+      closeOverview();
+      seekSlide(i);
+    });
+    ovGrid.appendChild(card);
+  });
+
+  /* ---------------------------------------------------------
+     PLAYBACK & AUTO-SYNCED SUB-VIEW SWITCHING
+     --------------------------------------------------------- */
+  let current = 0;
+  let started = false;
+  let lastSeekAt = 0;
+  let lastSeekTime = 0;
+
+  function showSlide(i, resetView = true) {
+    current = Math.max(0, Math.min(SLIDES.length - 1, i));
+    document.querySelectorAll('.slide').forEach((el, j) => el.classList.toggle('active', j === current));
+    document.querySelectorAll('.ov-card').forEach((el, j) => el.classList.toggle('current', j === current));
+    slideLabel.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+    if (resetView && slideControllers[current]) slideControllers[current].reset();
+    if (SLIDES[current].type === 'poetry') {
+      const litAll = audioEl.paused;
+      document.querySelectorAll('#s' + current + ' .poetry-line').forEach((p, idx) => {
+        p.classList.toggle('lit', litAll || idx === 0);
+      });
+    }
+  }
+
+  function updateTimelineUI(t) {
+    progress.style.width = Math.max(0, Math.min(100, (t / totalDuration * 100))) + '%';
+    timeLabel.textContent = fmt(t) + ' / ' + fmt(totalDuration);
+  }
+
+  function seekSlide(i) {
+    const idx = Math.max(0, Math.min(SLIDES.length - 1, i));
+    const target = cumulative[idx];
+    lastSeekAt = Date.now();
+    lastSeekTime = target;
+    showSlide(idx, true);
+    updateTimelineUI(target);
+    try {
+      if (audioEl.readyState >= 1) audioEl.currentTime = target;
+    } catch (_) {}
+  }
+
+  function start() {
+    if (!document.body.classList.contains('force-landscape') &&
+        (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960)) {
+      lockLandscapeFullscreen(true);
+    }
+    if (started) return;
+    started = true;
+    intro.style.display = 'none';
+    deck.style.display = 'block';
+    controls.style.display = 'flex';
+    showSlide(0, true);
+    updateTimelineUI(0);
+    audioEl.currentTime = 0;
+    audioEl.play().catch(() => {});
+  }
+
+  document.getElementById('startBtn').addEventListener('click', start);
+
+  audioEl.addEventListener('timeupdate', () => {
+    if (audioEl.paused) return;
+    const t = audioEl.currentTime;
+    // Ignore stale timeupdate immediately after a manual seek or on servers without byte-range seeking
+    if (Date.now() - lastSeekAt < 900 && Math.abs(t - lastSeekTime) > 1.5) return;
+    let idx = 0;
+    while (idx < SLIDES.length - 1 && t >= cumulative[idx + 1]) idx++;
+    if (idx !== current) showSlide(idx, true);
+
+    // Sync photo view sets smoothly with elapsed slide time
+    const localT = Math.max(0, t - cumulative[idx]);
+    const ctrl = slideControllers[idx];
+    if (ctrl && ctrl.count > 1 && !ctrl.isManual()) {
+      const seg = SLIDES[idx].duration / ctrl.count;
+      const vIdx = Math.min(ctrl.count - 1, Math.floor(localT / seg));
+      ctrl.setView(vIdx, false);
+    }
+
+    // Light up poetry lines progressively as the voiceover recites them
+    if (SLIDES[idx].type === 'poetry') {
+      const lines = document.querySelectorAll('#s' + idx + ' .poetry-line');
+      lines.forEach(p => {
+        const at = parseFloat(p.dataset.at || '0');
+        p.classList.toggle('lit', localT >= at);
+      });
+    }
+
+    updateTimelineUI(t);
+  });
+
+  audioEl.addEventListener('play', () => { playPause.textContent = 'Ⅱ'; });
+  audioEl.addEventListener('pause', () => { playPause.textContent = '▶'; });
+  audioEl.addEventListener('ended', () => {
+    showSlide(SLIDES.length - 1, false);
+    progress.style.width = '100%';
+    timeLabel.textContent = fmt(totalDuration) + ' / ' + fmt(totalDuration);
+  });
+
+  playPause.addEventListener('click', () => {
+    if (audioEl.paused) audioEl.play().catch(() => {});
+    else audioEl.pause();
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => seekSlide(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => seekSlide(current + 1));
+  document.getElementById('trackbar').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    // Handle rotated coordinate system cleanly when forced landscape is active
+    const ratio = document.body.classList.contains('force-landscape')
+      ? (e.clientY - r.top) / r.height
+      : (e.clientX - r.left) / r.width;
+    audioEl.currentTime = Math.max(0, Math.min(1, ratio)) * totalDuration;
+  });
+
+  ccBtn.addEventListener('click', () => {
+    const off = document.body.classList.toggle('captions-off');
+    ccBtn.classList.toggle('active', !off);
+  });
+
+  /* ---------------------------------------------------------
+     OVERVIEW GRID
+     --------------------------------------------------------- */
+  function openOverview() {
+    if (!started) return;
+    overview.classList.add('open');
+  }
+  function closeOverview() {
+    overview.classList.remove('open');
+  }
+  ovBtn.addEventListener('click', openOverview);
+  document.getElementById('ovClose').addEventListener('click', closeOverview);
+  overview.addEventListener('click', e => { if (e.target === overview) closeOverview(); });
+
+  /* ---------------------------------------------------------
+     LIGHTBOX ZOOM VIEWER
+     --------------------------------------------------------- */
+  let lbList = [];
+  let lbIdx = 0;
+  let lbWasPlaying = false;
+
+  function updateLightbox() {
+    const id = lbList[lbIdx];
+    lbImg.src = ASSETS[String(id)];
+    lbCaption.textContent = PHOTO_LABELS[id] || 'MCL Noida photograph';
+    lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+    const multi = lbList.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+  }
+  function openLightbox(gallery, id) {
+    lbList = gallery;
+    lbIdx = Math.max(0, gallery.indexOf(id));
+    lbWasPlaying = !audioEl.paused;
+    if (lbWasPlaying) audioEl.pause();
+    updateLightbox();
+    lightbox.classList.add('open');
+  }
+  function closeLightbox() {
+    if (!lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    if (lbWasPlaying && started) audioEl.play().catch(() => {});
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', e => {
+    e.stopPropagation();
+    lbIdx = (lbIdx - 1 + lbList.length) % lbList.length;
+    updateLightbox();
+  });
+  document.getElementById('lbNext').addEventListener('click', e => {
+    e.stopPropagation();
+    lbIdx = (lbIdx + 1) % lbList.length;
+    updateLightbox();
+  });
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox || e.target === document.querySelector('.lb-media')) closeLightbox();
+  });
+
+  /* ---------------------------------------------------------
+     TOUCH SWIPE NAVIGATION (Android & Tablets)
+     --------------------------------------------------------- */
+  let touchStartAxis = null;
+  let touchStartCross = null;
+  function getTouchAxes(t) {
+    return document.body.classList.contains('force-landscape')
+      ? { main: t.clientY, cross: t.clientX }
+      : { main: t.clientX, cross: t.clientY };
+  }
+  deck.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const p = getTouchAxes(e.touches[0]);
+    touchStartAxis = p.main;
+    touchStartCross = p.cross;
+  }, { passive: true });
+  deck.addEventListener('touchend', e => {
+    if (touchStartAxis === null || !e.changedTouches.length) return;
+    const p = getTouchAxes(e.changedTouches[0]);
+    const dx = p.main - touchStartAxis;
+    const dy = p.cross - touchStartCross;
+    touchStartAxis = touchStartCross = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      seekSlide(dx < 0 ? current + 1 : current - 1);
+    }
+  }, { passive: true });
+
+  lightbox.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const p = getTouchAxes(e.touches[0]);
+    touchStartAxis = p.main;
+    touchStartCross = p.cross;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', e => {
+    if (touchStartAxis === null || !e.changedTouches.length || lbList.length <= 1) return;
+    const p = getTouchAxes(e.changedTouches[0]);
+    const dx = p.main - touchStartAxis;
+    const dy = p.cross - touchStartCross;
+    touchStartAxis = touchStartCross = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      lbIdx = dx < 0 ? (lbIdx + 1) % lbList.length : (lbIdx - 1 + lbList.length) % lbList.length;
+      updateLightbox();
+    }
+  }, { passive: true });
+
+  /* ---------------------------------------------------------
+     KEYBOARD SHORTCUTS
+     --------------------------------------------------------- */
+  window.addEventListener('keydown', e => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); }
+      else if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); }
+      return;
+    }
+    if (overview.classList.contains('open')) {
+      if (e.key === 'Escape') closeOverview();
+      return;
+    }
+    if (!started) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+      return;
+    }
+    if (e.key === 'ArrowRight') { e.preventDefault(); seekSlide(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seekSlide(current - 1); }
+    else if (e.key === ' ') {
+      e.preventDefault();
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    } else if (e.key.toLowerCase() === 'c') {
+      ccBtn.click();
+    } else if (e.key.toLowerCase() === 'g') {
+      openOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      fsBtn.click();
+    } else if (e.key === 'Escape') {
+      audioEl.pause();
+      intro.style.display = 'grid';
+      deck.style.display = 'none';
+      controls.style.display = 'none';
+      started = false;
+    }
+  });
+})().catch(error => {
+  console.error(error);
+  const msg = document.createElement('div');
+  msg.style = 'position:fixed;inset:0;display:grid;place-items:center;background:#fff;color:#173b58;font:16px Arial;padding:32px;text-align:center;z-index:9999';
+  msg.textContent = 'Presentation data could not be loaded. Open this site through GitHub Pages or a local web server.';
+  document.body.appendChild(msg);
+});
+</script>
+</body>
+</html>
