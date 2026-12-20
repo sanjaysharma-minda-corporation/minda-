@@ -986,16 +986,48 @@
         });
       }
 
+      async function compressPhotoIfNeeded(file) {
+        // Keep small files & PNG/GIF as-is; optimize large camera photos to crisp 1600px JPEG for reliable fast GitHub uploads
+        const isJpeg = /jpe?g/i.test(file.type) || /\.jpe?g$/i.test(file.name);
+        if (file.size <= 1.2 * 1024 * 1024 && !/\.heic$/i.test(file.name)) {
+          const dataUrl = await readAsDataUrl(file);
+          const dim = await readImageSize(dataUrl);
+          return { dataUrl, size: file.size, w: dim.w, h: dim.h, name: file.name };
+        }
+        try {
+          const rawUrl = await readAsDataUrl(file);
+          const im = new Image();
+          await new Promise((res, rej) => { im.onload = res; im.onerror = rej; im.src = rawUrl; });
+          const maxDim = 1600;
+          let w = im.naturalWidth, h = im.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(im, 0, 0, w, h);
+          const outUrl = cv.toDataURL('image/jpeg', 0.84);
+          const b64 = outUrl.split(',')[1];
+          const estBytes = Math.round((b64.length * 3) / 4);
+          const outName = isJpeg ? file.name : file.name.replace(/\.[^.]+$/, '') + '.jpg';
+          return { dataUrl: outUrl, size: estBytes, w, h, name: outName };
+        } catch (_) {
+          const dataUrl = await readAsDataUrl(file);
+          const dim = await readImageSize(dataUrl);
+          return { dataUrl, size: file.size, w: dim.w, h: dim.h, name: file.name };
+        }
+      }
+
       async function handlePhotoUpload(s, files) {
-        const imgs = files.filter(f => f.type.startsWith('image/'));
+        const imgs = files.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif)$/i.test(f.name));
         if (!imgs.length) return toast('Please choose image files (JPG, PNG, WebP)');
         s.photos = s.photos || [];
         const folder = (s.folder || ('slide-' + String(selectedSlide + 1).padStart(2, '0'))).trim();
 
         for (const file of imgs) {
-          const dataUrl = await readAsDataUrl(file);
-          const dim = await readImageSize(dataUrl);
-          const clean = safeFilename(file.name);
+          const opt = await compressPhotoIfNeeded(file);
+          const clean = safeFilename(opt.name);
           // Avoid colliding with existing filenames on the same slide
           let finalName = clean;
           const existing = new Set(s.photos.map(x => x.name));
@@ -1006,19 +1038,19 @@
             n++;
           }
           const src = `assets/images/${folder}/${finalName}`;
-          const ratio = dim.h ? Number((dim.w / dim.h).toFixed(4)) : 1.3333;
+          const ratio = opt.h ? Number((opt.w / opt.h).toFixed(4)) : 1.3333;
           pendingDeletes.delete(src);
           pendingUploads.set(src, {
             file,
-            dataUrl,
-            base64: dataUrl.split(',')[1],
-            size: file.size,
+            dataUrl: opt.dataUrl,
+            base64: opt.dataUrl.split(',')[1],
+            size: opt.size,
           });
           s.photos.push({
             src,
             name: finalName,
             label: finalName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-            w: dim.w, h: dim.h, ratio,
+            w: opt.w, h: opt.h, ratio,
             portrait: ratio < 0.88,
             panorama: ratio > 1.75,
             doc: false,
@@ -1254,21 +1286,45 @@
         $('pubProg').style.width = Math.max(0, Math.min(100, pct)) + '%';
       }
 
-      async function ghApi(repo, token, path, opts = {}) {
-        const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
-          ...opts,
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json',
-            ...(opts.headers || {}),
-          },
-        });
-        const text = await r.text();
-        let data = {};
-        try { data = JSON.parse(text); } catch (_) { }
-        if (!r.ok) throw new Error(data.message || `GitHub API ${r.status}`);
-        return data;
+      async function ghApi(repo, token, path, opts = {}, retries = 1) {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+              ...opts,
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json',
+                ...(opts.headers || {}),
+              },
+            });
+            const text = await r.text();
+            let data = {};
+            try { data = JSON.parse(text); } catch (_) { }
+            if (!r.ok) {
+              const detail = Array.isArray(data.errors) && data.errors.length
+                ? ' (' + data.errors.map(e => e.message || e.code || JSON.stringify(e)).join('; ') + ')'
+                : '';
+              const err = new Error(`HTTP ${r.status}: ${data.message || text.slice(0, 120) || 'Request failed'}${detail}`);
+              if ((r.status >= 500 || r.status === 429) && attempt < retries) {
+                lastErr = err;
+                await new Promise(res => setTimeout(res, 900));
+                continue;
+              }
+              throw err;
+            }
+            return data;
+          } catch (e) {
+            lastErr = e;
+            if (attempt < retries && /Failed to fetch|NetworkError|load failed/i.test(e.message || '')) {
+              await new Promise(res => setTimeout(res, 900));
+              continue;
+            }
+            throw e;
+          }
+        }
+        throw lastErr;
       }
 
       async function testConnection() {
@@ -1342,15 +1398,18 @@
             bump();
           }
 
-          // Upload replaced audio as Git blob
+          // Upload replaced audio as Git blob (guard against oversized browser JSON payloads)
           if (pendingAudio) {
+            if (pendingAudio.size > 22 * 1024 * 1024) {
+              throw new Error(`Audio file is ${fmtSize(pendingAudio.size)} — too large for GitHub's browser API (limit ~22 MB). Convert it to MP3 (64–96 kbps, ~5–8 MB) and upload again.`);
+            }
             pubLog(`3. Uploading voiceover: ${pendingAudio.repoPath} (${fmtSize(pendingAudio.size)})…`);
             const buf = await pendingAudio.file.arrayBuffer();
             const b64 = arrayBufToBase64(buf);
             const blob = await ghApi(repo, token, '/git/blobs', {
               method: 'POST',
               body: JSON.stringify({ content: b64, encoding: 'base64' }),
-            });
+            }, 2);
             treeEntries.push({ path: pendingAudio.repoPath, mode: '100644', type: 'blob', sha: blob.sha });
             deck.audio = `${pendingAudio.repoPath}?v=${Math.round(Date.now() / 1000)}`;
             bump();
@@ -1377,20 +1436,37 @@
           treeEntries.push({ path: 'data/slides.json', mode: '100644', type: 'blob', sha: jsonBlob.sha });
           bump();
 
-          // Create atomic tree + commit + move branch ref
+          // Create atomic tree + commit + move branch ref (auto-retry once if remote moved mid-upload)
           pubLog('6. Creating atomic Git tree & commit…');
-          const newTree = await ghApi(repo, token, '/git/trees', {
-            method: 'POST',
-            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries }),
-          });
-          const newCommit = await ghApi(repo, token, '/git/commits', {
-            method: 'POST',
-            body: JSON.stringify({ message: msg, tree: newTree.sha, parents: [headSha] }),
-          });
-          await ghApi(repo, token, `/git/refs/heads/${encodeURIComponent(branch)}`, {
-            method: 'PATCH',
-            body: JSON.stringify({ sha: newCommit.sha, force: false }),
-          });
+          const createAndAdvance = async (parentSha, parentTreeSha) => {
+            const newTree = await ghApi(repo, token, '/git/trees', {
+              method: 'POST',
+              body: JSON.stringify({ base_tree: parentTreeSha, tree: treeEntries }),
+            });
+            const newCommit = await ghApi(repo, token, '/git/commits', {
+              method: 'POST',
+              body: JSON.stringify({ message: msg, tree: newTree.sha, parents: [parentSha] }),
+            });
+            await ghApi(repo, token, `/git/refs/heads/${encodeURIComponent(branch)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ sha: newCommit.sha, force: false }),
+            });
+            return newCommit;
+          };
+          let newCommit;
+          try {
+            newCommit = await createAndAdvance(headSha, baseTreeSha);
+          } catch (advErr) {
+            if (/fast forward|422|409/i.test(advErr.message || '')) {
+              pubLog('   Remote branch updated while uploading — retrying on latest HEAD…');
+              const latestRef = await ghApi(repo, token, `/git/ref/heads/${encodeURIComponent(branch)}`);
+              const latestHead = latestRef.object.sha;
+              const latestCommit = await ghApi(repo, token, `/git/commits/${latestHead}`);
+              newCommit = await createAndAdvance(latestHead, latestCommit.tree.sha);
+            } else {
+              throw advErr;
+            }
+          }
 
           // Double-check the commit is actually live on GitHub!
           const verify = await ghApi(repo, token, `/git/ref/heads/${encodeURIComponent(branch)}`);
