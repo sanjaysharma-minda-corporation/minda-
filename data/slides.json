@@ -76,7 +76,7 @@
       "title": "THE PINK LINE & ADVANCED INFRASTRUCTURE",
       "eyebrow": "SLIDE 02 · WOMEN-LED · IOT · INDEXING · GALLERY",
       "type": "dynamic",
-      "duration": 32.0,
+      "duration": 32,
       "text": "Hamari Pink Line women employees dwara operate, supervise aur manage ki jaati thi. IoT-enabled facilities, dedicated testing lab, automatic indexing systems aur plant policy gallery humari pehchaan thi.",
       "photos": [
         {
@@ -242,7 +242,8 @@
           "panorama": false,
           "doc": false
         }
-      ]
+      ],
+      "animation": "grid"
     },
     {
       "folder": "slide-05",
