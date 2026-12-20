@@ -350,17 +350,20 @@
     </header>
 
     <div class="workspace">
-      <aside class="sidebar">
+      <div class="sidebar">
         <div class="sb-tabs">
           <button class="sb-tab active" data-tab="slides">Slides</button>
-          <button class="sb-tab" data-tab="audio">Audio &amp; Repo</button>
+          <button class="sb-tab" data-tab="audio">Theme, Audio &amp; Git</button>
+        </div>
+        <div style="padding:8px 8px 2px;">
+          <input id="sbSearch" placeholder="Search slides…" style="width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#071626;font-size:12px;outline:none;">
         </div>
         <div class="sb-list" id="slideList"></div>
         <div class="sb-footer">
           <button class="btn btn-sm btn-primary" id="addSlideBtn">+ Add Slide</button>
           <button class="btn btn-sm" id="lockBtn">Lock</button>
         </div>
-      </aside>
+      </div>
 
       <main class="main" id="mainPane"></main>
     </div>
@@ -426,11 +429,31 @@
       const REPO_KEY = 'minda_admin_repo';
 
       const ANIMATIONS = [
-        { id: 'scroll',   name: 'Ping-Pong Scroll', desc: 'Non-repeating varying-size horizontal scroll' },
-        { id: 'grid',     name: 'Responsive Grid',  desc: 'All photos shown together in a crisp grid' },
-        { id: 'fade',     name: 'Crossfade Show',   desc: 'Smooth fading slideshow synced to duration' },
-        { id: 'kenburns', name: 'Ken Burns Zoom',   desc: 'Cinematic slow zoom & pan slideshow' },
-        { id: 'pop',      name: 'Staggered Pop-In', desc: 'Cards spring in one by one on entry' },
+        { id: 'scroll',     name: '↔ Ping-Pong Scroll', desc: 'Non-repeating varying-size horizontal scroll' },
+        { id: 'carousel3d', name: '◎ 3D Carousel Ring', desc: 'Rotating 3D cylinder ring with depth' },
+        { id: 'ferris',     name: '☸ Ferris Wheel',     desc: 'Orbiting wheel — photos stay upright!' },
+        { id: 'fan',        name: '◫ 3D Card Fan',      desc: 'Coverflow perspective sweeping deck' },
+        { id: 'cascade',    name: '✦ Burst Scatter',    desc: 'Corner spring pop into polaroid spread' },
+        { id: 'marquee',    name: '≈ Dual Wave',        desc: 'Two counter-scrolling floating ribbons' },
+        { id: 'kenburns',   name: '🎥 Ken Burns Zoom',  desc: 'Cinematic slow zoom & pan slideshow' },
+        { id: 'fade',       name: '◐ Crossfade Show',   desc: 'Smooth fading slideshow synced to timing' },
+        { id: 'pop',        name: '⊞ Staggered Pop-In', desc: 'Cards spring in one by one on entry' },
+        { id: 'grid',       name: '▦ Responsive Grid',  desc: 'All photos visible together in a grid' },
+      ];
+
+      const THEMES = [
+        ['ocean',    'Spark Blue (Default)'],
+        ['royal',    'Royal Navy & Gold'],
+        ['emerald',  'Sustainable Emerald'],
+        ['crimson',  'Executive Crimson'],
+        ['midnight', 'Midnight Dark Keynote'],
+      ];
+
+      const TRANSITIONS = [
+        ['slide', 'Smooth Slide (Default)'],
+        ['fade',  'Soft Fade'],
+        ['zoom',  'Dynamic Zoom'],
+        ['flip',  '3D Perspective Flip'],
       ];
 
       const SLIDE_TYPES = [
@@ -478,9 +501,16 @@
         return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
       }
 
+      function normalizeRepo(raw) {
+        let s = String(raw || '').trim();
+        s = s.replace(/^https?:\/\/github\.com\//i, '').replace(/^\/+|\/+$/g, '').replace(/\.git$/i, '').replace(/\/+$/g, '');
+        const parts = s.split('/').filter(Boolean);
+        return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : s;
+      }
+
       function detectRepo() {
-        const saved = localStorage.getItem(REPO_KEY);
-        if (saved) return saved;
+        const saved = normalizeRepo(localStorage.getItem(REPO_KEY));
+        if (saved && saved.includes('/')) return saved;
         if (location.hostname.endsWith('.github.io')) {
           const owner = location.hostname.replace('.github.io', '');
           const seg = location.pathname.split('/').filter(Boolean)[0];
@@ -524,10 +554,25 @@
       /* ---------------------------------------------------------
          LOAD DECK DATA
          --------------------------------------------------------- */
-      async function loadDeck() {
-        const r = await fetch('../data/slides.json', { cache: 'no-store' });
-        if (!r.ok) throw new Error('Could not load ../data/slides.json (' + r.status + ')');
-        deck = await r.json();
+      async function loadDeck(forceFromGit = false) {
+        let loaded = null;
+        if (forceFromGit) {
+          const repo = detectRepo();
+          const tok = localStorage.getItem(TOK_KEY) || $('pubToken')?.value?.trim() || '';
+          if (!tok) return toast('Enter your GitHub PAT inside Update & Publish first');
+          const r = await fetch(`https://api.github.com/repos/${repo}/contents/data/slides.json?ref=main`, {
+            headers: { 'Authorization': `Bearer ${tok}`, 'Accept': 'application/vnd.github.raw+json' },
+            cache: 'no-store',
+          });
+          if (!r.ok) throw new Error(`GitHub API ${r.status} reading slides.json`);
+          loaded = await r.json();
+          toast('Loaded latest slides.json directly from GitHub!');
+        } else {
+          const r = await fetch('../data/slides.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) throw new Error('Could not load ../data/slides.json (' + r.status + ')');
+          loaded = await r.json();
+        }
+        deck = loaded;
         pendingUploads.clear();
         pendingDeletes.clear();
         if (pendingAudio?.objectUrl) URL.revokeObjectURL(pendingAudio.objectUrl);
@@ -557,7 +602,9 @@
       function renderSidebar() {
         const list = $('slideList');
         list.innerHTML = '';
+        const q = ($('sbSearch')?.value || '').trim().toLowerCase();
         deck.slides.forEach((s, idx) => {
+          if (q && !`${idx + 1} ${s.title} ${s.folder} ${s.text}`.toLowerCase().includes(q)) return;
           const item = document.createElement('button');
           item.type = 'button';
           item.className = 'sb-item' + (idx === selectedSlide && activeTab === 'slides' ? ' active' : '');
@@ -617,8 +664,9 @@
                 <p>Edit title, narration script/CRT text, slide layout type, timing, and order.</p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-sm" id="mvUpBtn" ${selectedSlide === 0 ? 'disabled' : ''}>↑ Move Up</button>
-                <button class="btn btn-sm" id="mvDnBtn" ${selectedSlide === deck.slides.length - 1 ? 'disabled' : ''}>↓ Move Down</button>
+                <button class="btn btn-sm btn-primary" id="previewThisBtn" title="Preview this slide live">👁 Preview Slide</button>
+                <button class="btn btn-sm" id="mvUpBtn" ${selectedSlide === 0 ? 'disabled' : ''}>↑ Up</button>
+                <button class="btn btn-sm" id="mvDnBtn" ${selectedSlide === deck.slides.length - 1 ? 'disabled' : ''}>↓ Down</button>
                 <button class="btn btn-sm" id="dupSlideBtn">⧉ Duplicate</button>
                 <button class="btn btn-sm btn-danger" id="delSlideBtn" ${deck.slides.length <= 1 ? 'disabled' : ''}>🗑 Delete</button>
               </div>
@@ -679,6 +727,31 @@
                   <span>${a.desc}</span>
                 </button>`).join('')}
             </div>
+            <div class="grid-3" style="margin-top:12px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>Animation Speed</label>
+                <select id="fSpeed">
+                  <option value="slow" ${(s.animSpeed || 'normal') === 'slow' ? 'selected' : ''}>Slow (Calm)</option>
+                  <option value="normal" ${(s.animSpeed || 'normal') === 'normal' ? 'selected' : ''}>Normal (Balanced)</option>
+                  <option value="fast" ${(s.animSpeed || 'normal') === 'fast' ? 'selected' : ''}>Fast (Energetic)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Photo Caption Style</label>
+                <select id="fCapStyle">
+                  <option value="pill" ${(s.captionStyle || 'pill') === 'pill' ? 'selected' : ''}>Floating Pill</option>
+                  <option value="glass" ${(s.captionStyle || 'pill') === 'glass' ? 'selected' : ''}>Full Glass Bar</option>
+                  <option value="hidden" ${(s.captionStyle || 'pill') === 'hidden' ? 'selected' : ''}>Hidden (Clean Photo)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Photo Fit Mode</label>
+                <select id="fFitMode">
+                  <option value="cover" ${(s.fitMode || 'cover') === 'cover' ? 'selected' : ''}>Fill Card (Cover)</option>
+                  <option value="contain" ${(s.fitMode || 'cover') === 'contain' ? 'selected' : ''}>Show Full Frame (Contain)</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <!-- PHOTOS MANAGER -->
@@ -728,6 +801,10 @@
         });
 
         // Slide ordering & actions
+        $('previewThisBtn').addEventListener('click', () => openDraftPreview(selectedSlide));
+        $('fSpeed').addEventListener('change', e => { s.animSpeed = e.target.value; markDirty(); toast('Speed updated'); });
+        $('fCapStyle').addEventListener('change', e => { s.captionStyle = e.target.value; markDirty(); toast('Caption style updated'); });
+        $('fFitMode').addEventListener('change', e => { s.fitMode = e.target.value; markDirty(); toast('Photo fit mode updated'); });
         $('mvUpBtn').addEventListener('click', () => {
           if (selectedSlide === 0) return;
           [deck.slides[selectedSlide - 1], deck.slides[selectedSlide]] = [deck.slides[selectedSlide], deck.slides[selectedSlide - 1]];
@@ -1002,8 +1079,22 @@
           <div class="panel">
             <div class="panel-hdr">
               <div>
-                <h2>Project Info &amp; Brand Assets</h2>
-                <p>Quick metadata used across the cover screen and presentation header.</p>
+                <h2>Global Deck Theme &amp; Slide Transitions</h2>
+                <p>Customize the visual mood and slide-to-slide transition across the entire presentation.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Color Theme</label>
+                <select id="gTheme">
+                  ${THEMES.map(([v, l]) => `<option value="${v}" ${(deck.theme || 'ocean') === v ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Slide Entry Transition</label>
+                <select id="gTrans">
+                  ${TRANSITIONS.map(([v, l]) => `<option value="${v}" ${(deck.transition || 'slide') === v ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
               </div>
             </div>
             <div class="field">
@@ -1026,17 +1117,23 @@
             <div class="panel-hdr">
               <div>
                 <h2>GitHub Publish Connection</h2>
-                <p>Auto-configured for your GitHub Pages repository. Open <strong>Update &amp; Publish</strong> anytime to push changes live.</p>
+                <p>Auto-configured for your GitHub Pages repository. Sync latest directly from GitHub anytime or push updates live.</p>
               </div>
-              <button class="btn btn-gold btn-sm" id="openPubInline">Open Publish Modal</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="syncGitBtn">↻ Sync Latest from GitHub</button>
+                <button class="btn btn-gold btn-sm" id="openPubInline">🚀 Open Publish Modal</button>
+              </div>
             </div>
             <div class="hint">Repository: <strong>${esc(detectRepo())}</strong> · Token stored locally? <strong>${localStorage.getItem(TOK_KEY) ? 'Yes (this device only)' : 'No'}</strong></div>
           </div>
         `;
 
+        $('gTheme').onchange = e => { deck.theme = e.target.value; markDirty(); toast('Theme updated (click Preview to see live!)'); };
+        $('gTrans').onchange = e => { deck.transition = e.target.value; markDirty(); toast('Transition updated'); };
         $('gProject').oninput = e => { deck.project = e.target.value; markDirty(); };
         $('gLogo').oninput = e => { deck.logo = e.target.value; markDirty(); };
         $('gAudioPath').oninput = e => { deck.audio = e.target.value; markDirty(); };
+        $('syncGitBtn').onclick = () => loadDeck(true).catch(err => toast('Sync failed: ' + err.message));
         $('openPubInline').onclick = openPublishModal;
 
         $('audioFileInput').addEventListener('change', async e => {
@@ -1175,29 +1272,35 @@
       }
 
       async function testConnection() {
-        const repo = $('pubRepo').value.trim();
+        const repo = normalizeRepo($('pubRepo').value);
+        $('pubRepo').value = repo;
+        const branch = $('pubBranch').value.trim() || 'main';
         const token = $('pubToken').value.trim();
-        if (!repo || !token) return toast('Enter repo and GitHub token first');
+        if (!repo || !repo.includes('/') || !token) return toast('Enter valid owner/repo and GitHub token first');
         $('pubLog').textContent = '';
         try {
-          pubLog(`Testing access to ${repo}…`);
+          pubLog(`Testing access to ${repo} (branch: ${branch})…`);
           const info = await ghApi(repo, token, '');
-          const canPush = info.permissions?.push;
-          pubLog(`✓ Connected to ${info.full_name} (default branch: ${info.default_branch}, push=${canPush})`);
-          if (!canPush) pubLog('⚠ Token does not have push permission to this repository.');
-          else toast('GitHub connection verified!');
+          const canPush = Boolean(info.permissions?.push);
+          pubLog(`✓ Repo reachable: ${info.full_name} (private=${info.private}, push=${canPush})`);
+          const ref = await ghApi(repo, token, `/git/ref/heads/${encodeURIComponent(branch)}`);
+          pubLog(`✓ Branch ref readable: ${branch} @ ${ref.object.sha.slice(0, 7)}`);
+          if (!canPush) pubLog('⚠ Token lacks push permission! Use Classic PAT with "repo" scope, OR Fine-grained PAT with "Contents: Read and write".');
+          else toast('GitHub connection & push access verified!');
         } catch (err) {
           pubLog('✗ ' + err.message);
+          pubLog('Tip: Classic PAT needs "repo" scope; Fine-grained PAT needs "Contents: Read and write" on this exact repository.');
         }
       }
 
       async function publishToGitHub() {
-        const repo = $('pubRepo').value.trim();
+        const repo = normalizeRepo($('pubRepo').value);
+        $('pubRepo').value = repo;
         const branch = $('pubBranch').value.trim() || 'main';
         const token = $('pubToken').value.trim();
         const msg = $('pubMsg').value.trim() || 'Update presentation from Studio Admin';
 
-        if (!repo || !token) return toast('Enter repo and GitHub Personal Access Token');
+        if (!repo || !repo.includes('/') || !token) return toast('Enter valid owner/repo and GitHub Personal Access Token');
         localStorage.setItem(REPO_KEY, repo);
         if ($('rememberTok').checked) localStorage.setItem(TOK_KEY, token);
         else localStorage.removeItem(TOK_KEY);
@@ -1213,12 +1316,20 @@
           const headSha = ref.object.sha;
           const headCommit = await ghApi(repo, token, `/git/commits/${headSha}`);
           const baseTreeSha = headCommit.tree.sha;
-          setPubProg(12);
+          pubLog(`   Current HEAD: ${headSha.slice(0, 7)}`);
+
+          // Fetch existing tree paths so we NEVER send sha:null for a missing file (prevents GitHub 422 errors!)
+          let existingPaths = new Set();
+          if (pendingDeletes.size > 0) {
+            const fullTree = await ghApi(repo, token, `/git/trees/${baseTreeSha}?recursive=1`);
+            existingPaths = new Set((fullTree.tree || []).filter(t => t.type === 'blob').map(t => t.path));
+          }
+          setPubProg(14);
 
           const treeEntries = [];
           const totalBlobs = pendingUploads.size + (pendingAudio ? 1 : 0) + 1;
           let doneBlobs = 0;
-          const bump = () => setPubProg(12 + Math.round((++doneBlobs / totalBlobs) * 70));
+          const bump = () => setPubProg(14 + Math.round((++doneBlobs / totalBlobs) * 68));
 
           // Upload new photos as Git blobs
           for (const [path, info] of pendingUploads.entries()) {
@@ -1245,8 +1356,12 @@
             bump();
           }
 
-          // Delete removed photos cleanly
+          // Only delete paths that actually exist in the current GitHub tree (prevents 422 abort!)
           for (const delPath of pendingDeletes) {
+            if (!existingPaths.has(delPath)) {
+              pubLog(`4. Skip missing path (already removed): ${delPath}`);
+              continue;
+            }
             pubLog(`4. Removing deleted photo: ${delPath}`);
             treeEntries.push({ path: delPath, mode: '100644', type: 'blob', sha: null });
           }
@@ -1277,9 +1392,15 @@
             body: JSON.stringify({ sha: newCommit.sha, force: false }),
           });
 
+          // Double-check the commit is actually live on GitHub!
+          const verify = await ghApi(repo, token, `/git/ref/heads/${encodeURIComponent(branch)}`);
+          if (verify.object.sha !== newCommit.sha) throw new Error('Branch ref did not update as expected.');
+
           setPubProg(100);
-          pubLog(`✓ Published commit ${newCommit.sha.slice(0, 7)} to ${branch}!`);
-          pubLog('GitHub Pages will rebuild in ~1–2 minutes.');
+          const commitUrl = `https://github.com/${repo}/commit/${newCommit.sha}`;
+          pubLog(`✓ VERIFIED on ${branch}: ${newCommit.sha.slice(0, 7)}`);
+          pubLog(`   Commit URL: ${commitUrl}`);
+          pubLog('   GitHub Pages rebuilds automatically in ~1–2 minutes (hard-refresh after).');
 
           // Reset pending state
           pendingUploads.clear();
@@ -1291,10 +1412,11 @@
           localStorage.removeItem(DRAFT_KEY);
           updateHeaderStats();
           renderSidebar();
-          toast('Published live to GitHub Pages!');
+          toast('Verified & published to GitHub Pages!');
         } catch (err) {
           pubLog('✗ Publish failed: ' + err.message);
-          toast('Publish failed — check log');
+          pubLog('Tip: Make sure your token has "repo" (classic) or "Contents: Read and write" (fine-grained) permission on this repository.');
+          toast('Publish failed — see log details');
         } finally {
           goBtn.disabled = false;
         }
@@ -1360,9 +1482,8 @@
         $('passInput').value = '';
       });
 
-      $('previewBtn').addEventListener('click', () => {
+      function openDraftPreview(slideIdx = null) {
         try {
-          // Clone deck with preview dataURLs for newly added local photos
           const draft = JSON.parse(JSON.stringify(deck));
           draft.slides.forEach(s => {
             (s.photos || []).forEach(p => {
@@ -1370,12 +1491,16 @@
             });
           });
           localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-          window.open('../?preview=1', '_blank');
-          toast('Opened live draft preview in a new tab');
+          const url = slideIdx !== null ? `../?preview=1&slide=${slideIdx}` : '../?preview=1';
+          window.open(url, '_blank');
+          toast(slideIdx !== null ? `Previewing Slide ${slideIdx + 1}` : 'Opened live draft preview');
         } catch (err) {
           toast('Draft too large for browser preview storage — try fewer new photos before previewing');
         }
-      });
+      }
+
+      $('sbSearch').addEventListener('input', renderSidebar);
+      $('previewBtn').addEventListener('click', () => openDraftPreview(null));
 
       $('downloadBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(deck, null, 2) + '\n'], { type: 'application/json' });

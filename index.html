@@ -32,6 +32,50 @@
       --pad-y: 10px;
     }
 
+    /* Global Deck Themes (customizable from /admin) */
+    body[data-theme="royal"] {
+      --navy: #0c1733; --navy2: #192d5c; --blue: #2558b8; --blue2: #60a5fa;
+      --gold: #d4a12a; --gold2: #ffe08a; --ice: #f3f6fc;
+    }
+    body[data-theme="emerald"] {
+      --navy: #062b26; --navy2: #0d4a40; --blue: #0d826f; --blue2: #34d399;
+      --gold: #c6922c; --gold2: #fde68a; --ice: #f0faf7;
+    }
+    body[data-theme="crimson"] {
+      --navy: #24101c; --navy2: #4a1c33; --blue: #b42d56; --blue2: #fb7185;
+      --gold: #c6922c; --gold2: #ffd982; --ice: #fdf4f7;
+    }
+    body[data-theme="midnight"] {
+      --navy: #050b16; --navy2: #0f1d36; --blue: #0ea5e9; --blue2: #38bdf8;
+      --ink: #eef4fb; --muted: #93b0cb; --line: #1e3550; --ice: #0a1426;
+    }
+    body[data-theme="midnight"] #stage { background: #07101f; }
+    body[data-theme="midnight"] .slide-header,
+    body[data-theme="midnight"] #controlbar { background: #0d1b30; color: #eef4fb; border-color: #213a5a; }
+    body[data-theme="midnight"] .slide-header h2,
+    body[data-theme="midnight"] .slide-num { color: #eef4fb; }
+
+    /* Global Slide Entry Transitions */
+    body[data-trans="fade"] .slide.active { animation: trFade .6s ease both; }
+    body[data-trans="zoom"] .slide.active { animation: trZoom .55s cubic-bezier(.22,1,.36,1) both; }
+    body[data-trans="flip"] .slide.active { animation: trFlip .65s cubic-bezier(.22,1,.36,1) both; transform-origin: center center; }
+    @keyframes trFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes trZoom { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    @keyframes trFlip { from { opacity: 0; transform: perspective(1400px) rotateY(-8deg) scale(.97); } to { opacity: 1; transform: perspective(1400px) rotateY(0) scale(1); } }
+
+    /* Per-slide caption styles & photo fit modes */
+    .cap-hidden .cap { opacity: 0 !important; pointer-events: none; }
+    .cap-glass .cap {
+      left: 0; right: 0; bottom: 0; padding: 14px 12px 9px;
+      background: linear-gradient(transparent, #041628e6 65%);
+      border-radius: 0;
+    }
+    .cap-glass .cap span {
+      background: transparent; border: 0; padding: 0; box-shadow: none; backdrop-filter: none;
+      font-size: 11.5px; letter-spacing: .04em;
+    }
+    .fit-contain .pcard img { object-fit: contain !important; background: #071d33; }
+
     *,
     *::before,
     *::after {
@@ -869,7 +913,7 @@
       align-items: stretch;
       gap: 12px;
       padding: 2px 4px;
-      animation: mosaicPingPong var(--rail-speed, 28s) ease-in-out infinite;
+      animation: mosaicPingPong var(--rail-speed, 28s) linear infinite;
       will-change: transform;
     }
 
@@ -879,25 +923,19 @@
       margin: 0 auto;
     }
 
-    .mosaic-rail:hover .mosaic-track,
-    .mosaic-rail.paused .mosaic-track,
     .slide:not(.active) .mosaic-track {
       animation-play-state: paused
     }
 
     @keyframes mosaicPingPong {
-
-      0%,
-      8% {
+      0% {
         transform: translateX(0)
       }
 
-      46%,
-      54% {
+      50% {
         transform: translateX(var(--rail-shift, 0px))
       }
 
-      92%,
       100% {
         transform: translateX(0)
       }
@@ -1099,6 +1137,276 @@
       pointer-events: none;
     }
 
+    /* ---------------------------------------------------------
+       5 NEW CRAZY KINETIC & 3D PHOTO ANIMATIONS
+       --------------------------------------------------------- */
+
+    /* 1. 3D Circular Carousel (Cylinder Ring) */
+    .c3d-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: var(--radius);
+      background: radial-gradient(circle at 50% 42%, #0f4678 0%, #051e36 58%, #020e1c 100%);
+      overflow: hidden;
+      perspective: 1450px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 36px #04192d33;
+    }
+    .c3d-floor {
+      position: absolute;
+      width: 72%;
+      height: 36%;
+      bottom: -8%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #38a8f044 0%, #ffd47018 45%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .c3d-ring {
+      position: relative;
+      width: var(--cw, 280px);
+      height: var(--ch, 210px);
+      transform-style: preserve-3d;
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1);
+    }
+    .c3d-ring.auto-spin {
+      animation: c3dSpin var(--c3d-dur, 26s) linear infinite;
+    }
+    .slide:not(.active) .c3d-ring.auto-spin {
+      animation-play-state: paused;
+    }
+    @keyframes c3dSpin {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(-360deg); }
+    }
+    .c3d-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(var(--ang)) translateZ(var(--tz, 340px));
+      box-shadow: 0 18px 42px #00000080, 0 0 0 1.5px #ffffff30;
+    }
+    .c3d-item .pcard { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+    .c3d-item .zoom-ico { display: none; }
+
+    /* 2. Ferris Wheel Orbit (counter-rotating upright cards!) */
+    .ferris-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 50% 50%, #0d4373 0%, #061f38 56%, #03101f 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 36px #04192d33;
+    }
+    .ferris-wheel-wrap {
+      position: relative;
+      width: var(--fw, 400px);
+      height: var(--fw, 400px);
+      display: grid;
+      place-items: center;
+    }
+    .ferris-ring-deco {
+      position: absolute;
+      inset: calc(var(--fr, 150px) * -1 + 50%);
+      border-radius: 50%;
+      border: 2px dashed #5ec2ff55;
+      box-shadow: 0 0 36px #38a8f028 inset, 0 0 36px #38a8f022;
+      pointer-events: none;
+    }
+    .ferris-rotor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: ferrisTurn var(--fw-dur, 24s) linear infinite;
+    }
+    .slide:not(.active) .ferris-rotor {
+      animation-play-state: paused;
+    }
+    @keyframes ferrisTurn {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .ferris-spoke {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: var(--fr, 150px); height: 2px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #ffd470aa, #38a8f066);
+      transform: rotate(var(--ang));
+    }
+    .ferris-pod {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: var(--pod-w, 160px);
+      height: var(--pod-h, 118px);
+      margin-left: calc(var(--pod-w, 160px) / -2);
+      margin-top: calc(var(--pod-h, 118px) / -2);
+      transform: rotate(var(--ang)) translateX(var(--fr, 150px)) rotate(calc(var(--ang) * -1));
+    }
+    .ferris-upright {
+      width: 100%; height: 100%;
+      border-radius: 10px; overflow: hidden;
+      border: 2px solid #ffd470aa;
+      box-shadow: 0 12px 28px #00000080;
+      animation: ferrisCounter var(--fw-dur, 24s) linear infinite;
+    }
+    .slide:not(.active) .ferris-upright {
+      animation-play-state: paused;
+    }
+    @keyframes ferrisCounter {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+    .ferris-upright .pcard { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+    .ferris-upright .zoom-ico { display: none; }
+    .ferris-hub {
+      position: absolute;
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd470, #c6922c);
+      color: #041c33;
+      font-size: 9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
+      display: grid; place-items: center; text-align: center;
+      border: 3px solid #fff;
+      box-shadow: 0 0 28px #ffd47066, 0 8px 20px #0006;
+      z-index: 4; pointer-events: none;
+    }
+
+    /* 3. 3D Coverflow / Card Fan */
+    .fan-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: var(--radius);
+      background: radial-gradient(circle at 50% 35%, #124878 0%, #061f38 65%, #031120 100%);
+      perspective: 1300px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 36px #04192d33;
+    }
+    .fan-card {
+      position: absolute;
+      width: clamp(230px, 50%, 620px);
+      height: 82%;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .6s ease, filter .6s ease;
+      box-shadow: 0 22px 50px #00000090, 0 0 0 1.5px #ffffff30;
+    }
+    .fan-card .pcard { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+    .fan-card .zoom-ico { display: none; }
+
+    /* 4. Burst / Scatter Cascade Stack */
+    .cascade-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #e8f2fa, #d7e7f5);
+      overflow: hidden;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    body[data-theme="midnight"] .cascade-stage { background: #0c1a2d; }
+    .cascade-card {
+      height: 100%; width: 100%; min-height: 0;
+      opacity: 0;
+      transform: translate(var(--cx, 0px), var(--cy, 60px)) rotate(var(--cr, 0deg)) scale(.65);
+      transition: transform .35s cubic-bezier(.22,1,.36,1), z-index 0s;
+      border-radius: 12px;
+      padding: 5px;
+      background: #fff;
+      box-shadow: 0 14px 30px #06294a2e;
+    }
+    .cascade-card .pcard { width: 100%; height: 100%; border-radius: 8px; box-shadow: none; }
+    .slide.active .cascade-card {
+      animation: cascadeBurst .72s cubic-bezier(.18, 1.28, .32, 1) forwards;
+      animation-delay: calc(var(--ci, 0) * 130ms);
+    }
+    .slide.active .cascade-card:hover {
+      transform: rotate(0deg) scale(1.06) translateY(-4px) !important;
+      z-index: 12;
+      box-shadow: 0 22px 44px #06294a44;
+    }
+    @keyframes cascadeBurst {
+      from { opacity: 0; transform: translate(var(--cx, 0px), var(--cy, 60px)) rotate(calc(var(--cr, 0deg) * 2.4)) scale(.55); }
+      to   { opacity: 1; transform: translate(0, 0) rotate(var(--cr, 0deg)) scale(1); }
+    }
+
+    /* 5. Dual Wave Counter-Scroll Ribbon (zero photo repetition!) */
+    .wave-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .wave-row {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      width: 100%;
+      border-radius: 10px;
+    }
+    .wave-track {
+      height: 100%;
+      width: max-content;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      padding: 3px 4px;
+      animation: waveLeft var(--w-dur, 24s) linear infinite;
+    }
+    .wave-row.rev .wave-track {
+      animation-name: waveRight;
+    }
+    .slide:not(.active) .wave-track {
+      animation-play-state: paused;
+    }
+    .wave-track .pcard {
+      height: 100%;
+      width: auto;
+      aspect-ratio: var(--ratio, 4/3);
+      flex: 0 0 auto;
+    }
+    .wave-track .pcard:nth-child(odd) { animation: floatOdd 4.2s ease-in-out infinite; }
+    .wave-track .pcard:nth-child(even) { animation: floatEven 4.8s ease-in-out infinite; }
+    @keyframes floatOdd { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    @keyframes floatEven { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+    @keyframes waveLeft {
+      0% { transform: translateX(0) }
+      50% { transform: translateX(var(--w-shift, 0px)) }
+      100% { transform: translateX(0) }
+    }
+    @keyframes waveRight {
+      0% { transform: translateX(var(--w-shift, 0px)) }
+      50% { transform: translateX(0) }
+      100% { transform: translateX(var(--w-shift, 0px)) }
+    }
+
     /* Split layout: Left structured info/timeline/roster + Right dynamic gallery */
     .split-panel {
       display: grid;
@@ -1248,144 +1556,260 @@
       color: #d1fae5
     }
 
-    /* Slide 4: Compact top photos + Graphical Closed-Loop Procedure Chart */
+    /* Slide 4: VERTICAL Split — BIG stacked photos on left + Upgraded Vertical Flowchart on right */
     .inc-layout {
       display: grid;
-      grid-template-rows: 40% 60%;
-      gap: 10px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 14px;
       width: 100%;
       height: 100%;
       min-height: 0;
     }
 
-    .inc-top {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      gap: 10px;
-      min-height: 0;
-    }
-
-    .inc-brief {
+    .inc-left {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      padding: clamp(10px, 1.5vw, 20px);
-      border-radius: var(--radius);
-      background: linear-gradient(150deg, #052340, #0a4d82);
+      gap: 10px;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .inc-brief-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: linear-gradient(125deg, #2b0f16 0%, #5c1926 55%, #06294a 100%);
+      border: 1px solid #ef444466;
       color: #fff;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 24px #06294a22;
+      box-shadow: 0 8px 20px #2a0a1230;
     }
 
-    .inc-brief::before {
+    .inc-brief-bar strong {
+      font-size: clamp(12px, 1.15vw, 16px);
+      letter-spacing: -.01em;
+      display: flex; align-items: center; gap: 7px;
+    }
+
+    .inc-brief-bar strong::before {
       content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(180deg, #f59e0b, #ef4444);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 4px #ef444440;
+      animation: incPulse 1.6s ease-in-out infinite;
     }
 
-    .inc-brief small {
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: #fcd34d
+    @keyframes incPulse {
+      0%,100% { box-shadow: 0 0 0 3px #ef444440; }
+      50% { box-shadow: 0 0 0 7px #ef444412; }
     }
 
-    .inc-brief strong {
-      font-size: clamp(17px, 2vw, 28px);
-      line-height: 1.05;
-      letter-spacing: -.03em
+    .inc-vphotos {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
     }
 
-    .inc-brief p {
-      margin: 0;
-      font-size: clamp(10px, .88vw, 12.5px);
-      line-height: 1.35;
-      color: #d6e9f8
+    .inc-vphotos .pcard {
+      flex: 1 1 0;
+      min-height: 140px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px #06294a28;
     }
 
-    .inc-pill {
-      width: max-content;
-      margin-top: 2px;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: #10b98126;
-      border: 1px solid #34d39977;
-      color: #6ee7b7;
-      font-size: 9px;
-      font-weight: 850;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .inc-loop {
+    .inc-vflow {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: clamp(10px, 1.4vw, 16px) clamp(14px, 2vw, 22px);
+      padding: clamp(10px, 1.3vw, 15px) clamp(12px, 1.5vw, 18px);
       border-radius: var(--radius);
-      background: linear-gradient(155deg, #041c33 0%, #072f52 60%, #0a4473 100%);
-      border: 1px solid #1e4b73;
+      background:
+        radial-gradient(circle at 95% 8%, #38a8f028 0%, transparent 45%),
+        radial-gradient(circle at 8% 92%, #f59e0b1f 0%, transparent 45%),
+        linear-gradient(160deg, #04192e 0%, #072c4e 55%, #093b66 100%);
+      border: 1px solid #1f507c;
       color: #fff;
       min-height: 0;
+      height: 100%;
       overflow: hidden;
-      box-shadow: 0 12px 30px #04192c33;
+      box-shadow: 0 14px 34px #04192c38;
     }
 
     .inc-loop-hdr {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex: 0 0 auto;
     }
 
     .inc-loop-hdr strong {
-      font-size: clamp(10px, .9vw, 12.5px);
-      letter-spacing: .16em;
+      font-size: clamp(10px, .92vw, 12.5px);
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: #8fd3ff;
+      color: #93d6ff;
     }
 
     .inc-loop-hdr span {
-      font-size: clamp(9px, .76vw, 10.5px);
-      font-weight: 800;
-      letter-spacing: .1em;
+      font-size: clamp(8.5px, .72vw, 10px);
+      font-weight: 850;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: #ffd982;
       padding: 2px 9px;
       border-radius: 99px;
-      border: 1px solid #ffd98244;
-      background: #ffd98214;
+      border: 1px solid #ffd98255;
+      background: #ffd98218;
+      white-space: nowrap;
     }
 
-    .loop-grid-wrap {
+    .vflow-wrap {
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 0 26px;
+      gap: 4px;
+      padding: 2px 36px 2px 2px;
     }
 
-    .loop-row {
+    /* Vertical gradient spine linking step 1 -> step 8 */
+    .vflow-wrap::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ef4444, #f59e0b, #10b981, #38a8f0, #fbbf24, #60a5fa, #22d3ee, #a78bfa);
+      opacity: .75;
+      z-index: 1;
+    }
+
+    /* Right-side return loop curve linking Step 8 back up to Step 1 */
+    .vflow-return {
+      position: absolute;
+      right: 12px;
+      top: 16px;
+      bottom: 16px;
+      width: 18px;
+      border: 2px dashed #ffd470bb;
+      border-left: 0;
+      border-radius: 0 14px 14px 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .vflow-return::before {
+      content: "▴";
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      color: #ffd470;
+      font-size: 13px;
+    }
+    .vflow-return span {
+      position: absolute;
+      top: 50%;
+      right: -54px;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 7.5px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #ffd982dd;
+      background: #072c4e;
+      padding: 1px 6px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .vflow-node {
       position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      z-index: 2;
       flex: 1 1 0;
       min-height: 0;
-      align-items: stretch;
-      z-index: 2;
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 11px 4px 3px;
+      border-radius: 10px;
+      background: #ffffff0e;
+      border: 1px solid #ffffff1c;
+      border-left: 3px solid transparent;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .vflow-node.glow {
+      background: linear-gradient(90deg, #ffffff22, #ffffff10);
+      border-color: var(--nc, #38a8f0);
+      border-left-color: var(--nc, #38a8f0);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--nc, #38a8f0) 45%, transparent), 0 6px 16px #00000040;
+      transform: translateX(4px);
+    }
+
+    .vflow-badge {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 900;
+      color: #04192e;
+      background: var(--nc, #38a8f0);
+      box-shadow: 0 0 0 3px #04192e, 0 0 12px color-mix(in srgb, var(--nc, #38a8f0) 55%, transparent);
+    }
+
+    .vflow-txt { min-width: 0; }
+    .vflow-txt strong {
+      display: block;
+      font-size: clamp(10.5px, .98vw, 13px);
+      line-height: 1.12;
+      color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vflow-txt span {
+      display: block;
+      font-size: clamp(8.5px, .74vw, 10.5px);
+      color: #c6dff4;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .vflow-time {
+      font-size: clamp(7.8px, .65vw, 9.2px);
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #ffd982;
+      background: #ffd98218;
+      border: 1px solid #ffd98244;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .inc-top, .inc-loop, .loop-grid-wrap, .loop-row, .loop-node, .loop-arc { display: none; }
+
+    .inc-pill {
+      width: max-content;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #10b98128;
+      border: 1px solid #34d39988;
+      color: #6ee7b7;
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .loop-node {
@@ -2574,9 +2998,26 @@
       }
 
       .inc-layout {
-        grid-template-rows: 36% 64%;
-        gap: 6px
+        grid-template-columns: 1.04fr 0.96fr;
+        grid-template-rows: 1fr;
+        gap: 8px
       }
+
+      .inc-brief-bar { padding: 5px 9px; }
+      .inc-brief-bar strong { font-size: 10.5px; }
+      .inc-pill { font-size: 7.5px; padding: 2px 6px; }
+      .inc-vphotos { gap: 6px; }
+      .inc-vphotos .pcard { min-height: 70px; }
+      .inc-vflow { padding: 6px 8px; gap: 4px; }
+      .vflow-wrap { gap: 2px; padding-right: 18px; }
+      .vflow-wrap::before { left: 11px; top: 10px; bottom: 10px; width: 2px; }
+      .vflow-node { grid-template-columns: 22px 1fr auto; gap: 5px; padding: 2px 6px 2px 2px; }
+      .vflow-badge { width: 18px; height: 18px; font-size: 8.5px; }
+      .vflow-txt strong { font-size: 9px; }
+      .vflow-txt span { display: none; }
+      .vflow-time { font-size: 7px; padding: 1px 5px; }
+      .vflow-return { width: 12px; right: 2px; }
+      .vflow-return span { display: none; }
 
       .inc-top {
         gap: 6px
@@ -2806,9 +3247,26 @@
     }
 
     body.force-landscape .inc-layout {
-      grid-template-rows: 36% 64%;
-      gap: 6px
+      grid-template-columns: 1.04fr 0.96fr;
+      grid-template-rows: 1fr;
+      gap: 8px
     }
+
+    body.force-landscape .inc-brief-bar { padding: 5px 9px; }
+    body.force-landscape .inc-brief-bar strong { font-size: 10.5px; }
+    body.force-landscape .inc-pill { font-size: 7.5px; padding: 2px 6px; }
+    body.force-landscape .inc-vphotos { gap: 6px; }
+    body.force-landscape .inc-vphotos .pcard { min-height: 70px; }
+    body.force-landscape .inc-vflow { padding: 6px 8px; gap: 4px; }
+    body.force-landscape .vflow-wrap { gap: 2px; padding-right: 18px; }
+    body.force-landscape .vflow-wrap::before { left: 11px; top: 10px; bottom: 10px; width: 2px; }
+    body.force-landscape .vflow-node { grid-template-columns: 22px 1fr auto; gap: 5px; padding: 2px 6px 2px 2px; }
+    body.force-landscape .vflow-badge { width: 18px; height: 18px; font-size: 8.5px; }
+    body.force-landscape .vflow-txt strong { font-size: 9px; }
+    body.force-landscape .vflow-txt span { display: none; }
+    body.force-landscape .vflow-time { font-size: 7px; padding: 1px 5px; }
+    body.force-landscape .vflow-return { width: 12px; right: 2px; }
+    body.force-landscape .vflow-return span { display: none; }
 
     body.force-landscape .inc-top {
       gap: 6px
@@ -2988,11 +3446,14 @@
         } catch (_) { }
       }
       if (!deckData) {
-        const res = await fetch('data/slides.json', { cache: 'no-store' });
+        const res = await fetch('data/slides.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' });
         if (!res.ok) throw new Error('Could not load data/slides.json (' + res.status + ')');
         deckData = await res.json();
       }
       const SLIDES = deckData.slides;
+      if (deckData.theme && deckData.theme !== 'ocean') document.body.dataset.theme = deckData.theme;
+      if (deckData.transition && deckData.transition !== 'slide') document.body.dataset.trans = deckData.transition;
+      const previewSlideParam = parseInt(new URLSearchParams(location.search).get('slide') || '', 10);
       const LOGO = deckData.logo || 'assets/images/brand/spark-minda-logo.png';
       const CAT_LION_BG = deckData.catLionBg || 'assets/images/brand/cat-lion-shadow.jpg';
       const CAT_LION_ORIG = deckData.catLionOrig || 'assets/images/brand/cat-lion-ppt-original.jpg';
@@ -3219,7 +3680,7 @@
 
       const slideshowTimers = [];
 
-      function buildDynamicGallery(photos, folderName, { allowScroll = true, speedPerPhoto = 6.5, animation = 'scroll', slideDuration = 28 } = {}) {
+      function buildDynamicGallery(photos, folderName, { allowScroll = true, speedPerPhoto = 6.5, animation = 'scroll', slideDuration = 28, speed = 'normal', captionStyle = 'pill', fitMode = 'cover' } = {}) {
           if (!photos || !photos.length) {
             const empty = document.createElement('div');
             empty.className = 'gal-empty';
@@ -3227,12 +3688,174 @@
             return { el: empty, toggle: null };
           }
           const mode = (animation || 'scroll').toLowerCase();
+          const speedMul = speed === 'slow' ? 1.55 : (speed === 'fast' ? 0.62 : 1);
+          const decorate = el => {
+            if (captionStyle === 'hidden') el.classList.add('cap-hidden');
+            else if (captionStyle === 'glass') el.classList.add('cap-glass');
+            if (fitMode === 'contain') el.classList.add('fit-contain');
+            return el;
+          };
+
+          // 1. 3D Circular Carousel (Cylinder Ring)
+          if (mode === 'carousel3d' && photos.length >= 2) {
+            const stage = document.createElement('div');
+            stage.className = 'c3d-stage';
+            const floor = document.createElement('div');
+            floor.className = 'c3d-floor';
+            const ring = document.createElement('div');
+            ring.className = 'c3d-ring auto-spin';
+            const dur = Math.max(12, Math.round(photos.length * 4.5 * speedMul));
+            ring.style.setProperty('--c3d-dur', dur + 's');
+            const n = photos.length;
+            photos.forEach((p, i) => {
+              const item = document.createElement('div');
+              item.className = 'c3d-item';
+              item.style.setProperty('--ang', `${(360 / n) * i}deg`);
+              item.appendChild(makeCard(p, photos, i, { animate: false }));
+              ring.appendChild(item);
+            });
+            stage.append(floor, ring);
+            stage._ring = ring;
+            stage._count = n;
+            return { el: decorate(stage), toggle: null };
+          }
+
+          // 2. Ferris Wheel Orbit (counter-rotating upright cards!)
+          if (mode === 'ferris' && photos.length >= 2) {
+            const stage = document.createElement('div');
+            stage.className = 'ferris-stage';
+            const wrap = document.createElement('div');
+            wrap.className = 'ferris-wheel-wrap';
+            const deco = document.createElement('div');
+            deco.className = 'ferris-ring-deco';
+            const rotor = document.createElement('div');
+            rotor.className = 'ferris-rotor';
+            const dur = Math.max(14, Math.round(Math.max(18, photos.length * 3.8) * speedMul));
+            stage.style.setProperty('--fw-dur', dur + 's');
+            const n = photos.length;
+            photos.forEach((p, i) => {
+              const ang = (360 / n) * i;
+              const spoke = document.createElement('div');
+              spoke.className = 'ferris-spoke';
+              spoke.style.setProperty('--ang', `${ang}deg`);
+              const pod = document.createElement('div');
+              pod.className = 'ferris-pod';
+              pod.style.setProperty('--ang', `${ang}deg`);
+              const up = document.createElement('div');
+              up.className = 'ferris-upright';
+              up.appendChild(makeCard(p, photos, i, { animate: false }));
+              pod.appendChild(up);
+              rotor.append(spoke, pod);
+            });
+            const hub = document.createElement('div');
+            hub.className = 'ferris-hub';
+            hub.innerHTML = 'SPARK<br>MINDA';
+            wrap.append(deco, rotor, hub);
+            stage.appendChild(wrap);
+            return { el: decorate(stage), toggle: null };
+          }
+
+          // 3. 3D Coverflow / Card Fan
+          if (mode === 'fan' && photos.length >= 2) {
+            const stage = document.createElement('div');
+            stage.className = 'fan-stage';
+            const cards = photos.map((p, i) => {
+              const wrap = document.createElement('div');
+              wrap.className = 'fan-card';
+              wrap.appendChild(makeCard(p, photos, i, { animate: false }));
+              stage.appendChild(wrap);
+              return wrap;
+            });
+            let cur = 0;
+            const n = cards.length;
+            const layout = () => {
+              cards.forEach((el, i) => {
+                let d = i - cur;
+                if (d > n / 2) d -= n;
+                if (d < -n / 2) d += n;
+                const ad = Math.abs(d);
+                if (ad > 2) {
+                  el.style.opacity = '0';
+                  el.style.pointerEvents = 'none';
+                  el.style.transform = `translateX(${d * 48}%) scale(.55) rotateY(${d > 0 ? -40 : 40}deg)`;
+                } else {
+                  el.style.opacity = ad === 0 ? '1' : (ad === 1 ? '.78' : '.42');
+                  el.style.zIndex = String(10 - ad);
+                  el.style.filter = ad === 0 ? 'none' : `brightness(${ad === 1 ? .82 : .6})`;
+                  el.style.pointerEvents = 'auto';
+                  el.style.transform = d === 0
+                    ? 'translateX(0) scale(1) rotateY(0deg)'
+                    : `translateX(${d * 46}%) scale(${ad === 1 ? .78 : .6}) rotateY(${d > 0 ? -30 : 30}deg)`;
+                }
+              });
+            };
+            layout();
+            const go = next => { cur = (next + n) % n; layout(); };
+            const prev = document.createElement('button');
+            prev.className = 'gal-show-nav prev'; prev.textContent = '‹';
+            prev.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+            const next = document.createElement('button');
+            next.className = 'gal-show-nav next'; next.textContent = '›';
+            next.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+            stage.append(prev, next);
+            const stepMs = Math.max(2000, Math.round(((Math.max(10, slideDuration) * 1000) / n) * speedMul));
+            slideshowTimers.push(setInterval(() => {
+              if (!stage.closest('.slide.active')) return;
+              go(cur + 1);
+            }, stepMs));
+            return { el: decorate(stage), toggle: null };
+          }
+
+          // 4. Corner Burst / Scatter Cascade Stack
+          if (mode === 'cascade') {
+            const stage = document.createElement('div');
+            stage.className = 'cascade-stage';
+            const cols = photos.length <= 2 ? photos.length : (photos.length <= 4 ? 2 : (photos.length <= 9 ? 3 : 4));
+            stage.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+            const angles = [-3.2, 2.5, -1.8, 3.1, -2.6, 1.9];
+            photos.forEach((p, i) => {
+              const wrap = document.createElement('div');
+              wrap.className = 'cascade-card';
+              const dx = (i % 2 === 0 ? -1 : 1) * (120 + (i % 3) * 40);
+              const dy = (i % 3 === 0 ? -1 : 1) * 90;
+              wrap.style.setProperty('--ci', i);
+              wrap.style.setProperty('--cx', dx + 'px');
+              wrap.style.setProperty('--cy', dy + 'px');
+              wrap.style.setProperty('--cr', angles[i % angles.length] + 'deg');
+              wrap.appendChild(makeCard(p, photos, i, { animate: false }));
+              stage.appendChild(wrap);
+            });
+            return { el: decorate(stage), toggle: null };
+          }
+
+          // 5. Dual Wave Counter-Scroll Ribbon (zero photo repetition!)
+          if (mode === 'marquee' && photos.length >= 2) {
+            const stage = document.createElement('div');
+            stage.className = 'wave-stage';
+            const mid = Math.ceil(photos.length / 2);
+            const rows = [photos.slice(0, mid), photos.slice(mid)];
+            rows.forEach((list, ri) => {
+              const row = document.createElement('div');
+              row.className = 'wave-row' + (ri === 1 ? ' rev' : '');
+              const track = document.createElement('div');
+              track.className = 'wave-track';
+              list.forEach((p, idx) => {
+                const c = makeCard(p, photos, idx, { forceRatio: true, animate: false });
+                track.appendChild(c);
+              });
+              row.appendChild(track);
+              stage.appendChild(row);
+            });
+            stage._speedMul = speedMul;
+            stage._slideDuration = slideDuration;
+            return { el: decorate(stage), toggle: null };
+          }
 
           // Crossfade or Ken Burns animated slideshow (cycles every unique photo evenly across slideDuration)
           if ((mode === 'fade' || mode === 'kenburns') && photos.length >= 2) {
             const stage = document.createElement('div');
             stage.className = 'gal-show-stage' + (mode === 'kenburns' ? ' kenburns' : '');
-            const stepMs = Math.max(2500, Math.round((Math.max(8, slideDuration) * 1000) / photos.length));
+            const stepMs = Math.max(2200, Math.round(((Math.max(8, slideDuration) * 1000) / photos.length) * speedMul));
             stage.style.setProperty('--kb-dur', (stepMs / 1000 + 1).toFixed(1) + 's');
 
             const frames = photos.map((p, i) => {
@@ -3244,7 +3867,7 @@
             });
             const dotsWrap = document.createElement('div');
             dotsWrap.className = 'gal-show-dots';
-            let cur = 0, paused = false;
+            let cur = 0;
             const go = n => {
               cur = (n + frames.length) % frames.length;
               frames.forEach((f, idx) => f.classList.toggle('on', idx === cur));
@@ -3266,20 +3889,11 @@
             stage.append(prev, next, dotsWrap);
 
             const tid = setInterval(() => {
-              if (paused || !stage.closest('.slide.active')) return;
+              if (!stage.closest('.slide.active')) return;
               go(cur + 1);
             }, stepMs);
             slideshowTimers.push(tid);
-
-            const toggle = document.createElement('button');
-            toggle.className = 'rail-toggle-btn';
-            toggle.textContent = '❚❚ Show';
-            toggle.addEventListener('click', e => {
-              e.stopPropagation();
-              paused = !paused;
-              toggle.textContent = paused ? '▶ Show' : '❚❚ Show';
-            });
-            return { el: stage, toggle };
+            return { el: stage, toggle: null };
           }
 
           // Static Responsive Grid or Staggered Pop-In Grid
@@ -3362,19 +3976,9 @@
             }
           }
           rail.appendChild(track);
-
-          const toggle = document.createElement('button');
-          toggle.className = 'rail-toggle-btn';
-          toggle.textContent = '❚❚ Scroll';
-          toggle.addEventListener('click', e => {
-            e.stopPropagation();
-            const paused = rail.classList.toggle('paused');
-            toggle.textContent = paused ? '▶ Scroll' : '❚❚ Scroll';
-          });
-          rail._toggleBtn = toggle;
           rail._speedPerPhoto = speedPerPhoto;
           rail._slideDuration = 28;
-          return { el: rail, toggle };
+          return { el: rail, toggle: null };
         }
 
         function updateMosaicRail(rail) {
@@ -3397,8 +4001,57 @@
           }
         }
 
+        function updateKineticStages() {
+          document.querySelectorAll('.c3d-stage').forEach(st => {
+            const w = st.clientWidth || 800, h = st.clientHeight || 420;
+            const n = st._count || 5;
+            const cw = Math.max(150, Math.min(340, Math.round(Math.min(w * 0.34, h * 0.72))));
+            const ch = Math.round(cw * 0.72);
+            const minTz = Math.round((cw / 2) / Math.tan(Math.PI / Math.max(3, n)) + 26);
+            const tz = Math.max(minTz, Math.min(Math.round(w * 0.42), 460));
+            const ring = st._ring;
+            if (ring) {
+              ring.style.setProperty('--cw', cw + 'px');
+              ring.style.setProperty('--ch', ch + 'px');
+              ring.querySelectorAll('.c3d-item').forEach(it => it.style.setProperty('--tz', tz + 'px'));
+            }
+          });
+          document.querySelectorAll('.ferris-stage').forEach(st => {
+            const w = st.clientWidth || 800, h = st.clientHeight || 420;
+            const minDim = Math.min(w, h);
+            const r = Math.max(92, Math.min(Math.round(minDim * 0.33), 210));
+            const podW = Math.max(96, Math.min(Math.round(minDim * 0.30), 178));
+            const podH = Math.round(podW * 0.72);
+            st.style.setProperty('--fw', (minDim - 10) + 'px');
+            st.style.setProperty('--fr', r + 'px');
+            st.style.setProperty('--pod-w', podW + 'px');
+            st.style.setProperty('--pod-h', podH + 'px');
+          });
+          document.querySelectorAll('.wave-stage').forEach(st => {
+            st.querySelectorAll('.wave-row').forEach(row => {
+              const tr = row.querySelector('.wave-track');
+              if (!tr) return;
+              const shift = Math.max(0, Math.round(tr.scrollWidth - row.clientWidth));
+              tr.style.setProperty('--w-shift', `-${shift}px`);
+              const dur = Math.max(12, Math.round((shift / 48) * 2.2 * (st._speedMul || 1)));
+              tr.style.setProperty('--w-dur', shift <= 8 ? '999s' : dur + 's');
+            });
+          });
+        }
+
         function refreshAllMosaics() {
           document.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail);
+          updateKineticStages();
+        }
+
+        function galleryOpts(s) {
+          return {
+            animation: s.animation || 'scroll',
+            slideDuration: s.duration,
+            speed: s.animSpeed || 'normal',
+            captionStyle: s.captionStyle || 'pill',
+            fitMode: s.fitMode || 'cover',
+          };
         }
 
         /* ---------------------------------------------------------
@@ -3412,7 +4065,7 @@
           const photos = s.photos || [];
 
           if (s.type === 'dynamic') {
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, galleryOpts(s));
             slideToggles[slideIndex] = toggle;
             c.appendChild(el);
           }
@@ -3420,55 +4073,61 @@
           if (s.type === 'incident') {
             c.className += ' inc-layout';
 
-            // Top row: compact brief + smaller side-by-side incident photos
-            const top = document.createElement('div');
-            top.className = 'inc-top';
-            const brief = document.createElement('div');
-            brief.className = 'inc-brief';
-            brief.innerHTML =
-              '<small>Critical Turning Point</small>' +
-              '<strong>30 May 2026 · 4:15 PM</strong>' +
-              '<p>An unfortunate fire impacted our flourishing MCL Noida facility — triggering an immediate, coordinated response and rebuild.</p>' +
-              '<span class="inc-pill">✓ Zero Injuries · Safe Evacuation</span>';
-            top.appendChild(brief);
-            const pair = photos.slice(0, 2);
-            pair.forEach((p, idx) => top.appendChild(makeCard(p, photos, idx)));
+            // Left column: compact alert header + BIG vertically stacked photos (top & bottom)
+            const left = document.createElement('div');
+            left.className = 'inc-left';
+            const bar = document.createElement('div');
+            bar.className = 'inc-brief-bar';
+            bar.innerHTML =
+              '<strong>30 May 2026 · 4:15 PM Fire Incident</strong>' +
+              '<span class="inc-pill">✓ Zero Injuries · 100% Safe</span>';
+            const vphotos = document.createElement('div');
+            vphotos.className = 'inc-vphotos';
+            if (s.captionStyle === 'hidden') vphotos.classList.add('cap-hidden');
+            else if (s.captionStyle === 'glass') vphotos.classList.add('cap-glass');
+            if (s.fitMode === 'contain') vphotos.classList.add('fit-contain');
+            photos.forEach((p, idx) => vphotos.appendChild(makeCard(p, photos, idx)));
+            left.append(bar, vphotos);
 
-            // Bottom row: graphical closed-loop response & recovery chart
-            const loop = document.createElement('div');
-            loop.className = 'inc-loop';
-            loop.innerHTML =
+            // Right column: upgraded VERTICAL 8-step flowchart with animated spine & return loop
+            const vflow = document.createElement('div');
+            vflow.className = 'inc-vflow';
+            const steps = [
+              ['1', '#ef4444', '30 May · 4:15 PM', 'Fire Incident', 'Plant & infrastructure impacted'],
+              ['2', '#f59e0b', '30 May · 4:17 PM', 'ERT Activated', 'Immediate firefighting launched'],
+              ['3', '#10b981', '100% Safe', 'Safe Evacuation', 'Zero injuries & zero loss of life'],
+              ['4', '#38a8f0', '31 May · 4:36 AM', 'Fire Extinguished', 'Situation brought under control'],
+              ['5', '#fbbf24', 'Immediate', 'War Room & Advisory', 'Customer alerts & group safety checks'],
+              ['6', '#60a5fa', '31 May · 2:00 PM', '10 CFTs Formed', 'Central Noida Control Room'],
+              ['7', '#22d3ee', 'Parallel Ops', '3 Plants Support', 'Pantnagar, Pune & Noida running'],
+              ['8', '#a78bfa', 'Stronger Future', 'Rebuild & Audits', 'New facility, Gemba & safety culture'],
+            ];
+            vflow.innerHTML =
               '<div class="inc-loop-hdr">' +
-              '<strong>End-to-End Incident Response &amp; Recovery Loop</strong>' +
-              '<span>↻ Continuous Recovery &amp; Safety Cycle</span>' +
+              '<strong>Incident Response &amp; Recovery Flowchart</strong>' +
+              '<span>↻ Continuous Cycle</span>' +
               '</div>' +
-              '<div class="loop-grid-wrap">' +
-              '<div class="loop-arc right" aria-hidden="true"></div>' +
-              '<div class="loop-arc left" aria-hidden="true"><span class="loop-return-label">Safety &amp; Learning Loop</span></div>' +
-              '<div class="loop-row fwd">' +
-              '<div class="loop-node glow" data-step="0" style="--nc:#ef4444"><div class="loop-step-top"><span class="loop-num">1</span><span class="loop-time">30 May · 4:15 PM</span></div><strong>Fire Incident</strong><span>Plant &amp; infrastructure impacted</span></div>' +
-              '<div class="loop-node" data-step="1" style="--nc:#f59e0b"><div class="loop-step-top"><span class="loop-num">2</span><span class="loop-time">30 May · 4:17 PM</span></div><strong>ERT Activated</strong><span>Immediate firefighting launched</span></div>' +
-              '<div class="loop-node" data-step="2" style="--nc:#10b981"><div class="loop-step-top"><span class="loop-num">3</span><span class="loop-time">100% Safe</span></div><strong>Safe Evacuation</strong><span>Zero injuries &amp; zero loss of life</span></div>' +
-              '<div class="loop-node" data-step="3" style="--nc:#38a8f0"><div class="loop-step-top"><span class="loop-num">4</span><span class="loop-time">31 May · 4:36 AM</span></div><strong>Fire Extinguished</strong><span>Situation brought under control</span></div>' +
-              '</div>' +
-              '<div class="loop-row rev">' +
-              '<div class="loop-node" data-step="7" style="--nc:#a78bfa"><div class="loop-step-top"><span class="loop-num">8</span><span class="loop-time">Stronger Future</span></div><strong>Rebuild &amp; Audits</strong><span>New plant, Gemba &amp; safety culture</span></div>' +
-              '<div class="loop-node" data-step="6" style="--nc:#22d3ee"><div class="loop-step-top"><span class="loop-num">7</span><span class="loop-time">Parallel Ops</span></div><strong>3 Plants Support</strong><span>Pantnagar, Pune &amp; Noida running</span></div>' +
-              '<div class="loop-node" data-step="5" style="--nc:#60a5fa"><div class="loop-step-top"><span class="loop-num">6</span><span class="loop-time">31 May · 2:00 PM</span></div><strong>10 CFTs Formed</strong><span>Central Noida Control Room</span></div>' +
-              '<div class="loop-node" data-step="4" style="--nc:#fbbf24"><div class="loop-step-top"><span class="loop-num">5</span><span class="loop-time">Immediate</span></div><strong>War Room &amp; Advisory</strong><span>Customer alerts &amp; group checks</span></div>' +
-              '</div>' +
+              '<div class="vflow-wrap">' +
+              '<div class="vflow-return" aria-hidden="true"><span>Safety &amp; Learning Loop</span></div>' +
+              steps.map(([num, col, tm, title, desc], idx) =>
+                `<div class="vflow-node${idx === 0 ? ' glow' : ''}" data-step="${idx}" style="--nc:${col}">` +
+                `<div class="vflow-badge">${num}</div>` +
+                `<div class="vflow-txt"><strong>${title}</strong><span>${desc}</span></div>` +
+                `<div class="vflow-time">${tm}</div>` +
+                `</div>`
+              ).join('') +
               '</div>';
-            c.append(top, loop);
-            // Animate sequential glow sweep around the closed loop while slide 4 is active
+            c.append(left, vflow);
+
             let loopStep = 0;
             setInterval(() => {
               const sec = document.getElementById('s' + slideIndex);
               if (!sec || !sec.classList.contains('active')) return;
-              loopStep = (loopStep + 1) % 8;
-              loop.querySelectorAll('.loop-node').forEach(n => {
+              loopStep = (loopStep + 1) % steps.length;
+              vflow.querySelectorAll('.vflow-node').forEach(n => {
                 n.classList.toggle('glow', Number(n.dataset.step) === loopStep);
               });
-            }, 1600);
+            }, 1500);
           }
 
           if (s.type === 'ert') {
@@ -3484,7 +4143,7 @@
               '<div class="tl-item"><i class="tl-dot"></i><div><small>30 May · 4:17 PM</small><span>ERT activated immediately</span></div></div>' +
               '<div class="tl-item"><i class="tl-dot"></i><div><small>31 May · 4:36 AM</small><span>Fire controlled &amp; extinguished</span></div></div>' +
               '</div>';
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, galleryOpts(s));
             slideToggles[slideIndex] = toggle;
             c.append(side, el);
           }
@@ -3500,7 +4159,7 @@
               `<div class="info-badge">${s.eyebrow.split('·')[1] || 'Key Actions'}</div>` +
               `<h3 class="info-title">${s.title}</h3>` +
               `<div class="info-list">${itemsHtml}</div>`;
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, galleryOpts(s));
             slideToggles[slideIndex] = toggle;
             c.append(side, el);
           }
@@ -3516,7 +4175,7 @@
               `<div class="info-badge">Team &amp; Ownership</div>` +
               `<h3 class="info-title">${s.title.split(':')[0]}</h3>` +
               `<div class="info-list">${itemsHtml}</div>`;
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, galleryOpts(s));
             slideToggles[slideIndex] = toggle;
             c.append(side, el);
           }
@@ -3532,7 +4191,7 @@
               `<div class="info-badge">Recovery Milestones</div>` +
               `<h3 class="info-title">${s.title}</h3>` +
               `<div class="info-list">${itemsHtml}</div>`;
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, galleryOpts(s));
             slideToggles[slideIndex] = toggle;
             c.append(side, el);
           }
@@ -3549,7 +4208,7 @@
               '<div class="award-kpi"><span>Other</span><b>6</b></div>';
             const stage = document.createElement('div');
             stage.className = 'awards-stage';
-            const { el, toggle } = buildDynamicGallery(photos, s.folder, { speedPerPhoto: 5.5, animation: s.animation || 'scroll', slideDuration: s.duration });
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { ...galleryOpts(s), speedPerPhoto: 5.5 });
             slideToggles[slideIndex] = toggle;
             stage.appendChild(el);
             c.append(kpis, stage);
@@ -3696,6 +4355,7 @@
           }
           requestAnimationFrame(() => {
             document.querySelectorAll('#s' + current + ' .mosaic-rail').forEach(updateMosaicRail);
+            updateKineticStages();
           });
         }
         function updateTimelineUI(t) {
@@ -3871,6 +4531,16 @@
         if (!isPreview) syncFoldersFromGitHub();
         window.addEventListener('resize', () => requestAnimationFrame(refreshAllMosaics));
         window.addEventListener('orientationchange', () => setTimeout(refreshAllMosaics, 150));
+
+        if (!Number.isNaN(previewSlideParam) && previewSlideParam >= 0 && previewSlideParam < SLIDES.length) {
+          started = true;
+          intro.style.display = 'none';
+          deck.style.display = 'block';
+          controls.style.display = 'flex';
+          showSlide(previewSlideParam);
+          updateTimelineUI(cumulative[previewSlideParam]);
+          setTimeout(refreshAllMosaics, 100);
+        }
 
         audioEl.addEventListener('error', () => {
           const direct = deckData.audio || 'assets/audio/narration.mp3?v=715.75';
