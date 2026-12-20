@@ -1,28 +1,26 @@
 # Spark Minda MCL Noida Presentation
 
-Interactive 16-slide static slideshow for GitHub Pages featuring synced Hinglish voiceover, optimized photos, full-height scrolling photo rails, and Android landscape lock.
+Interactive 20-slide static slideshow for GitHub Pages featuring the `11:10` Hinglish voiceover, **slide-wise photo folders**, animated varying-size mosaic scrolling galleries, eager preloading, and Android landscape lock.
 
-## Highlights
+## Add or Delete Photos (Zero Code, Zero Backend!)
 
-- **16 voiceover-synced slides** (`05:06` narration in `assets/audio/narration.mp3`)
-- **Bespoke slides**: Chairman Ashok Minda Ji's Cat & Lion Shadow quote, Three Dedicated Teams continuity plan, *Agni* poetry with live synced line glow, and Spark Minda executive logo exit slide
-- **Android landscape lock**: Web App Manifest (`manifest.webmanifest`), Fullscreen + Orientation Lock API, portrait rotate overlay, and 90° forced-landscape fallback
-- **Fast loading on mobile**: Compressed progressive JPEGs, `2.3 MB` mono MP3, eager image preloader, and in-memory audio `Blob` cache with live progress bar
-- **Interactive viewing**: Full-height smooth scrolling rails (with pause/resume toggle), fullscreen zoom lightbox, captions toggle (`CC`), slide overview grid (`▦`), and touch swipe support
+Just upload or delete images directly inside any folder on GitHub:
+- `assets/images/slide-01/` through `assets/images/slide-20/`
+- Brand logo & background live in `assets/images/brand/`
+
+When opened on GitHub Pages, `index.html` automatically detects any newly added or deleted photos inside those folders using a single lightweight GitHub Tree request (cached for 5 minutes) and re-adapts the slide layout, photo count, and overview thumbnails automatically. No Python, Node.js, or build step is required.
 
 ## Folder structure
 
-- `index.html` — webpage, styling, and slideshow code
+- `index.html` — complete webpage, styling, dynamic gallery engine, preloader, auto-folder sync, and Android landscape lock
 - `manifest.webmanifest` — fullscreen landscape PWA config for Android
-- `assets/images/` — optimized photos, Spark Minda logo, `cat-lion-shadow.jpg`, and `agni-transformation.jpg`
-- `assets/audio/narration.mp3` — compressed narration audio (`05:06`)
-- `data/slides.json` — slide text, timings, image paths, and metadata
+- `assets/images/slide-01/` … `slide-20/` — slide-wise photo folders
+- `assets/images/brand/` — Spark Minda logo and *Agni* poetry background
+- `assets/audio/narration.mp3` — compressed narration audio (`11:10`)
+- `data/slides.json` — slide timings, text, roster/timeline data, and default photo manifest
 
 ## Publish on GitHub Pages
 
-1. Upload the repository contents to the `main` branch keeping the directory structure unchanged.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-4. Open the GitHub Pages URL when deployment completes.
-
-The presentation uses `fetch()` to load `data/slides.json`, so open it through GitHub Pages or a local HTTP server—not by double-clicking `index.html`.
+1. Commit/push or upload the contents to `main` keeping the folder structure unchanged.
+2. Open **Settings → Pages** → Deploy from branch `main`, `/ (root)`.
+3. Always open through GitHub Pages or a local HTTP server (since `index.html` fetches `data/slides.json`).
