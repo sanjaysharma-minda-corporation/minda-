@@ -886,6 +886,7 @@
     }
 
     @keyframes mosaicPingPong {
+
       0%,
       8% {
         transform: translateX(0)
@@ -931,6 +932,171 @@
     .m-col-stack .pcard {
       width: 100%;
       height: 100%
+    }
+
+    /* Per-slide customizable photo animation modes (controlled from /admin) */
+    .gal-grid-anim {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .gal-grid-anim .pcard {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .gal-pop-anim .pcard {
+      opacity: 0;
+      transform: scale(.9) translateY(18px);
+    }
+
+    .slide.active .gal-pop-anim .pcard {
+      animation: cardPopIn .65s cubic-bezier(.22, 1, .36, 1) forwards;
+      animation-delay: calc(var(--pi, 0) * 140ms);
+    }
+
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: scale(.9) translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .gal-show-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #06213a;
+      box-shadow: 0 10px 28px #06294a24;
+    }
+
+    .gal-show-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .85s ease;
+    }
+
+    .gal-show-slide.on {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .gal-show-slide .pcard {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .gal-show-slide .zoom-ico {
+      display: none;
+    }
+
+    .gal-show-stage.kenburns .gal-show-slide.on img {
+      animation: kbZoom var(--kb-dur, 7s) ease-in-out forwards;
+    }
+
+    @keyframes kbZoom {
+      from {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+      }
+    }
+
+    .gal-show-dots {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      z-index: 6;
+      display: flex;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #041d33a8;
+      backdrop-filter: blur(6px);
+    }
+
+    .gal-show-dots button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #ffffff66;
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .gal-show-dots button.on {
+      width: 22px;
+      background: #ffd470;
+    }
+
+    .gal-show-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ffffff40;
+      background: #041d3399;
+      color: #fff;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: .75;
+    }
+
+    .gal-show-nav:hover {
+      opacity: 1;
+      background: #0a5086;
+    }
+
+    .gal-show-nav.prev {
+      left: 10px;
+    }
+
+    .gal-show-nav.next {
+      right: 10px;
+    }
+
+    .preview-banner {
+      position: fixed;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #f59e0b;
+      color: #111827;
+      font: 800 9.5px/1 system-ui, -apple-system, sans-serif;
+      letter-spacing: .06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px #0004;
+      pointer-events: none;
     }
 
     /* Split layout: Left structured info/timeline/roster + Right dynamic gallery */
@@ -2803,13 +2969,29 @@
     </div>
   </div>
 
-  <audio id="audio" preload="none" src="assets/audio/narration.mp3?v=715.75"></audio>
+  <audio id="audio" preload="metadata" src="assets/audio/narration.mp3?v=715.75"></audio>
 
   <script>
     (async function () {
-      const res = await fetch('data/slides.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('Could not load data/slides.json (' + res.status + ')');
-      const deckData = await res.json();
+      const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+      let deckData = null;
+      if (isPreview) {
+        try {
+          const rawDraft = localStorage.getItem('minda_admin_draft');
+          if (rawDraft) {
+            deckData = JSON.parse(rawDraft);
+            const b = document.createElement('div');
+            b.className = 'preview-banner';
+            b.textContent = 'DRAFT PREVIEW MODE · UNPUBLISHED CHANGES';
+            document.body.appendChild(b);
+          }
+        } catch (_) { }
+      }
+      if (!deckData) {
+        const res = await fetch('data/slides.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Could not load data/slides.json (' + res.status + ')');
+        deckData = await res.json();
+      }
       const SLIDES = deckData.slides;
       const LOGO = deckData.logo || 'assets/images/brand/spark-minda-logo.png';
       const CAT_LION_BG = deckData.catLionBg || 'assets/images/brand/cat-lion-shadow.jpg';
@@ -2941,23 +3123,16 @@
               if (onProgress) onProgress(Math.min(1, got / total));
             }
             const blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/mpeg' }));
-            const wasPlaying = !audioEl.paused;
-            const prevTime = audioEl.currentTime || 0;
-            if (!started || prevTime < 0.05) {
+            // Only swap to in-memory Blob BEFORE Play is pressed.
+            // Swapping src mid-playback kills audio or triggers autoplay blocks on mobile/Chrome.
+            if (!started) {
               audioEl.src = blobUrl;
               audioEl.load();
-              if (wasPlaying) audioEl.play().catch(() => { });
+              audioBlobReady = true;
             } else {
-              const onMeta = () => {
-                audioEl.removeEventListener('loadedmetadata', onMeta);
-                try { audioEl.currentTime = prevTime; } catch (_) { }
-                if (wasPlaying) audioEl.play().catch(() => { });
-              };
-              audioEl.addEventListener('loadedmetadata', onMeta);
-              audioEl.src = blobUrl;
-              audioEl.load();
+              // Keep live stream running uninterrupted; revoke unused blob
+              URL.revokeObjectURL(blobUrl);
             }
-            audioBlobReady = true;
             return true;
           } catch (_) {
             return false;
@@ -3042,704 +3217,795 @@
         return fig;
       }
 
-      function buildDynamicGallery(photos, folderName, { allowScroll = true, speedPerPhoto = 6.5 } = {}) {
-        if (!photos || !photos.length) {
-          const empty = document.createElement('div');
-          empty.className = 'gal-empty';
-          empty.innerHTML = `<div><strong>No photos in ${folderName}</strong><br><small>Upload images to <code>assets/images/${folderName}/</code> on GitHub and refresh — they appear automatically.</small></div>`;
-          return { el: empty, toggle: null };
-        }
-        if (photos.length === 1) {
-          const wrap = document.createElement('div');
-          wrap.className = 'gal-1';
-          wrap.appendChild(makeCard(photos[0], photos, 0));
-          return { el: wrap, toggle: null };
-        }
-        if (photos.length === 2) {
-          const wrap = document.createElement('div');
-          wrap.className = 'gal-2';
-          photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
-          return { el: wrap, toggle: null };
-        }
-        if (photos.length === 3 && !allowScroll) {
-          const wrap = document.createElement('div');
-          wrap.className = 'gal-3';
-          photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
-          return { el: wrap, toggle: null };
-        }
-        if (photos.length === 3 && allowScroll) {
-          const wrap = document.createElement('div');
-          wrap.className = 'gal-3';
-          photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
-          return { el: wrap, toggle: null };
-        }
+      const slideshowTimers = [];
 
-        // 4+ photos: Build a VARYING-SIZE non-repeating animated mosaic scroll!
-        // Each unique photo appears ONCE — alternates BIG full-height hero card
-        // + staggered dual-tile stacked column with smooth ping-pong pan when wider than viewport.
-        const rail = document.createElement('div');
-        rail.className = 'mosaic-rail';
-        const track = document.createElement('div');
-        track.className = 'mosaic-track';
+      function buildDynamicGallery(photos, folderName, { allowScroll = true, speedPerPhoto = 6.5, animation = 'scroll', slideDuration = 28 } = {}) {
+          if (!photos || !photos.length) {
+            const empty = document.createElement('div');
+            empty.className = 'gal-empty';
+            empty.innerHTML = `<div><strong>No photos in ${folderName}</strong><br><small>Upload images to <code>assets/images/${folderName}/</code> on GitHub and refresh — they appear automatically.</small></div>`;
+            return { el: empty, toggle: null };
+          }
+          const mode = (animation || 'scroll').toLowerCase();
 
-        let i = 0;
-        let flip = false;
-        while (i < photos.length) {
-          const p = photos[i];
-          // Award docs, portraits, panoramas, and alternating anchors get full-height HERO cards
-          const forceHero = p.doc || p.portrait || p.panorama || (i % 3 === 0);
-          if (forceHero || i + 1 >= photos.length) {
-            const col = document.createElement('div');
-            col.className = 'm-col-hero';
-            col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: i < 3 }));
-            track.appendChild(col);
-            i += 1;
-          } else {
-            // Check next photo is also regular landscape before stacking 2 varied cards
-            const p2 = photos[i + 1];
-            if (p2.doc || p2.portrait || p2.panorama) {
+          // Crossfade or Ken Burns animated slideshow (cycles every unique photo evenly across slideDuration)
+          if ((mode === 'fade' || mode === 'kenburns') && photos.length >= 2) {
+            const stage = document.createElement('div');
+            stage.className = 'gal-show-stage' + (mode === 'kenburns' ? ' kenburns' : '');
+            const stepMs = Math.max(2500, Math.round((Math.max(8, slideDuration) * 1000) / photos.length));
+            stage.style.setProperty('--kb-dur', (stepMs / 1000 + 1).toFixed(1) + 's');
+
+            const frames = photos.map((p, i) => {
+              const f = document.createElement('div');
+              f.className = 'gal-show-slide' + (i === 0 ? ' on' : '');
+              f.appendChild(makeCard(p, photos, i, { animate: false }));
+              stage.appendChild(f);
+              return f;
+            });
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'gal-show-dots';
+            let cur = 0, paused = false;
+            const go = n => {
+              cur = (n + frames.length) % frames.length;
+              frames.forEach((f, idx) => f.classList.toggle('on', idx === cur));
+              dots.forEach((d, idx) => d.classList.toggle('on', idx === cur));
+            };
+            const dots = photos.map((_, i) => {
+              const d = document.createElement('button');
+              if (i === 0) d.className = 'on';
+              d.addEventListener('click', e => { e.stopPropagation(); go(i); });
+              dotsWrap.appendChild(d);
+              return d;
+            });
+            const prev = document.createElement('button');
+            prev.className = 'gal-show-nav prev'; prev.textContent = '‹';
+            prev.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+            const next = document.createElement('button');
+            next.className = 'gal-show-nav next'; next.textContent = '›';
+            next.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+            stage.append(prev, next, dotsWrap);
+
+            const tid = setInterval(() => {
+              if (paused || !stage.closest('.slide.active')) return;
+              go(cur + 1);
+            }, stepMs);
+            slideshowTimers.push(tid);
+
+            const toggle = document.createElement('button');
+            toggle.className = 'rail-toggle-btn';
+            toggle.textContent = '❚❚ Show';
+            toggle.addEventListener('click', e => {
+              e.stopPropagation();
+              paused = !paused;
+              toggle.textContent = paused ? '▶ Show' : '❚❚ Show';
+            });
+            return { el: stage, toggle };
+          }
+
+          // Static Responsive Grid or Staggered Pop-In Grid
+          if (mode === 'grid' || mode === 'pop') {
+            const wrap = document.createElement('div');
+            wrap.className = 'gal-grid-anim' + (mode === 'pop' ? ' gal-pop-anim' : '');
+            const cols = photos.length <= 2 ? photos.length : (photos.length <= 4 ? 2 : (photos.length <= 9 ? 3 : 4));
+            wrap.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+            photos.forEach((p, i) => {
+              const card = makeCard(p, photos, i, { animate: mode === 'grid' });
+              card.style.setProperty('--pi', i);
+              wrap.appendChild(card);
+            });
+            return { el: wrap, toggle: null };
+          }
+
+          if (photos.length === 1) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gal-1';
+            wrap.appendChild(makeCard(photos[0], photos, 0));
+            return { el: wrap, toggle: null };
+          }
+          if (photos.length === 2) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gal-2';
+            photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
+            return { el: wrap, toggle: null };
+          }
+          if (photos.length === 3 && !allowScroll) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gal-3';
+            photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
+            return { el: wrap, toggle: null };
+          }
+          if (photos.length === 3 && allowScroll) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gal-3';
+            photos.forEach((p, i) => wrap.appendChild(makeCard(p, photos, i)));
+            return { el: wrap, toggle: null };
+          }
+
+          // 4+ photos: Build a VARYING-SIZE non-repeating animated mosaic scroll!
+          // Each unique photo appears ONCE — alternates BIG full-height hero card
+          // + staggered dual-tile stacked column with smooth ping-pong pan when wider than viewport.
+          const rail = document.createElement('div');
+          rail.className = 'mosaic-rail';
+          const track = document.createElement('div');
+          track.className = 'mosaic-track';
+
+          let i = 0;
+          let flip = false;
+          while (i < photos.length) {
+            const p = photos[i];
+            // Award docs, portraits, panoramas, and alternating anchors get full-height HERO cards
+            const forceHero = p.doc || p.portrait || p.panorama || (i % 3 === 0);
+            if (forceHero || i + 1 >= photos.length) {
               const col = document.createElement('div');
               col.className = 'm-col-hero';
               col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: i < 3 }));
               track.appendChild(col);
               i += 1;
             } else {
-              const col = document.createElement('div');
-              col.className = 'm-col-stack' + (flip ? ' flip' : '');
-              flip = !flip;
-              col.appendChild(makeCard(p, photos, i, { animate: i < 3 }));
-              col.appendChild(makeCard(p2, photos, i + 1, { animate: (i + 1) < 3 }));
-              track.appendChild(col);
-              i += 2;
-            }
-          }
-        }
-        rail.appendChild(track);
-
-        const toggle = document.createElement('button');
-        toggle.className = 'rail-toggle-btn';
-        toggle.textContent = '❚❚ Scroll';
-        toggle.addEventListener('click', e => {
-          e.stopPropagation();
-          const paused = rail.classList.toggle('paused');
-          toggle.textContent = paused ? '▶ Scroll' : '❚❚ Scroll';
-        });
-        rail._toggleBtn = toggle;
-        rail._speedPerPhoto = speedPerPhoto;
-        rail._slideDuration = 28;
-        return { el: rail, toggle };
-      }
-
-      function updateMosaicRail(rail) {
-        if (!rail) return;
-        const track = rail.querySelector('.mosaic-track');
-        if (!track) return;
-        const shift = Math.max(0, Math.round(track.scrollWidth - rail.clientWidth));
-        const noScroll = shift <= 8;
-        rail.classList.toggle('no-scroll', noScroll);
-        if (rail._toggleBtn) rail._toggleBtn.style.display = noScroll ? 'none' : '';
-        if (noScroll) {
-          rail.style.setProperty('--rail-shift', '0px');
-        } else {
-          rail.style.setProperty('--rail-shift', `-${shift}px`);
-          // Scale smoothly to both overflow distance and slide duration so every unique photo is seen!
-          const dur = rail._slideDuration || 28;
-          const oneWaySec = Math.max(8, Math.min(Math.max(12, dur * 0.78), shift / 68));
-          const totalSec = Math.max(18, Math.round(oneWaySec * 2.35));
-          rail.style.setProperty('--rail-speed', totalSec + 's');
-        }
-      }
-
-      function refreshAllMosaics() {
-        document.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail);
-      }
-
-      /* ---------------------------------------------------------
-         BUILD EACH SLIDE'S CONTENT
-         --------------------------------------------------------- */
-      const slideToggles = [];
-
-      function buildSlideContent(s, slideIndex) {
-        const c = document.createElement('div');
-        c.className = 'content';
-        const photos = s.photos || [];
-
-        if (s.type === 'dynamic') {
-          const { el, toggle } = buildDynamicGallery(photos, s.folder);
-          slideToggles[slideIndex] = toggle;
-          c.appendChild(el);
-        }
-
-        if (s.type === 'incident') {
-          c.className += ' inc-layout';
-
-          // Top row: compact brief + smaller side-by-side incident photos
-          const top = document.createElement('div');
-          top.className = 'inc-top';
-          const brief = document.createElement('div');
-          brief.className = 'inc-brief';
-          brief.innerHTML =
-            '<small>Critical Turning Point</small>' +
-            '<strong>30 May 2026 · 4:15 PM</strong>' +
-            '<p>An unfortunate fire impacted our flourishing MCL Noida facility — triggering an immediate, coordinated response and rebuild.</p>' +
-            '<span class="inc-pill">✓ Zero Injuries · Safe Evacuation</span>';
-          top.appendChild(brief);
-          const pair = photos.slice(0, 2);
-          pair.forEach((p, idx) => top.appendChild(makeCard(p, photos, idx)));
-
-          // Bottom row: graphical closed-loop response & recovery chart
-          const loop = document.createElement('div');
-          loop.className = 'inc-loop';
-          loop.innerHTML =
-            '<div class="inc-loop-hdr">' +
-            '<strong>End-to-End Incident Response &amp; Recovery Loop</strong>' +
-            '<span>↻ Continuous Recovery &amp; Safety Cycle</span>' +
-            '</div>' +
-            '<div class="loop-grid-wrap">' +
-            '<div class="loop-arc right" aria-hidden="true"></div>' +
-            '<div class="loop-arc left" aria-hidden="true"><span class="loop-return-label">Safety &amp; Learning Loop</span></div>' +
-            '<div class="loop-row fwd">' +
-            '<div class="loop-node glow" data-step="0" style="--nc:#ef4444"><div class="loop-step-top"><span class="loop-num">1</span><span class="loop-time">30 May · 4:15 PM</span></div><strong>Fire Incident</strong><span>Plant &amp; infrastructure impacted</span></div>' +
-            '<div class="loop-node" data-step="1" style="--nc:#f59e0b"><div class="loop-step-top"><span class="loop-num">2</span><span class="loop-time">30 May · 4:17 PM</span></div><strong>ERT Activated</strong><span>Immediate firefighting launched</span></div>' +
-            '<div class="loop-node" data-step="2" style="--nc:#10b981"><div class="loop-step-top"><span class="loop-num">3</span><span class="loop-time">100% Safe</span></div><strong>Safe Evacuation</strong><span>Zero injuries &amp; zero loss of life</span></div>' +
-            '<div class="loop-node" data-step="3" style="--nc:#38a8f0"><div class="loop-step-top"><span class="loop-num">4</span><span class="loop-time">31 May · 4:36 AM</span></div><strong>Fire Extinguished</strong><span>Situation brought under control</span></div>' +
-            '</div>' +
-            '<div class="loop-row rev">' +
-            '<div class="loop-node" data-step="7" style="--nc:#a78bfa"><div class="loop-step-top"><span class="loop-num">8</span><span class="loop-time">Stronger Future</span></div><strong>Rebuild &amp; Audits</strong><span>New plant, Gemba &amp; safety culture</span></div>' +
-            '<div class="loop-node" data-step="6" style="--nc:#22d3ee"><div class="loop-step-top"><span class="loop-num">7</span><span class="loop-time">Parallel Ops</span></div><strong>3 Plants Support</strong><span>Pantnagar, Pune &amp; Noida running</span></div>' +
-            '<div class="loop-node" data-step="5" style="--nc:#60a5fa"><div class="loop-step-top"><span class="loop-num">6</span><span class="loop-time">31 May · 2:00 PM</span></div><strong>10 CFTs Formed</strong><span>Central Noida Control Room</span></div>' +
-            '<div class="loop-node" data-step="4" style="--nc:#fbbf24"><div class="loop-step-top"><span class="loop-num">5</span><span class="loop-time">Immediate</span></div><strong>War Room &amp; Advisory</strong><span>Customer alerts &amp; group checks</span></div>' +
-            '</div>' +
-            '</div>';
-          c.append(top, loop);
-          // Animate sequential glow sweep around the closed loop while slide 4 is active
-          let loopStep = 0;
-          setInterval(() => {
-            const sec = document.getElementById('s' + slideIndex);
-            if (!sec || !sec.classList.contains('active')) return;
-            loopStep = (loopStep + 1) % 8;
-            loop.querySelectorAll('.loop-node').forEach(n => {
-              n.classList.toggle('glow', Number(n.dataset.step) === loopStep);
-            });
-          }, 1600);
-        }
-
-        if (s.type === 'ert') {
-          c.className += ' split-panel';
-          const side = document.createElement('div');
-          side.className = 'info-side';
-          side.innerHTML =
-            '<div class="info-badge">Emergency Response</div>' +
-            '<h3 class="info-title">Safe Evacuation.<br>Rapid Control.</h3>' +
-            '<div class="ert-stat"><strong>0 Injuries</strong><span>100% Safe Evacuation</span></div>' +
-            '<div class="info-list">' +
-            '<div class="tl-item"><i class="tl-dot"></i><div><small>30 May · 4:15 PM</small><span>Fire incident occurred</span></div></div>' +
-            '<div class="tl-item"><i class="tl-dot"></i><div><small>30 May · 4:17 PM</small><span>ERT activated immediately</span></div></div>' +
-            '<div class="tl-item"><i class="tl-dot"></i><div><small>31 May · 4:36 AM</small><span>Fire controlled &amp; extinguished</span></div></div>' +
-            '</div>';
-          const { el, toggle } = buildDynamicGallery(photos, s.folder);
-          slideToggles[slideIndex] = toggle;
-          c.append(side, el);
-        }
-
-        if (s.type === 'info-gallery') {
-          c.className += ' split-panel';
-          const side = document.createElement('div');
-          side.className = 'info-side';
-          const itemsHtml = (s.highlights || []).map(h =>
-            `<div class="info-item"><small>${h.k}</small><strong>${h.h}</strong><span>${h.p}</span></div>`
-          ).join('');
-          side.innerHTML =
-            `<div class="info-badge">${s.eyebrow.split('·')[1] || 'Key Actions'}</div>` +
-            `<h3 class="info-title">${s.title}</h3>` +
-            `<div class="info-list">${itemsHtml}</div>`;
-          const { el, toggle } = buildDynamicGallery(photos, s.folder);
-          slideToggles[slideIndex] = toggle;
-          c.append(side, el);
-        }
-
-        if (s.type === 'roster-gallery') {
-          c.className += ' split-panel';
-          const side = document.createElement('div');
-          side.className = 'info-side';
-          const itemsHtml = (s.roster || []).map(r =>
-            `<div class="info-item"><small>${r.role}</small><strong>${r.name}</strong></div>`
-          ).join('');
-          side.innerHTML =
-            `<div class="info-badge">Team &amp; Ownership</div>` +
-            `<h3 class="info-title">${s.title.split(':')[0]}</h3>` +
-            `<div class="info-list">${itemsHtml}</div>`;
-          const { el, toggle } = buildDynamicGallery(photos, s.folder);
-          slideToggles[slideIndex] = toggle;
-          c.append(side, el);
-        }
-
-        if (s.type === 'timeline-gallery') {
-          c.className += ' split-panel';
-          const side = document.createElement('div');
-          side.className = 'info-side';
-          const itemsHtml = (s.events || []).map(ev =>
-            `<div class="tl-item"><i class="tl-dot"></i><div><small>${ev.t}</small><span>${ev.d}</span></div></div>`
-          ).join('');
-          side.innerHTML =
-            `<div class="info-badge">Recovery Milestones</div>` +
-            `<h3 class="info-title">${s.title}</h3>` +
-            `<div class="info-list">${itemsHtml}</div>`;
-          const { el, toggle } = buildDynamicGallery(photos, s.folder);
-          slideToggles[slideIndex] = toggle;
-          c.append(side, el);
-        }
-
-        if (s.type === 'awards-mixed') {
-          c.className += ' awards-wrap';
-          const kpis = document.createElement('div');
-          kpis.className = 'award-kpis';
-          kpis.innerHTML =
-            '<div class="award-kpi-hero"><strong>38</strong><span>External<br>Awards</span></div>' +
-            '<div class="award-kpi"><span>CII</span><b>25</b></div>' +
-            '<div class="award-kpi"><span>QCFI</span><b>5</b></div>' +
-            '<div class="award-kpi"><span>ACMA</span><b>2</b></div>' +
-            '<div class="award-kpi"><span>Other</span><b>6</b></div>';
-          const stage = document.createElement('div');
-          stage.className = 'awards-stage';
-          const { el, toggle } = buildDynamicGallery(photos, s.folder, { speedPerPhoto: 5.5 });
-          slideToggles[slideIndex] = toggle;
-          stage.appendChild(el);
-          c.append(kpis, stage);
-        }
-
-        if (s.type === 'quote-lion') {
-          const box = document.createElement('div');
-          box.className = 'quote-lion-stage';
-          const bg = document.createElement('img');
-          bg.className = 'bg-art';
-          bg.src = CAT_LION_BG;
-          bg.alt = 'Cat casting a roaring lion shadow';
-          const lionGallery = [
-            { src: CAT_LION_BG, label: 'Chairman Ashok Minda Ji · Cat & Lion Inspiration' },
-            { src: CAT_LION_ORIG, label: 'Original Cat & Lion Reflection' }
-          ];
-          bg.addEventListener('click', () => openLightbox(lionGallery, lionGallery[0]));
-          const copy = document.createElement('div');
-          copy.className = 'quote-lion-copy';
-          copy.innerHTML =
-            '<div class="ql-badge">★ Chairman’s Words of Inspiration</div>' +
-            '<blockquote class="ql-quote">“Aap jo ho abhi <em>billi</em> ke samaan ho, jiska sab kuch kho chuka hai…<br>Lekin agar aap apni parchhai dekhoge,<br>toh aap <em>sher</em> ho!”</blockquote>' +
-            '<div class="ql-rule"></div>' +
-            '<div class="ql-author"><strong>Mr. Ashok Minda Ji</strong><span>Chairman · Spark Minda Group</span></div>' +
-            '<div class="ql-pillars"><span>Capabilities</span><span>Strength</span><span>Confidence</span></div>';
-          const origCard = document.createElement('div');
-          origCard.className = 'ql-orig-card';
-          origCard.innerHTML = `<img src="${CAT_LION_ORIG}" alt="Cat lion reflection"><span>Reflection</span>`;
-          origCard.addEventListener('click', e => { e.stopPropagation(); openLightbox(lionGallery, lionGallery[1]); });
-          box.append(bg, copy, origCard);
-          c.appendChild(box);
-        }
-
-        if (s.type === 'poetry') {
-          const box = document.createElement('div');
-          box.className = 'poetry-stage';
-          box.innerHTML =
-            `<img class="poetry-bg" src="${AGNI_BG}" alt="Glowing embers at dawn">` +
-            '<div class="poetry-inner">' +
-            '<div class="poetry-kicker">समापन संदेश · Agni Ek Mahaan Shikshak Hai</div>' +
-            '<div class="poetry-rule"></div>' +
-            '<p class="poetry-line lead lit" data-at="0">“अग्नि एक महान शिक्षक है।”</p>' +
-            '<p class="poetry-line" data-at="3.0">सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है।</p>' +
-            '<p class="poetry-line" data-at="7.3">अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।</p>' +
-            '<p class="poetry-line" data-at="11.8">जो खो गया है, वह स्पष्ट दिखाई देता है —<br>लेकिन जो नया जन्म ले रहा है, वह अभी दिखाई नहीं देता।</p>' +
-            '<p class="poetry-line" data-at="17.5">अपने हृदय में यह विश्वास रखें कि यह क्षण किसी अद्भुत नई शुरुआत का संकेत है।</p>' +
-            '<div class="poetry-pillars"><span>Determination</span><span>Teamwork</span><span>Leadership</span><span>Never-Give-Up Spirit</span></div>' +
-            '</div>';
-          c.appendChild(box);
-        }
-
-        if (s.type === 'finale') {
-          const fin = document.createElement('div');
-          fin.className = 'finale-stage';
-          fin.innerHTML =
-            `<div class="finale-logo-box"><img src="${LOGO}" alt="Spark Minda logo"></div>` +
-            '<h2 class="finale-tagline">Stronger Together.<br><span>Moving Forward.</span></h2>' +
-            '<div class="finale-thank">Thank You</div>' +
-            '<div class="finale-sub">Spark Minda · MCL Noida Journey &amp; Transformation</div>' +
-            '<div class="finale-actions">' +
-            '<button class="finale-btn primary" id="replayBtn">↺ Replay Presentation</button>' +
-            '<button class="finale-btn" id="finaleOvBtn">▦ Browse Slides</button>' +
-            '<button class="finale-btn" id="exitCoverBtn">⎋ Exit to Cover</button>' +
-            '</div>';
-          fin.querySelector('#replayBtn').addEventListener('click', () => {
-            lastSeekAt = Date.now(); lastSeekTime = 0;
-            showSlide(0); updateTimelineUI(0);
-            try { audioEl.currentTime = 0; } catch (_) { }
-            audioEl.play().catch(() => { });
-          });
-          fin.querySelector('#finaleOvBtn').addEventListener('click', openOverview);
-          fin.querySelector('#exitCoverBtn').addEventListener('click', () => {
-            audioEl.pause();
-            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => { });
-            intro.style.display = 'grid'; deck.style.display = 'none'; controls.style.display = 'none'; started = false;
-          });
-          c.appendChild(fin);
-        }
-        c.querySelectorAll('.mosaic-rail').forEach(r => { r._slideDuration = s.duration || 28; });
-        return c;
-      }
-
-      /* ---------------------------------------------------------
-         RENDER ALL SLIDES + OVERVIEW
-         --------------------------------------------------------- */
-      SLIDES.forEach((s, i) => {
-        const sec = document.createElement('section');
-        const isFull = s.type === 'quote-lion' || s.type === 'poetry' || s.type === 'finale';
-        sec.className = 'slide' + (isFull ? ' fullbleed-text' : '');
-        sec.id = 's' + i;
-
-        const body = buildSlideContent(s, i);
-        const hdr = document.createElement('header');
-        hdr.className = 'slide-header';
-        const cnt = (s.photos || []).length;
-        hdr.innerHTML =
-          `<div class="hdr-left"><img class="hdr-logo" src="${LOGO}" alt="Spark Minda"><span class="hdr-divider"></span>` +
-          `<div class="hdr-titles"><div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2></div></div>` +
-          `<div class="hdr-right">` +
-          (cnt > 0 ? `<span class="photo-count-pill">${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}</span>` : '') +
-          `<span class="slide-num">${String(i + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}</span></div>`;
-        if (slideToggles[i]) {
-          const hr = hdr.querySelector('.hdr-right');
-          hr.insertBefore(slideToggles[i], hr.lastChild);
-        }
-
-        const nar = document.createElement('div');
-        nar.className = 'narration';
-        nar.innerHTML = `<span class="nar-tag">Audio</span><p>${s.text}</p>`;
-        sec.append(hdr, body, nar);
-        deck.appendChild(sec);
-
-        // Overview card
-        const card = document.createElement('button');
-        card.className = 'ov-card';
-        const thumbSrc = s.type === 'quote-lion' ? CAT_LION_BG : (s.type === 'poetry' ? AGNI_BG : (s.type === 'finale' || !cnt ? LOGO : s.photos[0].src));
-        const thumbStyle = (s.type !== 'quote-lion' && s.type !== 'poetry' && (s.type === 'finale' || !cnt)) ? 'object-fit:contain;background:#fff;padding:10px;' : '';
-        card.innerHTML =
-          `<div class="ov-thumb"><img src="${thumbSrc}" style="${thumbStyle}" alt="${s.title}" loading="lazy">` +
-          `<span class="ov-num">${String(i + 1).padStart(2, '0')}</span>` +
-          (cnt > 0 ? `<span class="ov-cnt">${cnt}</span>` : '') + `</div>` +
-          `<div class="ov-meta"><strong>${s.title}</strong><span>${fmt(s.duration)} · ${s.folder}</span></div>`;
-        card.addEventListener('click', () => { closeOverview(); seekSlide(i); });
-        ovGrid.appendChild(card);
-      });
-
-      /* ---------------------------------------------------------
-         PLAYBACK & SYNC
-         --------------------------------------------------------- */
-      let current = 0;
-      let lastSeekAt = 0;
-      let lastSeekTime = 0;
-
-      function showSlide(i) {
-        current = Math.max(0, Math.min(SLIDES.length - 1, i));
-        document.querySelectorAll('.slide').forEach((el, j) => el.classList.toggle('active', j === current));
-        document.querySelectorAll('.ov-card').forEach((el, j) => el.classList.toggle('current', j === current));
-        slideLabel.textContent = `${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
-        if (SLIDES[current].type === 'poetry') {
-          const litAll = audioEl.paused;
-          document.querySelectorAll('#s' + current + ' .poetry-line').forEach((p, idx) => {
-            p.classList.toggle('lit', litAll || idx === 0);
-          });
-        }
-        requestAnimationFrame(() => {
-          document.querySelectorAll('#s' + current + ' .mosaic-rail').forEach(updateMosaicRail);
-        });
-      }
-      function updateTimelineUI(t) {
-        progress.style.width = Math.max(0, Math.min(100, t / totalDuration * 100)) + '%';
-        timeLabel.textContent = `${fmt(t)} / ${fmt(totalDuration)}`;
-      }
-      function seekSlide(i) {
-        const idx = Math.max(0, Math.min(SLIDES.length - 1, i));
-        const target = cumulative[idx];
-        lastSeekAt = Date.now();
-        lastSeekTime = target;
-        showSlide(idx);
-        updateTimelineUI(target);
-        try { if (audioEl.readyState >= 1) audioEl.currentTime = target; } catch (_) { }
-      }
-
-      /* ---------------------------------------------------------
-         AUTOMATIC GITHUB FOLDER SYNC (100% browser JS, NO Python!)
-         Detects photos added/deleted inside assets/images/slide-XX/
-         using a single lightweight GitHub Tree API request.
-         --------------------------------------------------------- */
-      const VALID_IMG = /\.(jpe?g|png|webp|gif)$/i;
-      const DOC_FILES = new Set(['photo-76.jpg', 'photo-78.jpg', 'photo-81.jpg', 'photo-82.jpg', 'photo-83.jpg', 'photo-86.jpg', 'photo-88.jpg']);
-
-      function naturalSort(a, b) {
-        return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
-      }
-      function filenameToLabel(name) {
-        return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) || 'MCL Noida Photo';
-      }
-      function detectGitHubRepo() {
-        if (location.hostname.endsWith('.github.io')) {
-          const owner = location.hostname.replace('.github.io', '');
-          const seg = location.pathname.split('/').filter(Boolean)[0];
-          if (owner && seg) return `${owner}/${seg}`;
-        }
-        return null;
-      }
-
-      function rebuildSlideDom(i) {
-        const s = SLIDES[i];
-        const sec = document.getElementById('s' + i);
-        if (!sec) return;
-        const oldBody = sec.querySelector('.content');
-        const newBody = buildSlideContent(s, i);
-        if (oldBody) sec.replaceChild(newBody, oldBody);
-        requestAnimationFrame(() => sec.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail));
-
-        const hdrRight = sec.querySelector('.hdr-right');
-        if (hdrRight) {
-          const cnt = (s.photos || []).length;
-          const pill = hdrRight.querySelector('.photo-count-pill');
-          if (cnt > 0) {
-            if (pill) pill.textContent = `${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}`;
-            else {
-              const np = document.createElement('span');
-              np.className = 'photo-count-pill';
-              np.textContent = `${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}`;
-              hdrRight.insertBefore(np, hdrRight.firstChild);
-            }
-          } else if (pill) pill.remove();
-
-          const oldTgl = hdrRight.querySelector('.rail-toggle-btn');
-          if (oldTgl) oldTgl.remove();
-          if (slideToggles[i]) {
-            hdrRight.insertBefore(slideToggles[i], hdrRight.lastChild);
-          }
-        }
-
-        const ovCard = ovGrid.children[i];
-        if (ovCard && s.type !== 'poetry' && s.type !== 'finale') {
-          const cnt = (s.photos || []).length;
-          const img = ovCard.querySelector('.ov-thumb img');
-          if (img) {
-            if (cnt > 0) {
-              img.src = s.photos[0].src;
-              img.removeAttribute('style');
-            } else {
-              img.src = LOGO;
-              img.setAttribute('style', 'object-fit:contain;background:#fff;padding:10px;');
-            }
-          }
-          let badge = ovCard.querySelector('.ov-cnt');
-          if (cnt > 0) {
-            if (!badge) {
-              badge = document.createElement('span');
-              badge.className = 'ov-cnt';
-              ovCard.querySelector('.ov-thumb').appendChild(badge);
-            }
-            badge.textContent = String(cnt);
-          } else if (badge) badge.remove();
-        }
-      }
-
-      async function syncFoldersFromGitHub() {
-        const repo = detectGitHubRepo();
-        if (!repo) return; // Local preview uses data/slides.json directly
-        const cacheKey = `minda_tree_${repo}`;
-        let tree = null;
-        try {
-          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
-          if (cached && Date.now() - cached.at < 300000) tree = cached.tree;
-        } catch (_) { }
-
-        if (!tree) {
-          try {
-            const r = await fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`);
-            if (!r.ok) return;
-            const j = await r.json();
-            if (!Array.isArray(j.tree)) return;
-            tree = j.tree.filter(item => item.type === 'blob' && item.path.startsWith('assets/images/') && !item.path.startsWith('assets/images/brand/')).map(item => item.path);
-            try { sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), tree })); } catch (_) { }
-          } catch (_) {
-            return; // Silent fallback to data/slides.json
-          }
-        }
-
-        const byFolder = {};
-        tree.forEach(path => {
-          const m = path.match(/^assets\/images\/(slide-\d+|pantnagar)\/([^/]+)$/);
-          if (!m || !VALID_IMG.test(m[2]) || m[2].startsWith('.')) return;
-          (byFolder[m[1]] ||= []).push(m[2]);
-        });
-
-        const newUrls = [];
-        SLIDES.forEach((s, i) => {
-          const liveNames = (byFolder[s.folder] || []).sort(naturalSort);
-          const curPhotos = s.photos || [];
-          const curNames = curPhotos.map(p => p.name).sort(naturalSort);
-          const same = liveNames.length === curNames.length && liveNames.every((n, k) => n === curNames[k]);
-          if (same) return;
-
-          const existingMap = new Map(curPhotos.map(p => [p.name, p]));
-          s.photos = liveNames.map(name => {
-            if (existingMap.has(name)) return existingMap.get(name);
-            const src = `assets/images/${s.folder}/${name}`;
-            newUrls.push(src);
-            return {
-              src,
-              name,
-              label: filenameToLabel(name),
-              w: 1280,
-              h: 960,
-              ratio: 1.3333,
-              portrait: false,
-              panorama: false,
-              doc: DOC_FILES.has(name.toLowerCase())
-            };
-          });
-          rebuildSlideDom(i);
-        });
-
-        if (newUrls.length) {
-          await Promise.all(newUrls.map(u => warmImage(u).then(im => {
-            if (!im || !im.naturalHeight) return;
-            const ratio = Number((im.naturalWidth / im.naturalHeight).toFixed(4));
-            SLIDES.forEach((s, i) => {
-              const hit = (s.photos || []).find(p => p.src === u);
-              if (hit) {
-                hit.w = im.naturalWidth;
-                hit.h = im.naturalHeight;
-                hit.ratio = ratio;
-                hit.portrait = ratio < 0.88;
-                hit.panorama = ratio > 1.75;
-                rebuildSlideDom(i);
+              // Check next photo is also regular landscape before stacking 2 varied cards
+              const p2 = photos[i + 1];
+              if (p2.doc || p2.portrait || p2.panorama) {
+                const col = document.createElement('div');
+                col.className = 'm-col-hero';
+                col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: i < 3 }));
+                track.appendChild(col);
+                i += 1;
+              } else {
+                const col = document.createElement('div');
+                col.className = 'm-col-stack' + (flip ? ' flip' : '');
+                flip = !flip;
+                col.appendChild(makeCard(p, photos, i, { animate: i < 3 }));
+                col.appendChild(makeCard(p2, photos, i + 1, { animate: (i + 1) < 3 }));
+                track.appendChild(col);
+                i += 2;
               }
+            }
+          }
+          rail.appendChild(track);
+
+          const toggle = document.createElement('button');
+          toggle.className = 'rail-toggle-btn';
+          toggle.textContent = '❚❚ Scroll';
+          toggle.addEventListener('click', e => {
+            e.stopPropagation();
+            const paused = rail.classList.toggle('paused');
+            toggle.textContent = paused ? '▶ Scroll' : '❚❚ Scroll';
+          });
+          rail._toggleBtn = toggle;
+          rail._speedPerPhoto = speedPerPhoto;
+          rail._slideDuration = 28;
+          return { el: rail, toggle };
+        }
+
+        function updateMosaicRail(rail) {
+          if (!rail) return;
+          const track = rail.querySelector('.mosaic-track');
+          if (!track) return;
+          const shift = Math.max(0, Math.round(track.scrollWidth - rail.clientWidth));
+          const noScroll = shift <= 8;
+          rail.classList.toggle('no-scroll', noScroll);
+          if (rail._toggleBtn) rail._toggleBtn.style.display = noScroll ? 'none' : '';
+          if (noScroll) {
+            rail.style.setProperty('--rail-shift', '0px');
+          } else {
+            rail.style.setProperty('--rail-shift', `-${shift}px`);
+            // Scale smoothly to both overflow distance and slide duration so every unique photo is seen!
+            const dur = rail._slideDuration || 28;
+            const oneWaySec = Math.max(8, Math.min(Math.max(12, dur * 0.78), shift / 68));
+            const totalSec = Math.max(18, Math.round(oneWaySec * 2.35));
+            rail.style.setProperty('--rail-speed', totalSec + 's');
+          }
+        }
+
+        function refreshAllMosaics() {
+          document.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail);
+        }
+
+        /* ---------------------------------------------------------
+           BUILD EACH SLIDE'S CONTENT
+           --------------------------------------------------------- */
+        const slideToggles = [];
+
+        function buildSlideContent(s, slideIndex) {
+          const c = document.createElement('div');
+          c.className = 'content';
+          const photos = s.photos || [];
+
+          if (s.type === 'dynamic') {
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            c.appendChild(el);
+          }
+
+          if (s.type === 'incident') {
+            c.className += ' inc-layout';
+
+            // Top row: compact brief + smaller side-by-side incident photos
+            const top = document.createElement('div');
+            top.className = 'inc-top';
+            const brief = document.createElement('div');
+            brief.className = 'inc-brief';
+            brief.innerHTML =
+              '<small>Critical Turning Point</small>' +
+              '<strong>30 May 2026 · 4:15 PM</strong>' +
+              '<p>An unfortunate fire impacted our flourishing MCL Noida facility — triggering an immediate, coordinated response and rebuild.</p>' +
+              '<span class="inc-pill">✓ Zero Injuries · Safe Evacuation</span>';
+            top.appendChild(brief);
+            const pair = photos.slice(0, 2);
+            pair.forEach((p, idx) => top.appendChild(makeCard(p, photos, idx)));
+
+            // Bottom row: graphical closed-loop response & recovery chart
+            const loop = document.createElement('div');
+            loop.className = 'inc-loop';
+            loop.innerHTML =
+              '<div class="inc-loop-hdr">' +
+              '<strong>End-to-End Incident Response &amp; Recovery Loop</strong>' +
+              '<span>↻ Continuous Recovery &amp; Safety Cycle</span>' +
+              '</div>' +
+              '<div class="loop-grid-wrap">' +
+              '<div class="loop-arc right" aria-hidden="true"></div>' +
+              '<div class="loop-arc left" aria-hidden="true"><span class="loop-return-label">Safety &amp; Learning Loop</span></div>' +
+              '<div class="loop-row fwd">' +
+              '<div class="loop-node glow" data-step="0" style="--nc:#ef4444"><div class="loop-step-top"><span class="loop-num">1</span><span class="loop-time">30 May · 4:15 PM</span></div><strong>Fire Incident</strong><span>Plant &amp; infrastructure impacted</span></div>' +
+              '<div class="loop-node" data-step="1" style="--nc:#f59e0b"><div class="loop-step-top"><span class="loop-num">2</span><span class="loop-time">30 May · 4:17 PM</span></div><strong>ERT Activated</strong><span>Immediate firefighting launched</span></div>' +
+              '<div class="loop-node" data-step="2" style="--nc:#10b981"><div class="loop-step-top"><span class="loop-num">3</span><span class="loop-time">100% Safe</span></div><strong>Safe Evacuation</strong><span>Zero injuries &amp; zero loss of life</span></div>' +
+              '<div class="loop-node" data-step="3" style="--nc:#38a8f0"><div class="loop-step-top"><span class="loop-num">4</span><span class="loop-time">31 May · 4:36 AM</span></div><strong>Fire Extinguished</strong><span>Situation brought under control</span></div>' +
+              '</div>' +
+              '<div class="loop-row rev">' +
+              '<div class="loop-node" data-step="7" style="--nc:#a78bfa"><div class="loop-step-top"><span class="loop-num">8</span><span class="loop-time">Stronger Future</span></div><strong>Rebuild &amp; Audits</strong><span>New plant, Gemba &amp; safety culture</span></div>' +
+              '<div class="loop-node" data-step="6" style="--nc:#22d3ee"><div class="loop-step-top"><span class="loop-num">7</span><span class="loop-time">Parallel Ops</span></div><strong>3 Plants Support</strong><span>Pantnagar, Pune &amp; Noida running</span></div>' +
+              '<div class="loop-node" data-step="5" style="--nc:#60a5fa"><div class="loop-step-top"><span class="loop-num">6</span><span class="loop-time">31 May · 2:00 PM</span></div><strong>10 CFTs Formed</strong><span>Central Noida Control Room</span></div>' +
+              '<div class="loop-node" data-step="4" style="--nc:#fbbf24"><div class="loop-step-top"><span class="loop-num">5</span><span class="loop-time">Immediate</span></div><strong>War Room &amp; Advisory</strong><span>Customer alerts &amp; group checks</span></div>' +
+              '</div>' +
+              '</div>';
+            c.append(top, loop);
+            // Animate sequential glow sweep around the closed loop while slide 4 is active
+            let loopStep = 0;
+            setInterval(() => {
+              const sec = document.getElementById('s' + slideIndex);
+              if (!sec || !sec.classList.contains('active')) return;
+              loopStep = (loopStep + 1) % 8;
+              loop.querySelectorAll('.loop-node').forEach(n => {
+                n.classList.toggle('glow', Number(n.dataset.step) === loopStep);
+              });
+            }, 1600);
+          }
+
+          if (s.type === 'ert') {
+            c.className += ' split-panel';
+            const side = document.createElement('div');
+            side.className = 'info-side';
+            side.innerHTML =
+              '<div class="info-badge">Emergency Response</div>' +
+              '<h3 class="info-title">Safe Evacuation.<br>Rapid Control.</h3>' +
+              '<div class="ert-stat"><strong>0 Injuries</strong><span>100% Safe Evacuation</span></div>' +
+              '<div class="info-list">' +
+              '<div class="tl-item"><i class="tl-dot"></i><div><small>30 May · 4:15 PM</small><span>Fire incident occurred</span></div></div>' +
+              '<div class="tl-item"><i class="tl-dot"></i><div><small>30 May · 4:17 PM</small><span>ERT activated immediately</span></div></div>' +
+              '<div class="tl-item"><i class="tl-dot"></i><div><small>31 May · 4:36 AM</small><span>Fire controlled &amp; extinguished</span></div></div>' +
+              '</div>';
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            c.append(side, el);
+          }
+
+          if (s.type === 'info-gallery') {
+            c.className += ' split-panel';
+            const side = document.createElement('div');
+            side.className = 'info-side';
+            const itemsHtml = (s.highlights || []).map(h =>
+              `<div class="info-item"><small>${h.k}</small><strong>${h.h}</strong><span>${h.p}</span></div>`
+            ).join('');
+            side.innerHTML =
+              `<div class="info-badge">${s.eyebrow.split('·')[1] || 'Key Actions'}</div>` +
+              `<h3 class="info-title">${s.title}</h3>` +
+              `<div class="info-list">${itemsHtml}</div>`;
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            c.append(side, el);
+          }
+
+          if (s.type === 'roster-gallery') {
+            c.className += ' split-panel';
+            const side = document.createElement('div');
+            side.className = 'info-side';
+            const itemsHtml = (s.roster || []).map(r =>
+              `<div class="info-item"><small>${r.role}</small><strong>${r.name}</strong></div>`
+            ).join('');
+            side.innerHTML =
+              `<div class="info-badge">Team &amp; Ownership</div>` +
+              `<h3 class="info-title">${s.title.split(':')[0]}</h3>` +
+              `<div class="info-list">${itemsHtml}</div>`;
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            c.append(side, el);
+          }
+
+          if (s.type === 'timeline-gallery') {
+            c.className += ' split-panel';
+            const side = document.createElement('div');
+            side.className = 'info-side';
+            const itemsHtml = (s.events || []).map(ev =>
+              `<div class="tl-item"><i class="tl-dot"></i><div><small>${ev.t}</small><span>${ev.d}</span></div></div>`
+            ).join('');
+            side.innerHTML =
+              `<div class="info-badge">Recovery Milestones</div>` +
+              `<h3 class="info-title">${s.title}</h3>` +
+              `<div class="info-list">${itemsHtml}</div>`;
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            c.append(side, el);
+          }
+
+          if (s.type === 'awards-mixed') {
+            c.className += ' awards-wrap';
+            const kpis = document.createElement('div');
+            kpis.className = 'award-kpis';
+            kpis.innerHTML =
+              '<div class="award-kpi-hero"><strong>38</strong><span>External<br>Awards</span></div>' +
+              '<div class="award-kpi"><span>CII</span><b>25</b></div>' +
+              '<div class="award-kpi"><span>QCFI</span><b>5</b></div>' +
+              '<div class="award-kpi"><span>ACMA</span><b>2</b></div>' +
+              '<div class="award-kpi"><span>Other</span><b>6</b></div>';
+            const stage = document.createElement('div');
+            stage.className = 'awards-stage';
+            const { el, toggle } = buildDynamicGallery(photos, s.folder, { speedPerPhoto: 5.5, animation: s.animation || 'scroll', slideDuration: s.duration });
+            slideToggles[slideIndex] = toggle;
+            stage.appendChild(el);
+            c.append(kpis, stage);
+          }
+
+          if (s.type === 'quote-lion') {
+            const box = document.createElement('div');
+            box.className = 'quote-lion-stage';
+            const bg = document.createElement('img');
+            bg.className = 'bg-art';
+            bg.src = CAT_LION_BG;
+            bg.alt = 'Cat casting a roaring lion shadow';
+            const lionGallery = [
+              { src: CAT_LION_BG, label: 'Chairman Ashok Minda Ji · Cat & Lion Inspiration' },
+              { src: CAT_LION_ORIG, label: 'Original Cat & Lion Reflection' }
+            ];
+            bg.addEventListener('click', () => openLightbox(lionGallery, lionGallery[0]));
+            const copy = document.createElement('div');
+            copy.className = 'quote-lion-copy';
+            copy.innerHTML =
+              '<div class="ql-badge">★ Chairman’s Words of Inspiration</div>' +
+              '<blockquote class="ql-quote">“Aap jo ho abhi <em>billi</em> ke samaan ho, jiska sab kuch kho chuka hai…<br>Lekin agar aap apni parchhai dekhoge,<br>toh aap <em>sher</em> ho!”</blockquote>' +
+              '<div class="ql-rule"></div>' +
+              '<div class="ql-author"><strong>Mr. Ashok Minda Ji</strong><span>Chairman · Spark Minda Group</span></div>' +
+              '<div class="ql-pillars"><span>Capabilities</span><span>Strength</span><span>Confidence</span></div>';
+            const origCard = document.createElement('div');
+            origCard.className = 'ql-orig-card';
+            origCard.innerHTML = `<img src="${CAT_LION_ORIG}" alt="Cat lion reflection"><span>Reflection</span>`;
+            origCard.addEventListener('click', e => { e.stopPropagation(); openLightbox(lionGallery, lionGallery[1]); });
+            box.append(bg, copy, origCard);
+            c.appendChild(box);
+          }
+
+          if (s.type === 'poetry') {
+            const box = document.createElement('div');
+            box.className = 'poetry-stage';
+            box.innerHTML =
+              `<img class="poetry-bg" src="${AGNI_BG}" alt="Glowing embers at dawn">` +
+              '<div class="poetry-inner">' +
+              '<div class="poetry-kicker">समापन संदेश · Agni Ek Mahaan Shikshak Hai</div>' +
+              '<div class="poetry-rule"></div>' +
+              '<p class="poetry-line lead lit" data-at="0">“अग्नि एक महान शिक्षक है।”</p>' +
+              '<p class="poetry-line" data-at="3.0">सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है।</p>' +
+              '<p class="poetry-line" data-at="7.3">अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।</p>' +
+              '<p class="poetry-line" data-at="11.8">जो खो गया है, वह स्पष्ट दिखाई देता है —<br>लेकिन जो नया जन्म ले रहा है, वह अभी दिखाई नहीं देता।</p>' +
+              '<p class="poetry-line" data-at="17.5">अपने हृदय में यह विश्वास रखें कि यह क्षण किसी अद्भुत नई शुरुआत का संकेत है।</p>' +
+              '<div class="poetry-pillars"><span>Determination</span><span>Teamwork</span><span>Leadership</span><span>Never-Give-Up Spirit</span></div>' +
+              '</div>';
+            c.appendChild(box);
+          }
+
+          if (s.type === 'finale') {
+            const fin = document.createElement('div');
+            fin.className = 'finale-stage';
+            fin.innerHTML =
+              `<div class="finale-logo-box"><img src="${LOGO}" alt="Spark Minda logo"></div>` +
+              '<h2 class="finale-tagline">Stronger Together.<br><span>Moving Forward.</span></h2>' +
+              '<div class="finale-thank">Thank You</div>' +
+              '<div class="finale-sub">Spark Minda · MCL Noida Journey &amp; Transformation</div>' +
+              '<div class="finale-actions">' +
+              '<button class="finale-btn primary" id="replayBtn">↺ Replay Presentation</button>' +
+              '<button class="finale-btn" id="finaleOvBtn">▦ Browse Slides</button>' +
+              '<button class="finale-btn" id="exitCoverBtn">⎋ Exit to Cover</button>' +
+              '</div>';
+            fin.querySelector('#replayBtn').addEventListener('click', () => {
+              lastSeekAt = Date.now(); lastSeekTime = 0;
+              showSlide(0); updateTimelineUI(0);
+              try { audioEl.currentTime = 0; } catch (_) { }
+              audioEl.play().catch(() => { });
             });
-          })));
+            fin.querySelector('#finaleOvBtn').addEventListener('click', openOverview);
+            fin.querySelector('#exitCoverBtn').addEventListener('click', () => {
+              audioEl.pause();
+              if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => { });
+              intro.style.display = 'grid'; deck.style.display = 'none'; controls.style.display = 'none'; started = false;
+            });
+            c.appendChild(fin);
+          }
+          c.querySelectorAll('.mosaic-rail').forEach(r => { r._slideDuration = s.duration || 28; });
+          return c;
         }
-      }
 
-      preloadAll();
-      syncFoldersFromGitHub();
-      window.addEventListener('resize', () => requestAnimationFrame(refreshAllMosaics));
-      window.addEventListener('orientationchange', () => setTimeout(refreshAllMosaics, 150));
+        /* ---------------------------------------------------------
+           RENDER ALL SLIDES + OVERVIEW
+           --------------------------------------------------------- */
+        SLIDES.forEach((s, i) => {
+          const sec = document.createElement('section');
+          const isFull = s.type === 'quote-lion' || s.type === 'poetry' || s.type === 'finale';
+          sec.className = 'slide' + (isFull ? ' fullbleed-text' : '');
+          sec.id = 's' + i;
 
-      function start() {
-        if (!document.body.classList.contains('force-landscape') &&
-          (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960)) {
-          lockLandscapeFullscreen(true);
-        }
-        if (started) return;
-        started = true;
-        intro.style.display = 'none';
-        deck.style.display = 'block';
-        controls.style.display = 'flex';
-        showSlide(0);
-        updateTimelineUI(0);
-        if (!audioBlobReady) preloadAudioBlob();
-        try { audioEl.currentTime = 0; } catch (_) { }
-        audioEl.play().catch(() => { });
-      }
-      document.getElementById('startBtn').addEventListener('click', start);
+          const body = buildSlideContent(s, i);
+          const hdr = document.createElement('header');
+          hdr.className = 'slide-header';
+          const cnt = (s.photos || []).length;
+          hdr.innerHTML =
+            `<div class="hdr-left"><img class="hdr-logo" src="${LOGO}" alt="Spark Minda"><span class="hdr-divider"></span>` +
+            `<div class="hdr-titles"><div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2></div></div>` +
+            `<div class="hdr-right">` +
+            (cnt > 0 ? `<span class="photo-count-pill">${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}</span>` : '') +
+            `<span class="slide-num">${String(i + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}</span></div>`;
+          if (slideToggles[i]) {
+            const hr = hdr.querySelector('.hdr-right');
+            hr.insertBefore(slideToggles[i], hr.lastChild);
+          }
 
-      audioEl.addEventListener('timeupdate', () => {
-        if (audioEl.paused) return;
-        const t = audioEl.currentTime;
-        if (Date.now() - lastSeekAt < 900 && Math.abs(t - lastSeekTime) > 1.5) return;
-        let idx = 0;
-        while (idx < SLIDES.length - 1 && t >= cumulative[idx + 1]) idx++;
-        if (idx !== current) showSlide(idx);
-        if (SLIDES[idx].type === 'poetry') {
-          const localT = Math.max(0, t - cumulative[idx]);
-          document.querySelectorAll('#s' + idx + ' .poetry-line').forEach(p => {
-            p.classList.toggle('lit', localT >= parseFloat(p.dataset.at || '0'));
+          const nar = document.createElement('div');
+          nar.className = 'narration';
+          nar.innerHTML = `<span class="nar-tag">Audio</span><p>${s.text}</p>`;
+          sec.append(hdr, body, nar);
+          deck.appendChild(sec);
+
+          // Overview card
+          const card = document.createElement('button');
+          card.className = 'ov-card';
+          const thumbSrc = s.type === 'quote-lion' ? CAT_LION_BG : (s.type === 'poetry' ? AGNI_BG : (s.type === 'finale' || !cnt ? LOGO : s.photos[0].src));
+          const thumbStyle = (s.type !== 'quote-lion' && s.type !== 'poetry' && (s.type === 'finale' || !cnt)) ? 'object-fit:contain;background:#fff;padding:10px;' : '';
+          card.innerHTML =
+            `<div class="ov-thumb"><img src="${thumbSrc}" style="${thumbStyle}" alt="${s.title}" loading="lazy">` +
+            `<span class="ov-num">${String(i + 1).padStart(2, '0')}</span>` +
+            (cnt > 0 ? `<span class="ov-cnt">${cnt}</span>` : '') + `</div>` +
+            `<div class="ov-meta"><strong>${s.title}</strong><span>${fmt(s.duration)} · ${s.folder}</span></div>`;
+          card.addEventListener('click', () => { closeOverview(); seekSlide(i); });
+          ovGrid.appendChild(card);
+        });
+
+        /* ---------------------------------------------------------
+           PLAYBACK & SYNC
+           --------------------------------------------------------- */
+        let current = 0;
+        let lastSeekAt = 0;
+        let lastSeekTime = 0;
+
+        function showSlide(i) {
+          current = Math.max(0, Math.min(SLIDES.length - 1, i));
+          document.querySelectorAll('.slide').forEach((el, j) => el.classList.toggle('active', j === current));
+          document.querySelectorAll('.ov-card').forEach((el, j) => el.classList.toggle('current', j === current));
+          slideLabel.textContent = `${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+          if (SLIDES[current].type === 'poetry') {
+            const litAll = audioEl.paused;
+            document.querySelectorAll('#s' + current + ' .poetry-line').forEach((p, idx) => {
+              p.classList.toggle('lit', litAll || idx === 0);
+            });
+          }
+          requestAnimationFrame(() => {
+            document.querySelectorAll('#s' + current + ' .mosaic-rail').forEach(updateMosaicRail);
           });
         }
-        updateTimelineUI(t);
-      });
-      audioEl.addEventListener('play', () => playPause.textContent = 'Ⅱ');
-      audioEl.addEventListener('pause', () => playPause.textContent = '▶');
-      audioEl.addEventListener('ended', () => { showSlide(SLIDES.length - 1); updateTimelineUI(totalDuration); });
-      playPause.addEventListener('click', () => audioEl.paused ? audioEl.play().catch(() => { }) : audioEl.pause());
-      document.getElementById('prevBtn').addEventListener('click', () => seekSlide(current - 1));
-      document.getElementById('nextBtn').addEventListener('click', () => seekSlide(current + 1));
-      document.getElementById('trackbar').addEventListener('click', e => {
-        const r = e.currentTarget.getBoundingClientRect();
-        const ratio = document.body.classList.contains('force-landscape') ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
-        const target = Math.max(0, Math.min(1, ratio)) * totalDuration;
-        lastSeekAt = Date.now(); lastSeekTime = target;
-        try { audioEl.currentTime = target; } catch (_) { }
-        updateTimelineUI(target);
-      });
-      ccBtn.addEventListener('click', () => {
-        const off = document.body.classList.toggle('captions-off');
-        ccBtn.classList.toggle('active', !off);
-      });
-
-      function openOverview() { if (started) overview.classList.add('open'); }
-      function closeOverview() { overview.classList.remove('open'); }
-      ovBtn.addEventListener('click', openOverview);
-      document.getElementById('ovClose').addEventListener('click', closeOverview);
-      overview.addEventListener('click', e => { if (e.target === overview) closeOverview(); });
-
-      let lbList = [], lbIdx = 0, lbWasPlaying = false;
-      function updateLightbox() {
-        const p = lbList[lbIdx];
-        lbImg.src = p.src;
-        lbCaption.textContent = p.label || '';
-        lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
-        document.getElementById('lbPrev').style.display = lbList.length > 1 ? 'grid' : 'none';
-        document.getElementById('lbNext').style.display = lbList.length > 1 ? 'grid' : 'none';
-      }
-      function openLightbox(list, item) {
-        lbList = list;
-        lbIdx = Math.max(0, list.findIndex(x => x.src === item.src));
-        lbWasPlaying = !audioEl.paused;
-        if (lbWasPlaying) audioEl.pause();
-        updateLightbox();
-        lightbox.classList.add('open');
-      }
-      function closeLightbox() {
-        if (!lightbox.classList.contains('open')) return;
-        lightbox.classList.remove('open');
-        if (lbWasPlaying && started) audioEl.play().catch(() => { });
-      }
-      document.getElementById('lbClose').addEventListener('click', closeLightbox);
-      document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); });
-      document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); });
-      lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target === document.querySelector('.lb-media')) closeLightbox(); });
-
-      let tsMain = null, tsCross = null;
-      const axes = t => document.body.classList.contains('force-landscape') ? { m: t.clientY, c: t.clientX } : { m: t.clientX, c: t.clientY };
-      deck.addEventListener('touchstart', e => { if (e.touches.length === 1) { const a = axes(e.touches[0]); tsMain = a.m; tsCross = a.c; } }, { passive: true });
-      deck.addEventListener('touchend', e => {
-        if (tsMain === null || !e.changedTouches.length) return;
-        const a = axes(e.changedTouches[0]); const dx = a.m - tsMain, dy = a.c - tsCross; tsMain = tsCross = null;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) seekSlide(dx < 0 ? current + 1 : current - 1);
-      }, { passive: true });
-
-      window.addEventListener('keydown', e => {
-        if (lightbox.classList.contains('open')) {
-          if (e.key === 'Escape') closeLightbox();
-          else if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); }
-          else if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); }
-          return;
+        function updateTimelineUI(t) {
+          progress.style.width = Math.max(0, Math.min(100, t / totalDuration * 100)) + '%';
+          timeLabel.textContent = `${fmt(t)} / ${fmt(totalDuration)}`;
         }
-        if (overview.classList.contains('open')) { if (e.key === 'Escape') closeOverview(); return; }
-        if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } return; }
-        if (e.key === 'ArrowRight') { e.preventDefault(); seekSlide(current + 1); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); seekSlide(current - 1); }
-        else if (e.key === ' ') { e.preventDefault(); audioEl.paused ? audioEl.play().catch(() => { }) : audioEl.pause(); }
-        else if (e.key.toLowerCase() === 'c') ccBtn.click();
-        else if (e.key.toLowerCase() === 'g') openOverview();
-        else if (e.key.toLowerCase() === 'f') fsBtn.click();
-        else if (e.key === 'Escape') { audioEl.pause(); intro.style.display = 'grid'; deck.style.display = 'none'; controls.style.display = 'none'; started = false; }
+        function seekSlide(i) {
+          const idx = Math.max(0, Math.min(SLIDES.length - 1, i));
+          const target = cumulative[idx];
+          lastSeekAt = Date.now();
+          lastSeekTime = target;
+          showSlide(idx);
+          updateTimelineUI(target);
+          try { if (audioEl.readyState >= 1) audioEl.currentTime = target; } catch (_) { }
+        }
+
+        /* ---------------------------------------------------------
+           AUTOMATIC GITHUB FOLDER SYNC (100% browser JS, NO Python!)
+           Detects photos added/deleted inside assets/images/slide-XX/
+           using a single lightweight GitHub Tree API request.
+           --------------------------------------------------------- */
+        const VALID_IMG = /\.(jpe?g|png|webp|gif)$/i;
+        const DOC_FILES = new Set(['photo-76.jpg', 'photo-78.jpg', 'photo-81.jpg', 'photo-82.jpg', 'photo-83.jpg', 'photo-86.jpg', 'photo-88.jpg']);
+
+        function naturalSort(a, b) {
+          return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+        }
+        function filenameToLabel(name) {
+          return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) || 'MCL Noida Photo';
+        }
+        function detectGitHubRepo() {
+          if (location.hostname.endsWith('.github.io')) {
+            const owner = location.hostname.replace('.github.io', '');
+            const seg = location.pathname.split('/').filter(Boolean)[0];
+            if (owner && seg) return `${owner}/${seg}`;
+          }
+          return null;
+        }
+
+        function rebuildSlideDom(i) {
+          const s = SLIDES[i];
+          const sec = document.getElementById('s' + i);
+          if (!sec) return;
+          const oldBody = sec.querySelector('.content');
+          const newBody = buildSlideContent(s, i);
+          if (oldBody) sec.replaceChild(newBody, oldBody);
+          requestAnimationFrame(() => sec.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail));
+
+          const hdrRight = sec.querySelector('.hdr-right');
+          if (hdrRight) {
+            const cnt = (s.photos || []).length;
+            const pill = hdrRight.querySelector('.photo-count-pill');
+            if (cnt > 0) {
+              if (pill) pill.textContent = `${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}`;
+              else {
+                const np = document.createElement('span');
+                np.className = 'photo-count-pill';
+                np.textContent = `${cnt} ${cnt === 1 ? 'Photo' : 'Photos'}`;
+                hdrRight.insertBefore(np, hdrRight.firstChild);
+              }
+            } else if (pill) pill.remove();
+
+            const oldTgl = hdrRight.querySelector('.rail-toggle-btn');
+            if (oldTgl) oldTgl.remove();
+            if (slideToggles[i]) {
+              hdrRight.insertBefore(slideToggles[i], hdrRight.lastChild);
+            }
+          }
+
+          const ovCard = ovGrid.children[i];
+          if (ovCard && s.type !== 'poetry' && s.type !== 'finale') {
+            const cnt = (s.photos || []).length;
+            const img = ovCard.querySelector('.ov-thumb img');
+            if (img) {
+              if (cnt > 0) {
+                img.src = s.photos[0].src;
+                img.removeAttribute('style');
+              } else {
+                img.src = LOGO;
+                img.setAttribute('style', 'object-fit:contain;background:#fff;padding:10px;');
+              }
+            }
+            let badge = ovCard.querySelector('.ov-cnt');
+            if (cnt > 0) {
+              if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'ov-cnt';
+                ovCard.querySelector('.ov-thumb').appendChild(badge);
+              }
+              badge.textContent = String(cnt);
+            } else if (badge) badge.remove();
+          }
+        }
+
+        async function syncFoldersFromGitHub() {
+          const repo = detectGitHubRepo();
+          if (!repo) return; // Local preview uses data/slides.json directly
+          const cacheKey = `minda_tree_${repo}`;
+          let tree = null;
+          try {
+            const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+            if (cached && Date.now() - cached.at < 300000) tree = cached.tree;
+          } catch (_) { }
+
+          if (!tree) {
+            try {
+              const r = await fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`);
+              if (!r.ok) return;
+              const j = await r.json();
+              if (!Array.isArray(j.tree)) return;
+              tree = j.tree.filter(item => item.type === 'blob' && item.path.startsWith('assets/images/') && !item.path.startsWith('assets/images/brand/')).map(item => item.path);
+              try { sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), tree })); } catch (_) { }
+            } catch (_) {
+              return; // Silent fallback to data/slides.json
+            }
+          }
+
+          const byFolder = {};
+          tree.forEach(path => {
+            const m = path.match(/^assets\/images\/(slide-\d+|pantnagar)\/([^/]+)$/);
+            if (!m || !VALID_IMG.test(m[2]) || m[2].startsWith('.')) return;
+            (byFolder[m[1]] ||= []).push(m[2]);
+          });
+
+          const newUrls = [];
+          SLIDES.forEach((s, i) => {
+            const liveNames = (byFolder[s.folder] || []).sort(naturalSort);
+            const curPhotos = s.photos || [];
+            const curNames = curPhotos.map(p => p.name).sort(naturalSort);
+            const same = liveNames.length === curNames.length && liveNames.every((n, k) => n === curNames[k]);
+            if (same) return;
+
+            const existingMap = new Map(curPhotos.map(p => [p.name, p]));
+            s.photos = liveNames.map(name => {
+              if (existingMap.has(name)) return existingMap.get(name);
+              const src = `assets/images/${s.folder}/${name}`;
+              newUrls.push(src);
+              return {
+                src,
+                name,
+                label: filenameToLabel(name),
+                w: 1280,
+                h: 960,
+                ratio: 1.3333,
+                portrait: false,
+                panorama: false,
+                doc: DOC_FILES.has(name.toLowerCase())
+              };
+            });
+            rebuildSlideDom(i);
+          });
+
+          if (newUrls.length) {
+            await Promise.all(newUrls.map(u => warmImage(u).then(im => {
+              if (!im || !im.naturalHeight) return;
+              const ratio = Number((im.naturalWidth / im.naturalHeight).toFixed(4));
+              SLIDES.forEach((s, i) => {
+                const hit = (s.photos || []).find(p => p.src === u);
+                if (hit) {
+                  hit.w = im.naturalWidth;
+                  hit.h = im.naturalHeight;
+                  hit.ratio = ratio;
+                  hit.portrait = ratio < 0.88;
+                  hit.panorama = ratio > 1.75;
+                  rebuildSlideDom(i);
+                }
+              });
+            })));
+          }
+        }
+
+        preloadAll();
+        if (!isPreview) syncFoldersFromGitHub();
+        window.addEventListener('resize', () => requestAnimationFrame(refreshAllMosaics));
+        window.addEventListener('orientationchange', () => setTimeout(refreshAllMosaics, 150));
+
+        audioEl.addEventListener('error', () => {
+          const direct = deckData.audio || 'assets/audio/narration.mp3?v=715.75';
+          if (audioEl.src.startsWith('blob:')) {
+            audioEl.src = direct;
+            audioEl.load();
+            if (started) audioEl.play().catch(() => { });
+          }
+        });
+
+        function start() {
+          if (!document.body.classList.contains('force-landscape') &&
+            (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960)) {
+            lockLandscapeFullscreen(true);
+          }
+          if (started) return;
+          started = true;
+          intro.style.display = 'none';
+          deck.style.display = 'block';
+          controls.style.display = 'flex';
+          showSlide(0);
+          updateTimelineUI(0);
+          audioEl.muted = false;
+          audioEl.volume = 1;
+          const wantedSrc = deckData.audio || 'assets/audio/narration.mp3?v=715.75';
+          if (!audioBlobReady && !audioEl.getAttribute('src')) {
+            audioEl.src = wantedSrc;
+            audioEl.load();
+          }
+          try { audioEl.currentTime = 0; } catch (_) { }
+          audioEl.play().then(() => {
+            playPause.textContent = 'Ⅱ';
+          }).catch(() => {
+            playPause.textContent = '▶';
+          });
+        }
+        document.getElementById('startBtn').addEventListener('click', start);
+
+        audioEl.addEventListener('timeupdate', () => {
+          if (audioEl.paused) return;
+          const t = audioEl.currentTime;
+          if (Date.now() - lastSeekAt < 900 && Math.abs(t - lastSeekTime) > 1.5) return;
+          let idx = 0;
+          while (idx < SLIDES.length - 1 && t >= cumulative[idx + 1]) idx++;
+          if (idx !== current) showSlide(idx);
+          if (SLIDES[idx].type === 'poetry') {
+            const localT = Math.max(0, t - cumulative[idx]);
+            document.querySelectorAll('#s' + idx + ' .poetry-line').forEach(p => {
+              p.classList.toggle('lit', localT >= parseFloat(p.dataset.at || '0'));
+            });
+          }
+          updateTimelineUI(t);
+        });
+        audioEl.addEventListener('play', () => playPause.textContent = 'Ⅱ');
+        audioEl.addEventListener('pause', () => playPause.textContent = '▶');
+        audioEl.addEventListener('ended', () => { showSlide(SLIDES.length - 1); updateTimelineUI(totalDuration); });
+        playPause.addEventListener('click', () => audioEl.paused ? audioEl.play().catch(() => { }) : audioEl.pause());
+        document.getElementById('prevBtn').addEventListener('click', () => seekSlide(current - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => seekSlide(current + 1));
+        document.getElementById('trackbar').addEventListener('click', e => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const ratio = document.body.classList.contains('force-landscape') ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+          const target = Math.max(0, Math.min(1, ratio)) * totalDuration;
+          lastSeekAt = Date.now(); lastSeekTime = target;
+          try { audioEl.currentTime = target; } catch (_) { }
+          updateTimelineUI(target);
+        });
+        ccBtn.addEventListener('click', () => {
+          const off = document.body.classList.toggle('captions-off');
+          ccBtn.classList.toggle('active', !off);
+        });
+
+        function openOverview() { if (started) overview.classList.add('open'); }
+        function closeOverview() { overview.classList.remove('open'); }
+        ovBtn.addEventListener('click', openOverview);
+        document.getElementById('ovClose').addEventListener('click', closeOverview);
+        overview.addEventListener('click', e => { if (e.target === overview) closeOverview(); });
+
+        let lbList = [], lbIdx = 0, lbWasPlaying = false;
+        function updateLightbox() {
+          const p = lbList[lbIdx];
+          lbImg.src = p.src;
+          lbCaption.textContent = p.label || '';
+          lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+          document.getElementById('lbPrev').style.display = lbList.length > 1 ? 'grid' : 'none';
+          document.getElementById('lbNext').style.display = lbList.length > 1 ? 'grid' : 'none';
+        }
+        function openLightbox(list, item) {
+          lbList = list;
+          lbIdx = Math.max(0, list.findIndex(x => x.src === item.src));
+          lbWasPlaying = !audioEl.paused;
+          if (lbWasPlaying) audioEl.pause();
+          updateLightbox();
+          lightbox.classList.add('open');
+        }
+        function closeLightbox() {
+          if (!lightbox.classList.contains('open')) return;
+          lightbox.classList.remove('open');
+          if (lbWasPlaying && started) audioEl.play().catch(() => { });
+        }
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); });
+        document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); });
+        lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target === document.querySelector('.lb-media')) closeLightbox(); });
+
+        let tsMain = null, tsCross = null;
+        const axes = t => document.body.classList.contains('force-landscape') ? { m: t.clientY, c: t.clientX } : { m: t.clientX, c: t.clientY };
+        deck.addEventListener('touchstart', e => { if (e.touches.length === 1) { const a = axes(e.touches[0]); tsMain = a.m; tsCross = a.c; } }, { passive: true });
+        deck.addEventListener('touchend', e => {
+          if (tsMain === null || !e.changedTouches.length) return;
+          const a = axes(e.changedTouches[0]); const dx = a.m - tsMain, dy = a.c - tsCross; tsMain = tsCross = null;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) seekSlide(dx < 0 ? current + 1 : current - 1);
+        }, { passive: true });
+
+        window.addEventListener('keydown', e => {
+          if (lightbox.classList.contains('open')) {
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); }
+            else if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); }
+            return;
+          }
+          if (overview.classList.contains('open')) { if (e.key === 'Escape') closeOverview(); return; }
+          if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } return; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); seekSlide(current + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); seekSlide(current - 1); }
+          else if (e.key === ' ') { e.preventDefault(); audioEl.paused ? audioEl.play().catch(() => { }) : audioEl.pause(); }
+          else if (e.key.toLowerCase() === 'c') ccBtn.click();
+          else if (e.key.toLowerCase() === 'g') openOverview();
+          else if (e.key.toLowerCase() === 'f') fsBtn.click();
+          else if (e.key === 'Escape') { audioEl.pause(); intro.style.display = 'grid'; deck.style.display = 'none'; controls.style.display = 'none'; started = false; }
+        });
+      }) ().catch(err => {
+        console.error(err);
+        document.body.innerHTML = '<div style="position:fixed;inset:0;display:grid;place-items:center;background:#fff;color:#143652;font:16px Arial;padding:32px;text-align:center">Presentation data could not be loaded. Open through GitHub Pages or a local web server.</div>';
       });
-    })().catch(err => {
-      console.error(err);
-      document.body.innerHTML = '<div style="position:fixed;inset:0;display:grid;place-items:center;background:#fff;color:#143652;font:16px Arial;padding:32px;text-align:center">Presentation data could not be loaded. Open through GitHub Pages or a local web server.</div>';
-    });
   </script>
 </body>
 

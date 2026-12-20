@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Spark Minda Deck Studio</title>
+  <style>
+    :root {
+      --bg: #071626;
+      --surface: #0e243d;
+      --surface2: #143252;
+      --card: #102a46;
+      --border: #21456b;
+      --text: #eef5fc;
+      --muted: #93b3d1;
+      --accent: #38a8f0;
+      --gold: #ffd470;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Passcode Gate */
+    #loginGate {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center; padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, #0f3f6c 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #1d2f52 0%, transparent 45%),
+        #05111d;
+    }
+    .login-card {
+      width: 100%; max-width: 400px;
+      background: #0d2138ee; border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px 28px;
+      box-shadow: 0 24px 70px #0008;
+      text-align: center;
+    }
+    .login-logo {
+      height: 40px; width: auto; background: #fff;
+      padding: 6px 12px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: .01em; }
+    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .login-card input[type="password"] {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      background: #071626; border: 1px solid var(--border);
+      margin-bottom: 12px; outline: none; font-size: 14px;
+    }
+    .login-card input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #38a8f028; }
+    .login-err {
+      min-height: 18px; color: #fca5a5; font-size: 12px; margin-bottom: 8px;
+    }
+    .login-note {
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+      background: #081a2c; border: 1px solid #1c3a59;
+      color: var(--muted); font-size: 11.5px; line-height: 1.45; text-align: left;
+    }
+    .login-note strong { color: var(--gold); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--text);
+      font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: background .15s, border-color .15s, transform .1s;
+    }
+    .btn:hover:not(:disabled) { background: #1a4068; border-color: #366999; }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0b6cb8, #2196f3);
+      border-color: #38a8f0; color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #0e7bd1, #38a8f0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #b88414, #e5aa2b);
+      border-color: #ffd470; color: #0b1929; font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-danger { background: #3b141a; border-color: #7f1d2d; color: #fecaca; }
+    .btn-danger:hover:not(:disabled) { background: #5a1c24; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+    .btn-icon { width: 28px; height: 28px; padding: 0; font-size: 13px; }
+
+    /* App Shell */
+    #app { display: none; height: 100%; flex-direction: column; }
+    .topbar {
+      height: 60px; flex: 0 0 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 18px; background: #0a1b2f; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { height: 28px; background: #fff; padding: 3px 7px; border-radius: 6px; }
+    .brand-txt { min-width: 0; }
+    .brand-txt strong { display: block; font-size: 14px; white-space: nowrap; }
+    .brand-txt span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #173654; color: #9ad1ff; border: 1px solid #285680;
+    }
+    .badge.dirty { background: #4a3109; color: var(--gold); border-color: #9e6b15; }
+    .badge.ok { background: #0d3a24; color: #86efac; border-color: #1c7c4a; }
+    .badge.err { background: #451219; color: #fca5a5; border-color: #912432; }
+
+    .workspace {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 300px 1fr;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex; flex-direction: column; min-height: 0;
+      background: #091a2d; border-right: 1px solid var(--border);
+    }
+    .sb-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 10px; border-bottom: 1px solid var(--border);
+    }
+    .sb-tab {
+      padding: 7px 10px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 600; font-size: 12.5px; cursor: pointer;
+    }
+    .sb-tab.active { background: var(--surface2); border-color: #2f5e8d; color: #fff; }
+    .sb-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .sb-item {
+      display: grid; grid-template-columns: 52px 1fr; gap: 9px; align-items: center;
+      padding: 7px; border-radius: 10px; border: 1px solid transparent;
+      background: #0d2138; cursor: pointer; text-align: left;
+      transition: background .15s, border-color .15s;
+    }
+    .sb-item:hover { background: #13304f; }
+    .sb-item.active { background: #14375c; border-color: var(--accent); box-shadow: 0 0 0 1px #38a8f040; }
+    .sb-thumb {
+      width: 52px; height: 36px; border-radius: 6px; overflow: hidden;
+      background: #061423; position: relative; display: grid; place-items: center;
+      font-size: 10px; font-weight: 800; color: var(--muted);
+    }
+    .sb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sb-num {
+      position: absolute; top: 2px; left: 2px;
+      background: #031220cc; color: var(--gold);
+      font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 4px;
+    }
+    .sb-meta { min-width: 0; }
+    .sb-meta strong {
+      display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sb-meta span {
+      display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px;
+    }
+    .sb-footer { padding: 10px; border-top: 1px solid var(--border); display: flex; gap: 6px; }
+    .sb-footer .btn { flex: 1; }
+
+    /* Editor Main Area */
+    .main {
+      overflow-y: auto; padding: 20px 24px 60px;
+      background: radial-gradient(circle at top right, #0e2845 0%, var(--bg) 52%);
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .panel-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .panel-hdr h2 { margin: 0; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+    .panel-hdr p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: #a7c7e4; letter-spacing: .03em; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      background: #081a2c; border: 1px solid var(--border); outline: none;
+    }
+    .field textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 2px #38a8f028;
+    }
+    .hint { font-size: 11.5px; color: var(--muted); }
+
+    /* Animation Picker Cards */
+    .anim-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px;
+    }
+    .anim-opt {
+      padding: 11px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0a1d31; cursor: pointer; text-align: left;
+      transition: border-color .15s, background .15s;
+    }
+    .anim-opt:hover { background: #102a46; }
+    .anim-opt.active { background: #12375c; border-color: var(--gold); box-shadow: 0 0 0 1px #ffd47066; }
+    .anim-opt strong { display: block; font-size: 12.5px; margin-bottom: 3px; color: #fff; }
+    .anim-opt span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+
+    /* Structured List Editor (Highlights/Roster/Events) */
+    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    .row-item {
+      display: grid; gap: 8px; align-items: center;
+      background: #081a2c; padding: 8px; border-radius: 9px; border: 1px solid #1b3b5c;
+    }
+    .row-item.cols-2 { grid-template-columns: 180px 1fr auto; }
+    .row-item.cols-3 { grid-template-columns: 110px 1fr 1.3fr auto; }
+    .row-item input {
+      padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border); background: #0e243d; font-size: 12.5px;
+    }
+
+    /* Photos Manager */
+    .dropzone {
+      border: 2px dashed #2e5d8a; border-radius: 12px;
+      padding: 18px; text-align: center; background: #081a2c;
+      color: var(--muted); cursor: pointer; margin-bottom: 14px;
+      transition: border-color .15s, background .15s;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: #0e2a47; color: #fff; }
+    .photo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+    }
+    .photo-tile {
+      background: #081a2c; border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .photo-tile.new-upload { border-color: var(--ok); }
+    .photo-thumb {
+      height: 138px; position: relative; background: #040d17; overflow: hidden;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-pos {
+      position: absolute; top: 6px; left: 6px;
+      background: #041526dd; color: var(--gold); font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px;
+    }
+    .photo-new-tag {
+      position: absolute; top: 6px; right: 6px;
+      background: #14532d; color: #bbf7d0; font-size: 9.5px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px;
+    }
+    .photo-body { padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .photo-body input {
+      width: 100%; padding: 6px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: #0e243d; font-size: 12px;
+    }
+    .photo-meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .photo-actions { display: flex; gap: 5px; justify-content: space-between; }
+
+    /* Audio Card */
+    audio.studio-audio { width: 100%; margin: 10px 0 6px; filter: hue-rotate(180deg) invert(.92); }
+    .sync-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 10px; background: #081a2c; border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      place-items: center; padding: 18px; background: #020a14cc; backdrop-filter: blur(5px);
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: 0 24px 80px #000b;
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 18px; }
+    .modal p { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .log-box {
+      background: #06121f; border: 1px solid #1d3c5c; border-radius: 10px;
+      padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; line-height: 1.6; max-height: 210px; overflow-y: auto;
+      color: #a7d1f5; white-space: pre-wrap; margin-top: 12px;
+    }
+    .prog-bar {
+      height: 7px; border-radius: 999px; background: #071626; overflow: hidden; margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .prog-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38a8f0, #ffd470); transition: width .2s; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 120; background: #0d2b49; color: #fff; border: 1px solid var(--accent);
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 30px #0009; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { max-height: 36vh; border-right: 0; border-bottom: 1px solid var(--border); }
+      .anim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .row-item.cols-2, .row-item.cols-3 { grid-template-columns: 1fr; }
+      .top-actions .hide-sm { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PASSCODE GATE -->
+  <div id="loginGate">
+    <form class="login-card" id="loginForm">
+      <img class="login-logo" src="../assets/images/brand/spark-minda-logo.png" alt="Spark Minda">
+      <h1>Pitch Deck Studio</h1>
+      <p>Hidden editor for slides, narration script, voiceover audio, photos &amp; animations.</p>
+      <input type="password" id="passInput" placeholder="Enter admin passcode" autocomplete="current-password" autofocus>
+      <div class="login-err" id="loginErr"></div>
+      <button class="btn btn-primary" style="width:100%;padding:11px;" type="submit">Unlock Studio</button>
+      <div class="login-note">
+        <strong>Security Note:</strong> Because GitHub Pages is static public hosting, this passcode is a quick screen lock. <strong>Real write protection</strong> comes from your GitHub Personal Access Token (PAT), which is never saved inside this repo and is only used when you click Publish.
+      </div>
+    </form>
+  </div>
+
+  <!-- STUDIO APP -->
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../assets/images/brand/spark-minda-logo.png" alt="Spark Minda">
+        <div class="brand-txt">
+          <strong>Spark Minda Deck Studio</strong>
+          <span id="deckStats">Loading presentation…</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="badge" id="dirtyBadge">Synced</span>
+        <button class="btn hide-sm" id="previewBtn" title="Preview unpublished draft">👁 Preview</button>
+        <button class="btn hide-sm" id="downloadBtn" title="Download slides.json">⬇ JSON</button>
+        <button class="btn" id="resetBtn" title="Reload from live slides.json">↺ Reset</button>
+        <button class="btn btn-gold" id="publishOpenBtn">🚀 Update &amp; Publish</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sb-tabs">
+          <button class="sb-tab active" data-tab="slides">Slides</button>
+          <button class="sb-tab" data-tab="audio">Audio &amp; Repo</button>
+        </div>
+        <div class="sb-list" id="slideList"></div>
+        <div class="sb-footer">
+          <button class="btn btn-sm btn-primary" id="addSlideBtn">+ Add Slide</button>
+          <button class="btn btn-sm" id="lockBtn">Lock</button>
+        </div>
+      </aside>
+
+      <main class="main" id="mainPane"></main>
+    </div>
+  </div>
+
+  <!-- PUBLISH MODAL -->
+  <div class="modal-bg" id="publishModal">
+    <div class="modal">
+      <h3>Publish Updates to GitHub Pages</h3>
+      <p>Commits your script/CRT edits, photo uploads/deletions, animations, and replaced audio in <strong>one atomic commit</strong> directly via the GitHub API — no backend, no Python, no terminal needed.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>GitHub Repo (owner/repo)</label>
+          <input id="pubRepo" placeholder="sanjaysharma-minda-corporation/minda-">
+        </div>
+        <div class="field">
+          <label>Branch</label>
+          <input id="pubBranch" value="main">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>GitHub Personal Access Token (PAT · repo scope)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="password" id="pubToken" placeholder="ghp_..." style="flex:1;">
+          <button class="btn btn-sm" type="button" id="toggleTokBtn">Show</button>
+          <button class="btn btn-sm btn-danger" type="button" id="clearTokBtn" title="Remove token from this device">Clear</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:7px;margin-top:5px;text-transform:none;font-weight:500;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="rememberTok" style="width:auto;">
+          Remember token on this browser/device only (never committed to repo)
+        </label>
+      </div>
+
+      <div class="field">
+        <label>Commit Message</label>
+        <input id="pubMsg" value="Update presentation from Studio Admin">
+      </div>
+
+      <div id="pubSummary" class="sync-bar" style="margin-top:0;margin-bottom:12px;"></div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn" id="pubCancelBtn">Close</button>
+        <button class="btn" id="pubTestBtn">Test Connection</button>
+        <button class="btn btn-gold" id="pubGoBtn">🚀 Publish Now</button>
+      </div>
+
+      <div class="prog-bar" id="pubProgWrap" style="display:none;"><i id="pubProg"></i></div>
+      <div class="log-box" id="pubLog" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      // SHA-256 hash of passcode (never stored as plaintext)
+      const PASS_HASH = '8e7df4a5fc74ef0bc615a33a13b5d44640beb1d15cf89d7c3676fe4d6ecc52c0';
+      const SESSION_KEY = 'minda_admin_unlocked';
+      const DRAFT_KEY = 'minda_admin_draft';
+      const TOK_KEY = 'minda_admin_pat';
+      const REPO_KEY = 'minda_admin_repo';
+
+      const ANIMATIONS = [
+        { id: 'scroll',   name: 'Ping-Pong Scroll', desc: 'Non-repeating varying-size horizontal scroll' },
+        { id: 'grid',     name: 'Responsive Grid',  desc: 'All photos shown together in a crisp grid' },
+        { id: 'fade',     name: 'Crossfade Show',   desc: 'Smooth fading slideshow synced to duration' },
+        { id: 'kenburns', name: 'Ken Burns Zoom',   desc: 'Cinematic slow zoom & pan slideshow' },
+        { id: 'pop',      name: 'Staggered Pop-In', desc: 'Cards spring in one by one on entry' },
+      ];
+
+      const SLIDE_TYPES = [
+        ['dynamic', 'Dynamic Gallery (full-width photos)'],
+        ['info-gallery', 'Info Highlights + Gallery'],
+        ['roster-gallery', 'Team Roster + Gallery'],
+        ['timeline-gallery', 'Timeline Milestones + Gallery'],
+        ['awards-mixed', '38 Awards KPI + Gallery'],
+        ['incident', 'Incident + Closed-Loop Chart'],
+        ['ert', 'Emergency Response + Gallery'],
+        ['quote-lion', 'Full-Bleed Quote (Cat & Lion)'],
+        ['poetry', 'Full-Bleed Agni Poetry'],
+        ['finale', 'Logo & Closing Finale'],
+      ];
+
+      const $ = id => document.getElementById(id);
+      let deck = null;
+      let selectedSlide = 0;
+      let activeTab = 'slides';
+      let dirtyCount = 0;
+      let pendingUploads = new Map();   // repoPath -> { file, dataUrl, base64, size }
+      let pendingDeletes = new Set();   // repoPath
+      let pendingAudio = null;          // { file, objectUrl, repoPath, duration, size }
+      let detectedAudioDuration = null;
+      let audioBlobDirty = false;
+
+      const fmtTime = t => {
+        t = Math.max(0, Math.round(t || 0));
+        return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+      };
+      const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB';
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const safeFilename = name => name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || ('photo-' + Date.now() + '.jpg');
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      async function sha256(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function detectRepo() {
+        const saved = localStorage.getItem(REPO_KEY);
+        if (saved) return saved;
+        if (location.hostname.endsWith('.github.io')) {
+          const owner = location.hostname.replace('.github.io', '');
+          const seg = location.pathname.split('/').filter(Boolean)[0];
+          if (owner && seg) return `${owner}/${seg}`;
+        }
+        return 'sanjaysharma-minda-corporation/minda-';
+      }
+
+      function markDirty() {
+        dirtyCount++;
+        updateHeaderStats();
+      }
+
+      function totalSlideDuration() {
+        return (deck?.slides || []).reduce((a, s) => a + (Number(s.duration) || 0), 0);
+      }
+
+      function totalPhotos() {
+        return (deck?.slides || []).reduce((a, s) => a + ((s.photos || []).length), 0);
+      }
+
+      function pendingOpsCount() {
+        return pendingUploads.size + pendingDeletes.size + (pendingAudio ? 1 : 0);
+      }
+
+      function updateHeaderStats() {
+        if (!deck) return;
+        const dur = totalSlideDuration();
+        $('deckStats').textContent = `${deck.slides.length} slides · ${totalPhotos()} photos · ${fmtTime(dur)}`;
+        const b = $('dirtyBadge');
+        const ops = pendingOpsCount();
+        if (dirtyCount > 0 || ops > 0) {
+          b.className = 'badge dirty';
+          b.textContent = `Unsaved · ${ops} asset${ops === 1 ? '' : 's'}`;
+        } else {
+          b.className = 'badge ok';
+          b.textContent = 'Synced';
+        }
+      }
+
+      /* ---------------------------------------------------------
+         LOAD DECK DATA
+         --------------------------------------------------------- */
+      async function loadDeck() {
+        const r = await fetch('../data/slides.json', { cache: 'no-store' });
+        if (!r.ok) throw new Error('Could not load ../data/slides.json (' + r.status + ')');
+        deck = await r.json();
+        pendingUploads.clear();
+        pendingDeletes.clear();
+        if (pendingAudio?.objectUrl) URL.revokeObjectURL(pendingAudio.objectUrl);
+        pendingAudio = null;
+        audioBlobDirty = false;
+        dirtyCount = 0;
+        selectedSlide = Math.min(selectedSlide, Math.max(0, deck.slides.length - 1));
+        probeExistingAudioDuration();
+        renderSidebar();
+        renderMain();
+        updateHeaderStats();
+      }
+
+      function probeExistingAudioDuration() {
+        const a = new Audio();
+        a.preload = 'metadata';
+        a.src = '../' + (deck.audio || 'assets/audio/narration.mp3');
+        a.addEventListener('loadedmetadata', () => {
+          detectedAudioDuration = a.duration;
+          if (activeTab === 'audio') renderMain();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         SIDEBAR
+         --------------------------------------------------------- */
+      function renderSidebar() {
+        const list = $('slideList');
+        list.innerHTML = '';
+        deck.slides.forEach((s, idx) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'sb-item' + (idx === selectedSlide && activeTab === 'slides' ? ' active' : '');
+          const firstPhoto = (s.photos || [])[0];
+          const thumbSrc = firstPhoto ? photoDisplayUrl(firstPhoto) :
+            (s.type === 'quote-lion' ? '../assets/images/brand/cat-lion-shadow.jpg' :
+              (s.type === 'poetry' ? '../assets/images/brand/agni-transformation.jpg' :
+                '../assets/images/brand/spark-minda-logo.png'));
+          const anim = s.animation || 'scroll';
+          item.innerHTML = `
+            <div class="sb-thumb">
+              <img src="${esc(thumbSrc)}" alt="" loading="lazy">
+              <span class="sb-num">${String(idx + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="sb-meta">
+              <strong>${esc(s.title || 'Untitled Slide')}</strong>
+              <span>${fmtTime(s.duration)} · ${(s.photos || []).length} photos · ${esc(anim)}</span>
+            </div>`;
+          item.addEventListener('click', () => {
+            selectedSlide = idx;
+            activeTab = 'slides';
+            syncTabs();
+            renderSidebar();
+            renderMain();
+          });
+          list.appendChild(item);
+        });
+      }
+
+      function photoDisplayUrl(p) {
+        if (pendingUploads.has(p.src)) return pendingUploads.get(p.src).dataUrl;
+        return '../' + p.src;
+      }
+
+      function syncTabs() {
+        document.querySelectorAll('.sb-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+      }
+
+      /* ---------------------------------------------------------
+         MAIN EDITOR
+         --------------------------------------------------------- */
+      function renderMain() {
+        const main = $('mainPane');
+        if (activeTab === 'audio') return renderAudioPanel(main);
+        const s = deck.slides[selectedSlide];
+        if (!s) { main.innerHTML = '<div class="panel">No slide selected.</div>'; return; }
+
+        const totalDur = totalSlideDuration();
+        const drift = detectedAudioDuration ? (totalDur - detectedAudioDuration) : 0;
+
+        main.innerHTML = `
+          <!-- SLIDE DETAILS & SCRIPT (CRT) -->
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>Slide ${String(selectedSlide + 1).padStart(2, '0')} — Content &amp; Script</h2>
+                <p>Edit title, narration script/CRT text, slide layout type, timing, and order.</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="mvUpBtn" ${selectedSlide === 0 ? 'disabled' : ''}>↑ Move Up</button>
+                <button class="btn btn-sm" id="mvDnBtn" ${selectedSlide === deck.slides.length - 1 ? 'disabled' : ''}>↓ Move Down</button>
+                <button class="btn btn-sm" id="dupSlideBtn">⧉ Duplicate</button>
+                <button class="btn btn-sm btn-danger" id="delSlideBtn" ${deck.slides.length <= 1 ? 'disabled' : ''}>🗑 Delete</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Slide Title</label>
+                <input id="fTitle" value="${esc(s.title)}">
+              </div>
+              <div class="field">
+                <label>Eyebrow / Subtitle Tag</label>
+                <input id="fEyebrow" value="${esc(s.eyebrow)}">
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label>Slide Layout Type</label>
+                <select id="fType">
+                  ${SLIDE_TYPES.map(([val, lbl]) => `<option value="${val}" ${s.type === val ? 'selected' : ''}>${lbl}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Asset Folder Name</label>
+                <input id="fFolder" value="${esc(s.folder || ('slide-' + String(selectedSlide + 1).padStart(2, '0')))}">
+              </div>
+              <div class="field">
+                <label>Duration (seconds)</label>
+                <input id="fDur" type="number" step="0.01" min="1" value="${Number(s.duration || 10)}">
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Narration Script / Caption Text (CRT)</label>
+              <textarea id="fText" placeholder="Enter narration caption or slide script…">${esc(s.text || '')}</textarea>
+              <div class="hint" id="driftHint">
+                Deck total: <strong>${fmtTime(totalDur)}</strong> (${totalDur.toFixed(2)}s)${detectedAudioDuration ? ` · Voiceover audio: <strong>${fmtTime(detectedAudioDuration)}</strong> (${detectedAudioDuration.toFixed(2)}s) · Drift: <strong style="color:${Math.abs(drift) < 0.8 ? '#86efac' : '#ffd470'}">${drift >= 0 ? '+' : ''}${drift.toFixed(2)}s</strong>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- STRUCTURED ITEMS (info / roster / timeline) -->
+          <div id="structSlot"></div>
+
+          <!-- PHOTO ANIMATION PICKER -->
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>Photo Animation Style</h2>
+                <p>Applies to how photos animate and transition on this slide.</p>
+              </div>
+            </div>
+            <div class="anim-grid">
+              ${ANIMATIONS.map(a => `
+                <button type="button" class="anim-opt ${(s.animation || 'scroll') === a.id ? 'active' : ''}" data-anim="${a.id}">
+                  <strong>${a.name}</strong>
+                  <span>${a.desc}</span>
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <!-- PHOTOS MANAGER -->
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>Slide Photos (${(s.photos || []).length})</h2>
+                <p>Drag &amp; drop to upload, reorder which photo appears first, rename labels, or delete photos.</p>
+              </div>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                + Upload Photos
+                <input id="photoFileInput" type="file" accept="image/*" multiple hidden>
+              </label>
+            </div>
+
+            <div class="dropzone" id="photoDrop">
+              <strong>Drop photos here</strong> or click to browse (JPG, PNG, WebP) — automatically uploaded into <code>assets/images/${esc(s.folder || 'slide-01')}/</code> on Publish.
+            </div>
+
+            <div class="photo-grid" id="photoGrid"></div>
+          </div>
+        `;
+
+        // Bind content inputs
+        const bind = (id, key, isNum = false) => {
+          $(id).addEventListener('input', e => {
+            s[key] = isNum ? Math.max(0.5, parseFloat(e.target.value) || 0) : e.target.value;
+            markDirty();
+            renderSidebar();
+            if (isNum) {
+              const td = totalSlideDuration();
+              const d = detectedAudioDuration ? (td - detectedAudioDuration) : 0;
+              $('driftHint').innerHTML = `Deck total: <strong>${fmtTime(td)}</strong> (${td.toFixed(2)}s)${detectedAudioDuration ? ` · Voiceover audio: <strong>${fmtTime(detectedAudioDuration)}</strong> (${detectedAudioDuration.toFixed(2)}s) · Drift: <strong style="color:${Math.abs(d) < 0.8 ? '#86efac' : '#ffd470'}">${d >= 0 ? '+' : ''}${d.toFixed(2)}s</strong>` : ''}`;
+            }
+          });
+        };
+        bind('fTitle', 'title');
+        bind('fEyebrow', 'eyebrow');
+        bind('fFolder', 'folder');
+        bind('fText', 'text');
+        bind('fDur', 'duration', true);
+        $('fType').addEventListener('change', e => {
+          s.type = e.target.value;
+          markDirty();
+          renderMain();
+          renderSidebar();
+        });
+
+        // Slide ordering & actions
+        $('mvUpBtn').addEventListener('click', () => {
+          if (selectedSlide === 0) return;
+          [deck.slides[selectedSlide - 1], deck.slides[selectedSlide]] = [deck.slides[selectedSlide], deck.slides[selectedSlide - 1]];
+          selectedSlide--;
+          markDirty(); renderSidebar(); renderMain();
+        });
+        $('mvDnBtn').addEventListener('click', () => {
+          if (selectedSlide >= deck.slides.length - 1) return;
+          [deck.slides[selectedSlide + 1], deck.slides[selectedSlide]] = [deck.slides[selectedSlide], deck.slides[selectedSlide + 1]];
+          selectedSlide++;
+          markDirty(); renderSidebar(); renderMain();
+        });
+        $('dupSlideBtn').addEventListener('click', () => {
+          const copy = JSON.parse(JSON.stringify(s));
+          copy.title = (copy.title || 'Slide') + ' (Copy)';
+          deck.slides.splice(selectedSlide + 1, 0, copy);
+          selectedSlide++;
+          markDirty(); renderSidebar(); renderMain(); toast('Slide duplicated');
+        });
+        $('delSlideBtn').addEventListener('click', () => {
+          if (deck.slides.length <= 1) return;
+          if (!confirm(`Delete Slide ${selectedSlide + 1}: "${s.title}"?`)) return;
+          deck.slides.splice(selectedSlide, 1);
+          selectedSlide = Math.max(0, selectedSlide - 1);
+          markDirty(); renderSidebar(); renderMain(); toast('Slide deleted');
+        });
+
+        // Animation picker
+        main.querySelectorAll('.anim-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            s.animation = btn.dataset.anim;
+            markDirty();
+            main.querySelectorAll('.anim-opt').forEach(b => b.classList.toggle('active', b === btn));
+            renderSidebar();
+            toast(`Animation set to ${btn.querySelector('strong').textContent}`);
+          });
+        });
+
+        // Structured items editor
+        renderStructuredEditor(s, $('structSlot'));
+
+        // Photos manager
+        renderPhotoGrid(s);
+        const drop = $('photoDrop');
+        const fin = $('photoFileInput');
+        drop.addEventListener('click', () => fin.click());
+        drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+        drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+        drop.addEventListener('drop', e => {
+          e.preventDefault(); drop.classList.remove('drag');
+          handlePhotoUpload(s, [...e.dataTransfer.files]);
+        });
+        fin.addEventListener('change', () => {
+          handlePhotoUpload(s, [...fin.files]);
+          fin.value = '';
+        });
+      }
+
+      function renderStructuredEditor(s, slot) {
+        let mode = null;
+        if (s.type === 'info-gallery') mode = 'highlights';
+        else if (s.type === 'roster-gallery') mode = 'roster';
+        else if (s.type === 'timeline-gallery') mode = 'events';
+        if (!mode) { slot.innerHTML = ''; return; }
+        s[mode] = s[mode] || [];
+
+        const titleMap = {
+          highlights: 'Highlight Cards (Left Panel)',
+          roster: 'Team Roster Rows (Left Panel)',
+          events: 'Timeline Milestones (Left Panel)',
+        };
+        const panel = document.createElement('div');
+        panel.className = 'panel';
+        panel.innerHTML = `
+          <div class="panel-hdr">
+            <div><h2>${titleMap[mode]}</h2><p>Displayed beside the photo gallery on this slide.</p></div>
+            <button class="btn btn-sm btn-primary" id="addRowBtn">+ Add Row</button>
+          </div>
+          <div class="row-list" id="structRows"></div>`;
+        slot.appendChild(panel);
+
+        const list = panel.querySelector('#structRows');
+        const draw = () => {
+          list.innerHTML = '';
+          s[mode].forEach((row, idx) => {
+            const div = document.createElement('div');
+            if (mode === 'highlights') {
+              div.className = 'row-item cols-3';
+              div.innerHTML = `
+                <input value="${esc(row.k)}" placeholder="Tag (01)">
+                <input value="${esc(row.h)}" placeholder="Heading">
+                <input value="${esc(row.p)}" placeholder="Detail text">
+                <button class="btn btn-sm btn-danger btn-icon">×</button>`;
+              const [a, b, c] = div.querySelectorAll('input');
+              a.oninput = () => { row.k = a.value; markDirty(); };
+              b.oninput = () => { row.h = b.value; markDirty(); };
+              c.oninput = () => { row.p = c.value; markDirty(); };
+            } else if (mode === 'roster') {
+              div.className = 'row-item cols-2';
+              div.innerHTML = `
+                <input value="${esc(row.role)}" placeholder="Role">
+                <input value="${esc(row.name)}" placeholder="Name(s)">
+                <button class="btn btn-sm btn-danger btn-icon">×</button>`;
+              const [a, b] = div.querySelectorAll('input');
+              a.oninput = () => { row.role = a.value; markDirty(); };
+              b.oninput = () => { row.name = b.value; markDirty(); };
+            } else {
+              div.className = 'row-item cols-2';
+              div.innerHTML = `
+                <input value="${esc(row.t)}" placeholder="31 May · 11:00 AM">
+                <input value="${esc(row.d)}" placeholder="Milestone description">
+                <button class="btn btn-sm btn-danger btn-icon">×</button>`;
+              const [a, b] = div.querySelectorAll('input');
+              a.oninput = () => { row.t = a.value; markDirty(); };
+              b.oninput = () => { row.d = b.value; markDirty(); };
+            }
+            div.querySelector('button').onclick = () => {
+              s[mode].splice(idx, 1); markDirty(); draw();
+            };
+            list.appendChild(div);
+          });
+        };
+        panel.querySelector('#addRowBtn').onclick = () => {
+          if (mode === 'highlights') s[mode].push({ k: '0' + (s[mode].length + 1), h: 'New Highlight', p: 'Description' });
+          else if (mode === 'roster') s[mode].push({ role: 'Role', name: 'Team Member' });
+          else s[mode].push({ t: 'Date · Time', d: 'Milestone achieved' });
+          markDirty(); draw();
+        };
+        draw();
+      }
+
+      function renderPhotoGrid(s) {
+        const grid = $('photoGrid');
+        grid.innerHTML = '';
+        s.photos = s.photos || [];
+        if (!s.photos.length) {
+          grid.innerHTML = '<div class="hint">No photos on this slide yet. Drop images above to add them.</div>';
+          return;
+        }
+        s.photos.forEach((p, idx) => {
+          const isNew = pendingUploads.has(p.src);
+          const tile = document.createElement('div');
+          tile.className = 'photo-tile' + (isNew ? ' new-upload' : '');
+          tile.innerHTML = `
+            <div class="photo-thumb">
+              <img src="${esc(photoDisplayUrl(p))}" alt="${esc(p.label)}">
+              <span class="photo-pos">#${idx + 1}</span>
+              ${isNew ? '<span class="photo-new-tag">NEW</span>' : ''}
+            </div>
+            <div class="photo-body">
+              <input value="${esc(p.label || '')}" placeholder="Photo caption / label">
+              <div class="photo-meta" title="${esc(p.src)}">${esc(p.name)} · ${p.w || '?'}×${p.h || '?'}</div>
+              <div class="photo-actions">
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-sm btn-icon" title="Move Earlier" ${idx === 0 ? 'disabled' : ''}>◀</button>
+                  <button class="btn btn-sm btn-icon" title="Move Later" ${idx === s.photos.length - 1 ? 'disabled' : ''}>▶</button>
+                </div>
+                <button class="btn btn-sm btn-danger" title="Remove Photo">Delete</button>
+              </div>
+            </div>`;
+          const inp = tile.querySelector('input');
+          inp.oninput = () => { p.label = inp.value; markDirty(); };
+          const [leftBtn, rightBtn, delBtn] = tile.querySelectorAll('.photo-actions button');
+          leftBtn.onclick = () => {
+            [s.photos[idx - 1], s.photos[idx]] = [s.photos[idx], s.photos[idx - 1]];
+            markDirty(); renderPhotoGrid(s); renderSidebar();
+          };
+          rightBtn.onclick = () => {
+            [s.photos[idx + 1], s.photos[idx]] = [s.photos[idx], s.photos[idx + 1]];
+            markDirty(); renderPhotoGrid(s); renderSidebar();
+          };
+          delBtn.onclick = () => {
+            const removed = s.photos.splice(idx, 1)[0];
+            if (pendingUploads.has(removed.src)) pendingUploads.delete(removed.src);
+            else pendingDeletes.add(removed.src);
+            markDirty(); renderPhotoGrid(s); renderSidebar(); toast('Photo removed (deletes from GitHub on Publish)');
+          };
+          grid.appendChild(tile);
+        });
+      }
+
+      async function handlePhotoUpload(s, files) {
+        const imgs = files.filter(f => f.type.startsWith('image/'));
+        if (!imgs.length) return toast('Please choose image files (JPG, PNG, WebP)');
+        s.photos = s.photos || [];
+        const folder = (s.folder || ('slide-' + String(selectedSlide + 1).padStart(2, '0'))).trim();
+
+        for (const file of imgs) {
+          const dataUrl = await readAsDataUrl(file);
+          const dim = await readImageSize(dataUrl);
+          const clean = safeFilename(file.name);
+          // Avoid colliding with existing filenames on the same slide
+          let finalName = clean;
+          const existing = new Set(s.photos.map(x => x.name));
+          let n = 2;
+          while (existing.has(finalName)) {
+            const dot = clean.lastIndexOf('.');
+            finalName = dot > 0 ? `${clean.slice(0, dot)}-${n}${clean.slice(dot)}` : `${clean}-${n}`;
+            n++;
+          }
+          const src = `assets/images/${folder}/${finalName}`;
+          const ratio = dim.h ? Number((dim.w / dim.h).toFixed(4)) : 1.3333;
+          pendingDeletes.delete(src);
+          pendingUploads.set(src, {
+            file,
+            dataUrl,
+            base64: dataUrl.split(',')[1],
+            size: file.size,
+          });
+          s.photos.push({
+            src,
+            name: finalName,
+            label: finalName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+            w: dim.w, h: dim.h, ratio,
+            portrait: ratio < 0.88,
+            panorama: ratio > 1.75,
+            doc: false,
+          });
+        }
+        markDirty();
+        renderPhotoGrid(s);
+        renderSidebar();
+        toast(`Added ${imgs.length} photo${imgs.length === 1 ? '' : 's'} (ready to Publish)`);
+      }
+
+      /* ---------------------------------------------------------
+         AUDIO & REPO SETTINGS PANEL
+         --------------------------------------------------------- */
+      function renderAudioPanel(main) {
+        const audioPath = deck.audio || 'assets/audio/narration.mp3';
+        const curSrc = pendingAudio ? pendingAudio.objectUrl : '../' + audioPath;
+        const curDur = pendingAudio?.duration || detectedAudioDuration;
+        const slideTotal = totalSlideDuration();
+        const drift = curDur ? (slideTotal - curDur) : 0;
+
+        main.innerHTML = `
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>Voiceover Audio Manager</h2>
+                <p>Replace the deck's narration audio. Cache-busting updates automatically on Publish so everyone hears the new voiceover immediately.</p>
+              </div>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                🎙 Replace Audio
+                <input id="audioFileInput" type="file" accept="audio/*" hidden>
+              </label>
+            </div>
+
+            <div class="hint">
+              Active file: <strong>${esc(pendingAudio ? `${pendingAudio.file.name} → ${pendingAudio.repoPath} (NEW)` : audioPath)}</strong>
+              ${pendingAudio ? ` · Size: <strong>${fmtSize(pendingAudio.size)}</strong>` : ''}
+            </div>
+            <audio class="studio-audio" controls src="${esc(curSrc)}"></audio>
+
+            ${pendingAudio && pendingAudio.size > 20 * 1024 * 1024 ? `
+              <div class="login-note" style="border-color:#9e6b15;color:#ffd470;">
+                <strong>Heads up:</strong> This audio is ${fmtSize(pendingAudio.size)}. Large WAV files load slowly on mobile and GitHub Pages. Converting to 64–96 kbps MP3 keeps it around 5–8 MB!
+              </div>` : ''}
+
+            <div class="sync-bar">
+              <div>
+                <div style="font-size:12.5px;"><strong>Audio Duration:</strong> ${curDur ? `${fmtTime(curDur)} (${curDur.toFixed(2)}s)` : 'Detecting…'}</div>
+                <div class="hint">Slides total: <strong>${fmtTime(slideTotal)}</strong> (${slideTotal.toFixed(2)}s)${curDur ? ` · Drift: <strong style="color:${Math.abs(drift) < 0.8 ? '#86efac' : '#ffd470'}">${drift >= 0 ? '+' : ''}${drift.toFixed(2)}s</strong>` : ''}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="autoScaleBtn" ${!curDur ? 'disabled' : ''}>⇄ Scale Slide Timings to Audio</button>
+                ${pendingAudio ? '<button class="btn btn-sm btn-danger" id="revertAudioBtn">Undo Replacement</button>' : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>Project Info &amp; Brand Assets</h2>
+                <p>Quick metadata used across the cover screen and presentation header.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label>Project Title</label>
+              <input id="gProject" value="${esc(deck.project || '')}">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Brand Logo Path</label>
+                <input id="gLogo" value="${esc(deck.logo || '')}">
+              </div>
+              <div class="field">
+                <label>Audio Path (with cache-bust ?v=)</label>
+                <input id="gAudioPath" value="${esc(deck.audio || 'assets/audio/narration.mp3')}">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>GitHub Publish Connection</h2>
+                <p>Auto-configured for your GitHub Pages repository. Open <strong>Update &amp; Publish</strong> anytime to push changes live.</p>
+              </div>
+              <button class="btn btn-gold btn-sm" id="openPubInline">Open Publish Modal</button>
+            </div>
+            <div class="hint">Repository: <strong>${esc(detectRepo())}</strong> · Token stored locally? <strong>${localStorage.getItem(TOK_KEY) ? 'Yes (this device only)' : 'No'}</strong></div>
+          </div>
+        `;
+
+        $('gProject').oninput = e => { deck.project = e.target.value; markDirty(); };
+        $('gLogo').oninput = e => { deck.logo = e.target.value; markDirty(); };
+        $('gAudioPath').oninput = e => { deck.audio = e.target.value; markDirty(); };
+        $('openPubInline').onclick = openPublishModal;
+
+        $('audioFileInput').addEventListener('change', async e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (pendingAudio?.objectUrl) URL.revokeObjectURL(pendingAudio.objectUrl);
+          const objectUrl = URL.createObjectURL(file);
+          const ext = (file.name.match(/\.(mp3|wav|m4a|ogg|aac|flac)$/i) || ['.mp3'])[0].toLowerCase();
+          const repoPath = ext === '.mp3' ? 'assets/audio/narration.mp3' : 'assets/audio/narration' + ext;
+          const dur = await readAudioDuration(objectUrl);
+          pendingAudio = { file, objectUrl, repoPath, duration: dur, size: file.size };
+          audioBlobDirty = true;
+          deck.audio = `${repoPath}?v=${Math.round(Date.now() / 1000)}`;
+          markDirty();
+          renderAudioPanel(main);
+          toast(`Audio staged (${fmtTime(dur)}) — click Update & Publish to push`);
+        });
+
+        if ($('revertAudioBtn')) {
+          $('revertAudioBtn').onclick = () => {
+            if (pendingAudio?.objectUrl) URL.revokeObjectURL(pendingAudio.objectUrl);
+            pendingAudio = null;
+            audioBlobDirty = false;
+            renderAudioPanel(main);
+            updateHeaderStats();
+            toast('Audio replacement undone');
+          };
+        }
+
+        $('autoScaleBtn').onclick = () => {
+          if (!curDur) return;
+          const oldSum = totalSlideDuration();
+          if (oldSum <= 0) return;
+          const factor = curDur / oldSum;
+          let running = 0;
+          deck.slides.forEach((s, i) => {
+            if (i === deck.slides.length - 1) {
+              s.duration = Number(Math.max(1, curDur - running).toFixed(2));
+            } else {
+              s.duration = Number(Math.max(1, s.duration * factor).toFixed(2));
+              running += s.duration;
+            }
+          });
+          markDirty();
+          renderSidebar();
+          renderAudioPanel(main);
+          toast(`All slides scaled to ${fmtTime(curDur)}`);
+        };
+      }
+
+      /* ---------------------------------------------------------
+         HELPERS
+         --------------------------------------------------------- */
+      function readAsDataUrl(file) {
+        return new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.result);
+          fr.onerror = rej;
+          fr.readAsDataURL(file);
+        });
+      }
+      function readImageSize(dataUrl) {
+        return new Promise(res => {
+          const im = new Image();
+          im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight });
+          im.onerror = () => res({ w: 1280, h: 960 });
+          im.src = dataUrl;
+        });
+      }
+      function readAudioDuration(url) {
+        return new Promise(res => {
+          const a = new Audio();
+          a.preload = 'metadata';
+          a.onloadedmetadata = () => res(a.duration || null);
+          a.onerror = () => res(null);
+          a.src = url;
+        });
+      }
+      function arrayBufToBase64(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(bin);
+      }
+
+      /* ---------------------------------------------------------
+         PUBLISH TO GITHUB (SINGLE ATOMIC COMMIT via Git Data API)
+         --------------------------------------------------------- */
+      function openPublishModal() {
+        $('pubRepo').value = detectRepo();
+        const savedTok = localStorage.getItem(TOK_KEY) || '';
+        if (savedTok) { $('pubToken').value = savedTok; $('rememberTok').checked = true; }
+        $('pubSummary').innerHTML = `
+          <div style="font-size:12.5px;">
+            <strong>Ready to commit:</strong>
+            <code>data/slides.json</code> ·
+            <strong>${pendingUploads.size}</strong> new photo${pendingUploads.size === 1 ? '' : 's'} ·
+            <strong>${pendingDeletes.size}</strong> deleted ·
+            <strong>${pendingAudio ? '1 replaced audio (' + fmtSize(pendingAudio.size) + ')' : '0 audio changes'}</strong>
+          </div>`;
+        $('pubLog').style.display = 'none';
+        $('pubProgWrap').style.display = 'none';
+        $('publishModal').classList.add('open');
+      }
+
+      function pubLog(msg) {
+        const el = $('pubLog');
+        el.style.display = 'block';
+        el.textContent += msg + '\n';
+        el.scrollTop = el.scrollHeight;
+      }
+
+      function setPubProg(pct) {
+        $('pubProgWrap').style.display = 'block';
+        $('pubProg').style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+
+      async function ghApi(repo, token, path, opts = {}) {
+        const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+          ...opts,
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            ...(opts.headers || {}),
+          },
+        });
+        const text = await r.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) { }
+        if (!r.ok) throw new Error(data.message || `GitHub API ${r.status}`);
+        return data;
+      }
+
+      async function testConnection() {
+        const repo = $('pubRepo').value.trim();
+        const token = $('pubToken').value.trim();
+        if (!repo || !token) return toast('Enter repo and GitHub token first');
+        $('pubLog').textContent = '';
+        try {
+          pubLog(`Testing access to ${repo}…`);
+          const info = await ghApi(repo, token, '');
+          const canPush = info.permissions?.push;
+          pubLog(`✓ Connected to ${info.full_name} (default branch: ${info.default_branch}, push=${canPush})`);
+          if (!canPush) pubLog('⚠ Token does not have push permission to this repository.');
+          else toast('GitHub connection verified!');
+        } catch (err) {
+          pubLog('✗ ' + err.message);
+        }
+      }
+
+      async function publishToGitHub() {
+        const repo = $('pubRepo').value.trim();
+        const branch = $('pubBranch').value.trim() || 'main';
+        const token = $('pubToken').value.trim();
+        const msg = $('pubMsg').value.trim() || 'Update presentation from Studio Admin';
+
+        if (!repo || !token) return toast('Enter repo and GitHub Personal Access Token');
+        localStorage.setItem(REPO_KEY, repo);
+        if ($('rememberTok').checked) localStorage.setItem(TOK_KEY, token);
+        else localStorage.removeItem(TOK_KEY);
+
+        const goBtn = $('pubGoBtn');
+        goBtn.disabled = true;
+        $('pubLog').textContent = '';
+        setPubProg(4);
+
+        try {
+          pubLog(`1. Fetching latest ${branch} commit from ${repo}…`);
+          const ref = await ghApi(repo, token, `/git/ref/heads/${encodeURIComponent(branch)}`);
+          const headSha = ref.object.sha;
+          const headCommit = await ghApi(repo, token, `/git/commits/${headSha}`);
+          const baseTreeSha = headCommit.tree.sha;
+          setPubProg(12);
+
+          const treeEntries = [];
+          const totalBlobs = pendingUploads.size + (pendingAudio ? 1 : 0) + 1;
+          let doneBlobs = 0;
+          const bump = () => setPubProg(12 + Math.round((++doneBlobs / totalBlobs) * 70));
+
+          // Upload new photos as Git blobs
+          for (const [path, info] of pendingUploads.entries()) {
+            pubLog(`2. Uploading photo: ${path} (${fmtSize(info.size)})…`);
+            const blob = await ghApi(repo, token, '/git/blobs', {
+              method: 'POST',
+              body: JSON.stringify({ content: info.base64, encoding: 'base64' }),
+            });
+            treeEntries.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+            bump();
+          }
+
+          // Upload replaced audio as Git blob
+          if (pendingAudio) {
+            pubLog(`3. Uploading voiceover: ${pendingAudio.repoPath} (${fmtSize(pendingAudio.size)})…`);
+            const buf = await pendingAudio.file.arrayBuffer();
+            const b64 = arrayBufToBase64(buf);
+            const blob = await ghApi(repo, token, '/git/blobs', {
+              method: 'POST',
+              body: JSON.stringify({ content: b64, encoding: 'base64' }),
+            });
+            treeEntries.push({ path: pendingAudio.repoPath, mode: '100644', type: 'blob', sha: blob.sha });
+            deck.audio = `${pendingAudio.repoPath}?v=${Math.round(Date.now() / 1000)}`;
+            bump();
+          }
+
+          // Delete removed photos cleanly
+          for (const delPath of pendingDeletes) {
+            pubLog(`4. Removing deleted photo: ${delPath}`);
+            treeEntries.push({ path: delPath, mode: '100644', type: 'blob', sha: null });
+          }
+
+          // Upload updated data/slides.json
+          const jsonStr = JSON.stringify(deck, null, 2) + '\n';
+          pubLog('5. Uploading data/slides.json…');
+          const jsonB64 = arrayBufToBase64(new TextEncoder().encode(jsonStr).buffer);
+          const jsonBlob = await ghApi(repo, token, '/git/blobs', {
+            method: 'POST',
+            body: JSON.stringify({ content: jsonB64, encoding: 'base64' }),
+          });
+          treeEntries.push({ path: 'data/slides.json', mode: '100644', type: 'blob', sha: jsonBlob.sha });
+          bump();
+
+          // Create atomic tree + commit + move branch ref
+          pubLog('6. Creating atomic Git tree & commit…');
+          const newTree = await ghApi(repo, token, '/git/trees', {
+            method: 'POST',
+            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries }),
+          });
+          const newCommit = await ghApi(repo, token, '/git/commits', {
+            method: 'POST',
+            body: JSON.stringify({ message: msg, tree: newTree.sha, parents: [headSha] }),
+          });
+          await ghApi(repo, token, `/git/refs/heads/${encodeURIComponent(branch)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ sha: newCommit.sha, force: false }),
+          });
+
+          setPubProg(100);
+          pubLog(`✓ Published commit ${newCommit.sha.slice(0, 7)} to ${branch}!`);
+          pubLog('GitHub Pages will rebuild in ~1–2 minutes.');
+
+          // Reset pending state
+          pendingUploads.clear();
+          pendingDeletes.clear();
+          if (pendingAudio?.objectUrl) URL.revokeObjectURL(pendingAudio.objectUrl);
+          pendingAudio = null;
+          audioBlobDirty = false;
+          dirtyCount = 0;
+          localStorage.removeItem(DRAFT_KEY);
+          updateHeaderStats();
+          renderSidebar();
+          toast('Published live to GitHub Pages!');
+        } catch (err) {
+          pubLog('✗ Publish failed: ' + err.message);
+          toast('Publish failed — check log');
+        } finally {
+          goBtn.disabled = false;
+        }
+      }
+
+      /* ---------------------------------------------------------
+         WIRE TOPBAR, TABS & LOGIN
+         --------------------------------------------------------- */
+      function unlockStudio() {
+        $('loginGate').style.display = 'none';
+        $('app').style.display = 'flex';
+        sessionStorage.setItem(SESSION_KEY, '1');
+        loadDeck().catch(err => {
+          $('mainPane').innerHTML = `<div class="panel">Could not load presentation data: ${esc(err.message)}</div>`;
+        });
+      }
+
+      $('loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const val = $('passInput').value;
+        const hash = await sha256(val);
+        if (hash === PASS_HASH) {
+          $('loginErr').textContent = '';
+          unlockStudio();
+        } else {
+          $('loginErr').textContent = 'Incorrect passcode. Please try again.';
+          $('passInput').select();
+        }
+      });
+
+      document.querySelectorAll('.sb-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          syncTabs();
+          renderSidebar();
+          renderMain();
+        });
+      });
+
+      $('addSlideBtn').addEventListener('click', () => {
+        const nextNum = deck.slides.length + 1;
+        const folder = 'slide-' + String(nextNum).padStart(2, '0');
+        deck.slides.splice(Math.max(0, deck.slides.length - 1), 0, {
+          folder,
+          title: 'NEW SLIDE ' + nextNum,
+          eyebrow: `SLIDE ${String(nextNum).padStart(2, '0')} · CUSTOM`,
+          type: 'dynamic',
+          animation: 'scroll',
+          duration: 15,
+          text: 'Enter narration script for this slide.',
+          photos: [],
+        });
+        selectedSlide = Math.max(0, deck.slides.length - 2);
+        activeTab = 'slides';
+        markDirty(); syncTabs(); renderSidebar(); renderMain();
+        toast('New slide added before finale');
+      });
+
+      $('lockBtn').addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        $('app').style.display = 'none';
+        $('loginGate').style.display = 'grid';
+        $('passInput').value = '';
+      });
+
+      $('previewBtn').addEventListener('click', () => {
+        try {
+          // Clone deck with preview dataURLs for newly added local photos
+          const draft = JSON.parse(JSON.stringify(deck));
+          draft.slides.forEach(s => {
+            (s.photos || []).forEach(p => {
+              if (pendingUploads.has(p.src)) p.src = pendingUploads.get(p.src).dataUrl;
+            });
+          });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+          window.open('../?preview=1', '_blank');
+          toast('Opened live draft preview in a new tab');
+        } catch (err) {
+          toast('Draft too large for browser preview storage — try fewer new photos before previewing');
+        }
+      });
+
+      $('downloadBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(deck, null, 2) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'slides.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        toast('Downloaded updated slides.json');
+      });
+
+      $('resetBtn').addEventListener('click', () => {
+        if (dirtyCount > 0 && !confirm('Discard all unsaved changes and reload live data/slides.json?')) return;
+        loadDeck();
+        toast('Reloaded from live slides.json');
+      });
+
+      $('publishOpenBtn').addEventListener('click', openPublishModal);
+      $('pubCancelBtn').addEventListener('click', () => $('publishModal').classList.remove('open'));
+      $('pubTestBtn').addEventListener('click', testConnection);
+      $('pubGoBtn').addEventListener('click', publishToGitHub);
+      $('toggleTokBtn').addEventListener('click', () => {
+        const i = $('pubToken');
+        i.type = i.type === 'password' ? 'text' : 'password';
+        $('toggleTokBtn').textContent = i.type === 'password' ? 'Show' : 'Hide';
+      });
+      $('clearTokBtn').addEventListener('click', () => {
+        localStorage.removeItem(TOK_KEY);
+        $('pubToken').value = '';
+        $('rememberTok').checked = false;
+        toast('Token cleared from this device');
+      });
+
+      if (sessionStorage.getItem(SESSION_KEY) === '1') unlockStudio();
+    })();
+  </script>
+</body>
+
+</html>
