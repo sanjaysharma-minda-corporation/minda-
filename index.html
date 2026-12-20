@@ -857,6 +857,11 @@
       background: linear-gradient(270deg, #f5f9fd, transparent)
     }
 
+    .mosaic-rail.no-scroll::before,
+    .mosaic-rail.no-scroll::after {
+      opacity: 0
+    }
+
     .mosaic-track {
       height: 100%;
       width: max-content;
@@ -864,8 +869,14 @@
       align-items: stretch;
       gap: 12px;
       padding: 2px 4px;
-      animation: mosaicMove var(--rail-speed, 42s) linear infinite;
+      animation: mosaicPingPong var(--rail-speed, 28s) ease-in-out infinite;
       will-change: transform;
+    }
+
+    .mosaic-rail.no-scroll .mosaic-track {
+      animation: none;
+      transform: translateX(0);
+      margin: 0 auto;
     }
 
     .mosaic-rail:hover .mosaic-track,
@@ -874,13 +885,20 @@
       animation-play-state: paused
     }
 
-    @keyframes mosaicMove {
-      from {
+    @keyframes mosaicPingPong {
+      0%,
+      8% {
         transform: translateX(0)
       }
 
-      to {
-        transform: translateX(-50%)
+      46%,
+      54% {
+        transform: translateX(var(--rail-shift, 0px))
+      }
+
+      92%,
+      100% {
+        transform: translateX(0)
       }
     }
 
@@ -1065,230 +1083,296 @@
     }
 
     /* Slide 4: Compact top photos + Graphical Closed-Loop Procedure Chart */
-    .inc-layout{
-      display:grid;
-      grid-template-rows:40% 60%;
-      gap:10px;
-      width:100%;
-      height:100%;
-      min-height:0;
-    }
-    .inc-top{
-      display:grid;
-      grid-template-columns:1.15fr 1fr 1fr;
-      gap:10px;
-      min-height:0;
-    }
-    .inc-brief{
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      gap:6px;
-      padding:clamp(10px,1.5vw,20px);
-      border-radius:var(--radius);
-      background:linear-gradient(150deg,#052340,#0a4d82);
-      color:#fff;
-      position:relative;
-      overflow:hidden;
-      box-shadow:0 8px 24px #06294a22;
-    }
-    .inc-brief::before{
-      content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-      background:linear-gradient(180deg,#f59e0b,#ef4444);
-    }
-    .inc-brief small{font-size:9px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#fcd34d}
-    .inc-brief strong{font-size:clamp(17px,2vw,28px);line-height:1.05;letter-spacing:-.03em}
-    .inc-brief p{margin:0;font-size:clamp(10px,.88vw,12.5px);line-height:1.35;color:#d6e9f8}
-    .inc-pill{
-      width:max-content;margin-top:2px;padding:3px 9px;border-radius:99px;
-      background:#10b98126;border:1px solid #34d39977;color:#6ee7b7;
-      font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
+    .inc-layout {
+      display: grid;
+      grid-template-rows: 40% 60%;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
     }
 
-    .inc-loop{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      padding:clamp(10px,1.4vw,16px) clamp(14px,2vw,22px);
-      border-radius:var(--radius);
-      background:linear-gradient(155deg,#041c33 0%,#072f52 60%,#0a4473 100%);
-      border:1px solid #1e4b73;
-      color:#fff;
-      min-height:0;
-      overflow:hidden;
-      box-shadow:0 12px 30px #04192c33;
+    .inc-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 10px;
+      min-height: 0;
     }
-    .inc-loop-hdr{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      flex:0 0 auto;
+
+    .inc-brief {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding: clamp(10px, 1.5vw, 20px);
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, #052340, #0a4d82);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px #06294a22;
     }
-    .inc-loop-hdr strong{
-      font-size:clamp(10px,.9vw,12.5px);
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:#8fd3ff;
+
+    .inc-brief::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #f59e0b, #ef4444);
     }
-    .inc-loop-hdr span{
-      font-size:clamp(9px,.76vw,10.5px);
-      font-weight:800;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-      color:#ffd982;
-      padding:2px 9px;
-      border-radius:99px;
-      border:1px solid #ffd98244;
-      background:#ffd98214;
+
+    .inc-brief small {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fcd34d
     }
-    .loop-grid-wrap{
-      position:relative;
-      flex:1 1 auto;
-      min-height:0;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      gap:10px;
-      padding:0 26px;
+
+    .inc-brief strong {
+      font-size: clamp(17px, 2vw, 28px);
+      line-height: 1.05;
+      letter-spacing: -.03em
     }
-    .loop-row{
-      position:relative;
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:14px;
-      flex:1 1 0;
-      min-height:0;
-      align-items:stretch;
-      z-index:2;
+
+    .inc-brief p {
+      margin: 0;
+      font-size: clamp(10px, .88vw, 12.5px);
+      line-height: 1.35;
+      color: #d6e9f8
     }
-    .loop-node{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      gap:3px;
-      padding:clamp(7px,1vw,11px) clamp(9px,1.2vw,13px);
-      border-radius:10px;
-      background:#ffffff10;
-      border:1px solid #ffffff26;
-      border-top:3px solid var(--nc,#38a8f0);
-      min-height:0;
-      transition:transform .25s,background .25s,box-shadow .25s;
+
+    .inc-pill {
+      width: max-content;
+      margin-top: 2px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #10b98126;
+      border: 1px solid #34d39977;
+      color: #6ee7b7;
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
     }
-    .loop-node.glow{
-      background:#ffffff1f;
-      box-shadow:0 0 0 1px var(--nc,#38a8f0),0 10px 24px #00000033;
-      transform:translateY(-2px);
+
+    .inc-loop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: clamp(10px, 1.4vw, 16px) clamp(14px, 2vw, 22px);
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, #041c33 0%, #072f52 60%, #0a4473 100%);
+      border: 1px solid #1e4b73;
+      color: #fff;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 0 12px 30px #04192c33;
     }
-    .loop-step-top{
-      display:flex;
-      align-items:center;
-      gap:7px;
-      min-width:0;
+
+    .inc-loop-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 0 0 auto;
     }
-    .loop-num{
-      width:20px;height:20px;min-width:20px;min-height:20px;flex:0 0 20px;border-radius:50%;
-      display:grid;place-items:center;font-size:10px;font-weight:900;line-height:1;
-      background:var(--nc,#38a8f0);color:#041c33;
+
+    .inc-loop-hdr strong {
+      font-size: clamp(10px, .9vw, 12.5px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #8fd3ff;
     }
-    .loop-time{
-      min-width:0;flex:1;
-      font-size:clamp(8.5px,.7vw,10px);
-      font-weight:850;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      color:#ffd982;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
+
+    .inc-loop-hdr span {
+      font-size: clamp(9px, .76vw, 10.5px);
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #ffd982;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid #ffd98244;
+      background: #ffd98214;
     }
-    .loop-node strong{
-      font-size:clamp(11px,1.02vw,14px);
-      line-height:1.12;
-      color:#fff;
+
+    .loop-grid-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 26px;
     }
-    .loop-node > span{
-      font-size:clamp(9px,.76vw,10.8px);
-      line-height:1.2;
-      color:#cce3f5;
-      display:-webkit-box;
-      -webkit-line-clamp:2;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
+
+    .loop-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1 1 0;
+      min-height: 0;
+      align-items: stretch;
+      z-index: 2;
     }
+
+    .loop-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      padding: clamp(7px, 1vw, 11px) clamp(9px, 1.2vw, 13px);
+      border-radius: 10px;
+      background: #ffffff10;
+      border: 1px solid #ffffff26;
+      border-top: 3px solid var(--nc, #38a8f0);
+      min-height: 0;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+
+    .loop-node.glow {
+      background: #ffffff1f;
+      box-shadow: 0 0 0 1px var(--nc, #38a8f0), 0 10px 24px #00000033;
+      transform: translateY(-2px);
+    }
+
+    .loop-step-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .loop-num {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
+      flex: 0 0 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      background: var(--nc, #38a8f0);
+      color: #041c33;
+    }
+
+    .loop-time {
+      min-width: 0;
+      flex: 1;
+      font-size: clamp(8.5px, .7vw, 10px);
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #ffd982;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .loop-node strong {
+      font-size: clamp(11px, 1.02vw, 14px);
+      line-height: 1.12;
+      color: #fff;
+    }
+
+    .loop-node>span {
+      font-size: clamp(9px, .76vw, 10.8px);
+      line-height: 1.2;
+      color: #cce3f5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* Horizontal connector arrows between nodes */
-    .loop-row.fwd .loop-node:not(:last-child)::after{
-      content:"➜";
-      position:absolute;
-      right:-12px;
-      top:50%;
-      transform:translateY(-50%);
-      font-size:11px;
-      color:#70c7ff;
-      z-index:3;
+    .loop-row.fwd .loop-node:not(:last-child)::after {
+      content: "➜";
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: #70c7ff;
+      z-index: 3;
     }
-    .loop-row.rev .loop-node:not(:first-child)::before{
-      content:"➜";
-      position:absolute;
-      left:-12px;
-      top:50%;
-      transform:translateY(-50%) rotate(180deg);
-      font-size:11px;
-      color:#ffd982;
-      z-index:3;
+
+    .loop-row.rev .loop-node:not(:first-child)::before {
+      content: "➜";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      font-size: 11px;
+      color: #ffd982;
+      z-index: 3;
     }
+
     /* Curved return loop arcs on left & right sides */
-    .loop-arc{
-      position:absolute;
-      top:22%;
-      bottom:22%;
-      width:20px;
-      z-index:1;
-      pointer-events:none;
+    .loop-arc {
+      position: absolute;
+      top: 22%;
+      bottom: 22%;
+      width: 20px;
+      z-index: 1;
+      pointer-events: none;
     }
-    .loop-arc.right{
-      right:2px;
-      border:2.5px solid #59c0ff;
-      border-left:0;
-      border-radius:0 18px 18px 0;
+
+    .loop-arc.right {
+      right: 2px;
+      border: 2.5px solid #59c0ff;
+      border-left: 0;
+      border-radius: 0 18px 18px 0;
     }
-    .loop-arc.right::after{
-      content:"▾";
-      position:absolute;
-      right:-6px;
-      top:50%;
-      transform:translateY(-50%);
-      color:#59c0ff;
-      font-size:13px;
+
+    .loop-arc.right::after {
+      content: "▾";
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #59c0ff;
+      font-size: 13px;
     }
-    .loop-arc.left{
-      left:2px;
-      border:2.5px dashed #ffd470;
-      border-right:0;
-      border-radius:18px 0 0 18px;
+
+    .loop-arc.left {
+      left: 2px;
+      border: 2.5px dashed #ffd470;
+      border-right: 0;
+      border-radius: 18px 0 0 18px;
     }
-    .loop-arc.left::after{
-      content:"▴";
-      position:absolute;
-      left:-6px;
-      top:50%;
-      transform:translateY(-50%);
-      color:#ffd470;
-      font-size:13px;
+
+    .loop-arc.left::after {
+      content: "▴";
+      position: absolute;
+      left: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ffd470;
+      font-size: 13px;
     }
-    .loop-return-label{
-      position:absolute;
-      left:-48px;
-      top:50%;
-      transform:translateY(-50%) rotate(-90deg);
-      font-size:7.5px;
-      font-weight:900;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      color:#ffd982;
-      white-space:nowrap;
+
+    .loop-return-label {
+      position: absolute;
+      left: -48px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      font-size: 7.5px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #ffd982;
+      white-space: nowrap;
     }
 
     /* Slide 18: Awards KPI strip + 11-photo mosaic */
@@ -1366,6 +1450,166 @@
     }
 
     /* Slide 19: Agni Poetry (Devanagari + Reflection!) */
+    /* Slide 6: Cat & Lion Shadow Quote */
+    .quote-lion-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #051e35;
+      border: 1px solid #2b4e6e;
+      box-shadow: 0 16px 40px #04192c40;
+    }
+
+    .quote-lion-stage .bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% center;
+      cursor: zoom-in;
+    }
+
+    .quote-lion-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, #031628eb 0%, #041d34cf 38%, #041d3444 64%, transparent 86%);
+    }
+
+    .quote-lion-copy {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: min(55%, 660px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: clamp(18px, 3.2vw, 52px);
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .ql-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid #e0ab4e66;
+      background: #d89b3c1f;
+      color: #ffd982;
+      font-size: clamp(9px, .78vw, 11px);
+      font-weight: 850;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .ql-quote {
+      margin: 0;
+      font-size: clamp(18px, 2.3vw, 33px);
+      line-height: 1.25;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      color: #f6fbff;
+      text-shadow: 0 4px 20px #00000066;
+    }
+
+    .ql-quote em {
+      font-style: normal;
+      color: #ffd470;
+      font-weight: 900
+    }
+
+    .ql-rule {
+      width: 68px;
+      height: 3px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #e7b14c, #6bc4ff)
+    }
+
+    .ql-author strong {
+      display: block;
+      font-size: clamp(13px, 1.25vw, 18px);
+      color: #fff
+    }
+
+    .ql-author span {
+      display: block;
+      font-size: clamp(10px, .85vw, 12px);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #b6d5ee;
+      margin-top: 2px
+    }
+
+    .ql-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .ql-pillars span {
+      font-size: clamp(9px, .75vw, 10.5px);
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #e4f1fb;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #ffffff2b;
+      background: #ffffff12;
+    }
+
+    .ql-orig-card {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3;
+      width: clamp(112px, 13vw, 180px);
+      aspect-ratio: 362/506;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #ffd470aa;
+      box-shadow: 0 16px 40px #00000080;
+      cursor: zoom-in;
+      background: #040a12;
+      transition: transform .25s;
+    }
+
+    .ql-orig-card:hover {
+      transform: scale(1.04)
+    }
+
+    .ql-orig-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .ql-orig-card span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 3px 6px;
+      text-align: center;
+      background: #041c33d8;
+      color: #ffd982;
+      font-size: 8px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* Slide 20: Agni Poetry (Devanagari + Reflection!) */
     .poetry-stage {
       position: relative;
       width: 100%;
@@ -2162,27 +2406,141 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 7px
       }
-      .inc-layout{grid-template-rows:36% 64%;gap:6px}
-      .inc-top{gap:6px}
-      .inc-brief{padding:7px 10px;gap:2px}
-      .inc-brief small{font-size:7.5px}
-      .inc-brief strong{font-size:14px}
-      .inc-brief p{font-size:8.5px;line-height:1.2}
-      .inc-pill{font-size:7.5px;padding:2px 6px}
-      .inc-loop{padding:6px 10px;gap:4px}
-      .inc-loop-hdr strong{font-size:8.5px}
-      .inc-loop-hdr span{font-size:7.5px;padding:1px 6px}
-      .loop-grid-wrap{gap:6px;padding:0 18px}
-      .loop-row{gap:9px}
-      .loop-node{padding:4px 6px;gap:1px;border-radius:7px}
-      .loop-num{width:14px;height:14px;font-size:8px}
-      .loop-time{font-size:7px}
-      .loop-node strong{font-size:9.5px}
-      .loop-node > span{display:none}
-      .loop-row.fwd .loop-node:not(:last-child)::after{right:-9px;font-size:8.5px}
-      .loop-row.rev .loop-node:not(:first-child)::before{left:-9px;font-size:8.5px}
-      .loop-arc{width:13px}
-      .loop-return-label{display:none}
+
+      .inc-layout {
+        grid-template-rows: 36% 64%;
+        gap: 6px
+      }
+
+      .inc-top {
+        gap: 6px
+      }
+
+      .inc-brief {
+        padding: 7px 10px;
+        gap: 2px
+      }
+
+      .inc-brief small {
+        font-size: 7.5px
+      }
+
+      .inc-brief strong {
+        font-size: 14px
+      }
+
+      .inc-brief p {
+        font-size: 8.5px;
+        line-height: 1.2
+      }
+
+      .inc-pill {
+        font-size: 7.5px;
+        padding: 2px 6px
+      }
+
+      .inc-loop {
+        padding: 6px 10px;
+        gap: 4px
+      }
+
+      .inc-loop-hdr strong {
+        font-size: 8.5px
+      }
+
+      .inc-loop-hdr span {
+        font-size: 7.5px;
+        padding: 1px 6px
+      }
+
+      .loop-grid-wrap {
+        gap: 6px;
+        padding: 0 18px
+      }
+
+      .loop-row {
+        gap: 9px
+      }
+
+      .loop-node {
+        padding: 4px 6px;
+        gap: 1px;
+        border-radius: 7px
+      }
+
+      .loop-num {
+        width: 14px;
+        height: 14px;
+        font-size: 8px
+      }
+
+      .loop-time {
+        font-size: 7px
+      }
+
+      .loop-node strong {
+        font-size: 9.5px
+      }
+
+      .loop-node>span {
+        display: none
+      }
+
+      .loop-row.fwd .loop-node:not(:last-child)::after {
+        right: -9px;
+        font-size: 8.5px
+      }
+
+      .loop-row.rev .loop-node:not(:first-child)::before {
+        left: -9px;
+        font-size: 8.5px
+      }
+
+      .loop-arc {
+        width: 13px
+      }
+
+      .loop-return-label {
+        display: none
+      }
+
+      .quote-lion-copy {
+        width: 64%;
+        padding: 12px 18px;
+        gap: 7px
+      }
+
+      .ql-badge {
+        font-size: 8px;
+        padding: 3px 8px
+      }
+
+      .ql-quote {
+        font-size: 15px;
+        line-height: 1.22
+      }
+
+      .ql-author strong {
+        font-size: 11.5px
+      }
+
+      .ql-author span {
+        font-size: 8.5px
+      }
+
+      .ql-pillars {
+        display: none
+      }
+
+      .ql-orig-card {
+        width: 76px;
+        right: 10px;
+        bottom: 10px
+      }
+
+      .ql-orig-card span {
+        font-size: 6.5px
+      }
     }
 
     body.force-landscape {
@@ -2280,18 +2638,59 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 7px
     }
-    body.force-landscape .inc-layout{grid-template-rows:36% 64%;gap:6px}
-    body.force-landscape .inc-top{gap:6px}
-    body.force-landscape .inc-brief{padding:7px 10px;gap:2px}
-    body.force-landscape .inc-brief strong{font-size:14px}
-    body.force-landscape .inc-brief p{font-size:8.5px}
-    body.force-landscape .inc-loop{padding:6px 10px;gap:4px}
-    body.force-landscape .loop-grid-wrap{gap:6px;padding:0 18px}
-    body.force-landscape .loop-row{gap:9px}
-    body.force-landscape .loop-node{padding:4px 6px;gap:1px}
-    body.force-landscape .loop-node strong{font-size:9.5px}
-    body.force-landscape .loop-node > span{display:none}
-    body.force-landscape .loop-return-label{display:none}
+
+    body.force-landscape .inc-layout {
+      grid-template-rows: 36% 64%;
+      gap: 6px
+    }
+
+    body.force-landscape .inc-top {
+      gap: 6px
+    }
+
+    body.force-landscape .inc-brief {
+      padding: 7px 10px;
+      gap: 2px
+    }
+
+    body.force-landscape .inc-brief strong {
+      font-size: 14px
+    }
+
+    body.force-landscape .inc-brief p {
+      font-size: 8.5px
+    }
+
+    body.force-landscape .inc-loop {
+      padding: 6px 10px;
+      gap: 4px
+    }
+
+    body.force-landscape .loop-grid-wrap {
+      gap: 6px;
+      padding: 0 18px
+    }
+
+    body.force-landscape .loop-row {
+      gap: 9px
+    }
+
+    body.force-landscape .loop-node {
+      padding: 4px 6px;
+      gap: 1px
+    }
+
+    body.force-landscape .loop-node strong {
+      font-size: 9.5px
+    }
+
+    body.force-landscape .loop-node>span {
+      display: none
+    }
+
+    body.force-landscape .loop-return-label {
+      display: none
+    }
 
     @media (prefers-reduced-motion:reduce) {
 
@@ -2335,9 +2734,9 @@
         <h1>Built back<br><span>stronger.</span></h1>
         <div class="intro-sub">30 May 2026 · Resilience · Teamwork · Excellence</div>
         <div class="intro-meta">
-          <span class="intro-pill" id="introSlidePill">20 Slides</span>
+          <span class="intro-pill" id="introSlidePill">21 Slides</span>
           <span class="intro-pill">38 External Awards</span>
-          <span class="intro-pill" id="introDurPill">11:10 Narration</span>
+          <span class="intro-pill" id="introDurPill">11:55 Narration</span>
         </div>
         <div class="intro-cta-row">
           <button class="start-btn" id="startBtn">▶ Play Presentation</button>
@@ -2355,15 +2754,15 @@
       </div>
       <div class="intro-collage">
         <div class="intro-tile big">
-          <img src="assets/images/slide-14/photo-48.jpg" alt="New MCL Noida facility">
+          <img src="assets/images/slide-15/photo-48.jpg" alt="New MCL Noida facility">
           <span>New Facility Floor</span>
         </div>
         <div class="intro-tile">
-          <img src="assets/images/slide-01/image18.jpg" alt="Leadership shop-floor review">
-          <span>Operational Excellence</span>
+          <img src="assets/images/slide-02/02-pink-line-brp-conveyor.jpg" alt="Pink Line BRP Export">
+          <span>Pink Line · BRP Export</span>
         </div>
         <div class="intro-tile">
-          <img src="assets/images/slide-14/photo-50.jpg" alt="MCL Noida campus exterior">
+          <img src="assets/images/slide-15/photo-50.jpg" alt="MCL Noida campus exterior">
           <span>MCL Noida Campus</span>
         </div>
       </div>
@@ -2375,11 +2774,11 @@
       <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide">‹</button>
       <button class="ctrl-btn primary" id="playPause" aria-label="Pause or resume">Ⅱ</button>
       <button class="ctrl-btn" id="nextBtn" aria-label="Next slide">›</button>
-      <span id="slideLabel">01 / 20</span>
+      <span id="slideLabel">01 / 21</span>
       <div id="trackbar">
         <div id="progress"></div>
       </div>
-      <span id="timeLabel">00:00 / 11:10</span>
+      <span id="timeLabel">00:00 / 11:55</span>
       <button class="ctrl-btn text-pill active" id="ccBtn" title="Toggle captions">CC</button>
       <button class="ctrl-btn" id="ovBtn" title="Slide overview">▦</button>
       <button class="ctrl-btn" id="fsBtn" title="Fullscreen landscape">⛶</button>
@@ -2404,7 +2803,7 @@
     </div>
   </div>
 
-  <audio id="audio" preload="none" src="assets/audio/narration.mp3"></audio>
+  <audio id="audio" preload="none" src="assets/audio/narration.mp3?v=715.75"></audio>
 
   <script>
     (async function () {
@@ -2413,6 +2812,8 @@
       const deckData = await res.json();
       const SLIDES = deckData.slides;
       const LOGO = deckData.logo || 'assets/images/brand/spark-minda-logo.png';
+      const CAT_LION_BG = deckData.catLionBg || 'assets/images/brand/cat-lion-shadow.jpg';
+      const CAT_LION_ORIG = deckData.catLionOrig || 'assets/images/brand/cat-lion-ppt-original.jpg';
       const AGNI_BG = deckData.agniBg || 'assets/images/brand/agni-transformation.jpg';
 
       const deck = document.getElementById('deck');
@@ -2526,9 +2927,9 @@
         if (audioBlobPromise) return audioBlobPromise;
         audioBlobPromise = (async () => {
           try {
-            const r = await fetch(deckData.audio || 'assets/audio/narration.mp3', { cache: 'force-cache' });
+            const r = await fetch(deckData.audio || 'assets/audio/narration.mp3?v=715.75', { cache: 'default' });
             if (!r.ok || !r.body) return false;
-            const total = Number(r.headers.get('content-length')) || 5365000;
+            const total = Number(r.headers.get('content-length')) || 5726636;
             const reader = r.body.getReader();
             const chunks = [];
             let got = 0;
@@ -2583,6 +2984,8 @@
         const seen = new Set();
         const push = u => { if (u && !seen.has(u)) { seen.add(u); urls.push(u); } };
         push(LOGO);
+        push(CAT_LION_BG);
+        push(CAT_LION_ORIG);
         push(AGNI_BG);
         SLIDES.forEach(s => (s.photos || []).forEach(p => push(p.src)));
 
@@ -2671,52 +3074,46 @@
           return { el: wrap, toggle: null };
         }
 
-        // 4+ photos: Build a VARYING-SIZE continuous animated mosaic scroll!
-        // Alternates BIG full-height hero card + staggered dual-tile stacked column
-        // so EVERY photo is visible, large, varied in size, with ZERO black bars!
+        // 4+ photos: Build a VARYING-SIZE non-repeating animated mosaic scroll!
+        // Each unique photo appears ONCE — alternates BIG full-height hero card
+        // + staggered dual-tile stacked column with smooth ping-pong pan when wider than viewport.
         const rail = document.createElement('div');
         rail.className = 'mosaic-rail';
         const track = document.createElement('div');
         track.className = 'mosaic-track';
-        track.style.setProperty('--rail-speed', Math.max(22, photos.length * speedPerPhoto) + 's');
 
-        const appendSequence = (offsetDelay) => {
-          let i = 0;
-          let flip = false;
-          while (i < photos.length) {
-            const p = photos[i];
-            // Award docs, portraits, panoramas, and alternating anchors get full-height HERO cards
-            const forceHero = p.doc || p.portrait || p.panorama || (i % 3 === 0);
-            if (forceHero || i + 1 >= photos.length) {
+        let i = 0;
+        let flip = false;
+        while (i < photos.length) {
+          const p = photos[i];
+          // Award docs, portraits, panoramas, and alternating anchors get full-height HERO cards
+          const forceHero = p.doc || p.portrait || p.panorama || (i % 3 === 0);
+          if (forceHero || i + 1 >= photos.length) {
+            const col = document.createElement('div');
+            col.className = 'm-col-hero';
+            col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: i < 3 }));
+            track.appendChild(col);
+            i += 1;
+          } else {
+            // Check next photo is also regular landscape before stacking 2 varied cards
+            const p2 = photos[i + 1];
+            if (p2.doc || p2.portrait || p2.panorama) {
               const col = document.createElement('div');
               col.className = 'm-col-hero';
-              col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: !offsetDelay && i < 3 }));
+              col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: i < 3 }));
               track.appendChild(col);
               i += 1;
             } else {
-              // Check next photo is also regular landscape before stacking 2 varied cards
-              const p2 = photos[i + 1];
-              if (p2.doc || p2.portrait || p2.panorama) {
-                const col = document.createElement('div');
-                col.className = 'm-col-hero';
-                col.appendChild(makeCard(p, photos, i, { forceRatio: true, animate: !offsetDelay && i < 3 }));
-                track.appendChild(col);
-                i += 1;
-              } else {
-                const col = document.createElement('div');
-                col.className = 'm-col-stack' + (flip ? ' flip' : '');
-                flip = !flip;
-                col.appendChild(makeCard(p, photos, i, { animate: !offsetDelay && i < 3 }));
-                col.appendChild(makeCard(p2, photos, i + 1, { animate: !offsetDelay && (i + 1) < 3 }));
-                track.appendChild(col);
-                i += 2;
-              }
+              const col = document.createElement('div');
+              col.className = 'm-col-stack' + (flip ? ' flip' : '');
+              flip = !flip;
+              col.appendChild(makeCard(p, photos, i, { animate: i < 3 }));
+              col.appendChild(makeCard(p2, photos, i + 1, { animate: (i + 1) < 3 }));
+              track.appendChild(col);
+              i += 2;
             }
           }
-        };
-
-        appendSequence(false);
-        appendSequence(true); // seamless infinite loop
+        }
         rail.appendChild(track);
 
         const toggle = document.createElement('button');
@@ -2727,7 +3124,34 @@
           const paused = rail.classList.toggle('paused');
           toggle.textContent = paused ? '▶ Scroll' : '❚❚ Scroll';
         });
+        rail._toggleBtn = toggle;
+        rail._speedPerPhoto = speedPerPhoto;
+        rail._slideDuration = 28;
         return { el: rail, toggle };
+      }
+
+      function updateMosaicRail(rail) {
+        if (!rail) return;
+        const track = rail.querySelector('.mosaic-track');
+        if (!track) return;
+        const shift = Math.max(0, Math.round(track.scrollWidth - rail.clientWidth));
+        const noScroll = shift <= 8;
+        rail.classList.toggle('no-scroll', noScroll);
+        if (rail._toggleBtn) rail._toggleBtn.style.display = noScroll ? 'none' : '';
+        if (noScroll) {
+          rail.style.setProperty('--rail-shift', '0px');
+        } else {
+          rail.style.setProperty('--rail-shift', `-${shift}px`);
+          // Scale smoothly to both overflow distance and slide duration so every unique photo is seen!
+          const dur = rail._slideDuration || 28;
+          const oneWaySec = Math.max(8, Math.min(Math.max(12, dur * 0.78), shift / 68));
+          const totalSec = Math.max(18, Math.round(oneWaySec * 2.35));
+          rail.style.setProperty('--rail-speed', totalSec + 's');
+        }
+      }
+
+      function refreshAllMosaics() {
+        document.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail);
       }
 
       /* ---------------------------------------------------------
@@ -2768,24 +3192,24 @@
           loop.className = 'inc-loop';
           loop.innerHTML =
             '<div class="inc-loop-hdr">' +
-              '<strong>End-to-End Incident Response &amp; Recovery Loop</strong>' +
-              '<span>↻ Continuous Recovery &amp; Safety Cycle</span>' +
+            '<strong>End-to-End Incident Response &amp; Recovery Loop</strong>' +
+            '<span>↻ Continuous Recovery &amp; Safety Cycle</span>' +
             '</div>' +
             '<div class="loop-grid-wrap">' +
-              '<div class="loop-arc right" aria-hidden="true"></div>' +
-              '<div class="loop-arc left" aria-hidden="true"><span class="loop-return-label">Safety &amp; Learning Loop</span></div>' +
-              '<div class="loop-row fwd">' +
-                '<div class="loop-node glow" data-step="0" style="--nc:#ef4444"><div class="loop-step-top"><span class="loop-num">1</span><span class="loop-time">30 May · 4:15 PM</span></div><strong>Fire Incident</strong><span>Plant &amp; infrastructure impacted</span></div>' +
-                '<div class="loop-node" data-step="1" style="--nc:#f59e0b"><div class="loop-step-top"><span class="loop-num">2</span><span class="loop-time">30 May · 4:17 PM</span></div><strong>ERT Activated</strong><span>Immediate firefighting launched</span></div>' +
-                '<div class="loop-node" data-step="2" style="--nc:#10b981"><div class="loop-step-top"><span class="loop-num">3</span><span class="loop-time">100% Safe</span></div><strong>Safe Evacuation</strong><span>Zero injuries &amp; zero loss of life</span></div>' +
-                '<div class="loop-node" data-step="3" style="--nc:#38a8f0"><div class="loop-step-top"><span class="loop-num">4</span><span class="loop-time">31 May · 4:36 AM</span></div><strong>Fire Extinguished</strong><span>Situation brought under control</span></div>' +
-              '</div>' +
-              '<div class="loop-row rev">' +
-                '<div class="loop-node" data-step="7" style="--nc:#a78bfa"><div class="loop-step-top"><span class="loop-num">8</span><span class="loop-time">Stronger Future</span></div><strong>Rebuild &amp; Audits</strong><span>New plant, Gemba &amp; safety culture</span></div>' +
-                '<div class="loop-node" data-step="6" style="--nc:#22d3ee"><div class="loop-step-top"><span class="loop-num">7</span><span class="loop-time">Parallel Ops</span></div><strong>3 Plants Support</strong><span>Pantnagar, Pune &amp; Noida running</span></div>' +
-                '<div class="loop-node" data-step="5" style="--nc:#60a5fa"><div class="loop-step-top"><span class="loop-num">6</span><span class="loop-time">31 May · 2:00 PM</span></div><strong>10 CFTs Formed</strong><span>Central Noida Control Room</span></div>' +
-                '<div class="loop-node" data-step="4" style="--nc:#fbbf24"><div class="loop-step-top"><span class="loop-num">5</span><span class="loop-time">Immediate</span></div><strong>War Room &amp; Advisory</strong><span>Customer alerts &amp; group checks</span></div>' +
-              '</div>' +
+            '<div class="loop-arc right" aria-hidden="true"></div>' +
+            '<div class="loop-arc left" aria-hidden="true"><span class="loop-return-label">Safety &amp; Learning Loop</span></div>' +
+            '<div class="loop-row fwd">' +
+            '<div class="loop-node glow" data-step="0" style="--nc:#ef4444"><div class="loop-step-top"><span class="loop-num">1</span><span class="loop-time">30 May · 4:15 PM</span></div><strong>Fire Incident</strong><span>Plant &amp; infrastructure impacted</span></div>' +
+            '<div class="loop-node" data-step="1" style="--nc:#f59e0b"><div class="loop-step-top"><span class="loop-num">2</span><span class="loop-time">30 May · 4:17 PM</span></div><strong>ERT Activated</strong><span>Immediate firefighting launched</span></div>' +
+            '<div class="loop-node" data-step="2" style="--nc:#10b981"><div class="loop-step-top"><span class="loop-num">3</span><span class="loop-time">100% Safe</span></div><strong>Safe Evacuation</strong><span>Zero injuries &amp; zero loss of life</span></div>' +
+            '<div class="loop-node" data-step="3" style="--nc:#38a8f0"><div class="loop-step-top"><span class="loop-num">4</span><span class="loop-time">31 May · 4:36 AM</span></div><strong>Fire Extinguished</strong><span>Situation brought under control</span></div>' +
+            '</div>' +
+            '<div class="loop-row rev">' +
+            '<div class="loop-node" data-step="7" style="--nc:#a78bfa"><div class="loop-step-top"><span class="loop-num">8</span><span class="loop-time">Stronger Future</span></div><strong>Rebuild &amp; Audits</strong><span>New plant, Gemba &amp; safety culture</span></div>' +
+            '<div class="loop-node" data-step="6" style="--nc:#22d3ee"><div class="loop-step-top"><span class="loop-num">7</span><span class="loop-time">Parallel Ops</span></div><strong>3 Plants Support</strong><span>Pantnagar, Pune &amp; Noida running</span></div>' +
+            '<div class="loop-node" data-step="5" style="--nc:#60a5fa"><div class="loop-step-top"><span class="loop-num">6</span><span class="loop-time">31 May · 2:00 PM</span></div><strong>10 CFTs Formed</strong><span>Central Noida Control Room</span></div>' +
+            '<div class="loop-node" data-step="4" style="--nc:#fbbf24"><div class="loop-step-top"><span class="loop-num">5</span><span class="loop-time">Immediate</span></div><strong>War Room &amp; Advisory</strong><span>Customer alerts &amp; group checks</span></div>' +
+            '</div>' +
             '</div>';
           c.append(top, loop);
           // Animate sequential glow sweep around the closed loop while slide 4 is active
@@ -2884,6 +3308,34 @@
           c.append(kpis, stage);
         }
 
+        if (s.type === 'quote-lion') {
+          const box = document.createElement('div');
+          box.className = 'quote-lion-stage';
+          const bg = document.createElement('img');
+          bg.className = 'bg-art';
+          bg.src = CAT_LION_BG;
+          bg.alt = 'Cat casting a roaring lion shadow';
+          const lionGallery = [
+            { src: CAT_LION_BG, label: 'Chairman Ashok Minda Ji · Cat & Lion Inspiration' },
+            { src: CAT_LION_ORIG, label: 'Original Cat & Lion Reflection' }
+          ];
+          bg.addEventListener('click', () => openLightbox(lionGallery, lionGallery[0]));
+          const copy = document.createElement('div');
+          copy.className = 'quote-lion-copy';
+          copy.innerHTML =
+            '<div class="ql-badge">★ Chairman’s Words of Inspiration</div>' +
+            '<blockquote class="ql-quote">“Aap jo ho abhi <em>billi</em> ke samaan ho, jiska sab kuch kho chuka hai…<br>Lekin agar aap apni parchhai dekhoge,<br>toh aap <em>sher</em> ho!”</blockquote>' +
+            '<div class="ql-rule"></div>' +
+            '<div class="ql-author"><strong>Mr. Ashok Minda Ji</strong><span>Chairman · Spark Minda Group</span></div>' +
+            '<div class="ql-pillars"><span>Capabilities</span><span>Strength</span><span>Confidence</span></div>';
+          const origCard = document.createElement('div');
+          origCard.className = 'ql-orig-card';
+          origCard.innerHTML = `<img src="${CAT_LION_ORIG}" alt="Cat lion reflection"><span>Reflection</span>`;
+          origCard.addEventListener('click', e => { e.stopPropagation(); openLightbox(lionGallery, lionGallery[1]); });
+          box.append(bg, copy, origCard);
+          c.appendChild(box);
+        }
+
         if (s.type === 'poetry') {
           const box = document.createElement('div');
           box.className = 'poetry-stage';
@@ -2893,10 +3345,10 @@
             '<div class="poetry-kicker">समापन संदेश · Agni Ek Mahaan Shikshak Hai</div>' +
             '<div class="poetry-rule"></div>' +
             '<p class="poetry-line lead lit" data-at="0">“अग्नि एक महान शिक्षक है।”</p>' +
-            '<p class="poetry-line" data-at="3.2">सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है।</p>' +
-            '<p class="poetry-line" data-at="8.2">अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।</p>' +
-            '<p class="poetry-line" data-at="13.8">जो खो गया है, वह स्पष्ट दिखाई देता है —<br>लेकिन जो नया जन्म ले रहा है, वह अभी दिखाई नहीं देता।</p>' +
-            '<p class="poetry-line" data-at="20.0">अपने हृदय में यह विश्वास रखें कि यह क्षण किसी अद्भुत नई शुरुआत का संकेत है।</p>' +
+            '<p class="poetry-line" data-at="3.0">सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है।</p>' +
+            '<p class="poetry-line" data-at="7.3">अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।</p>' +
+            '<p class="poetry-line" data-at="11.8">जो खो गया है, वह स्पष्ट दिखाई देता है —<br>लेकिन जो नया जन्म ले रहा है, वह अभी दिखाई नहीं देता।</p>' +
+            '<p class="poetry-line" data-at="17.5">अपने हृदय में यह विश्वास रखें कि यह क्षण किसी अद्भुत नई शुरुआत का संकेत है।</p>' +
             '<div class="poetry-pillars"><span>Determination</span><span>Teamwork</span><span>Leadership</span><span>Never-Give-Up Spirit</span></div>' +
             '</div>';
           c.appendChild(box);
@@ -2929,6 +3381,7 @@
           });
           c.appendChild(fin);
         }
+        c.querySelectorAll('.mosaic-rail').forEach(r => { r._slideDuration = s.duration || 28; });
         return c;
       }
 
@@ -2937,7 +3390,7 @@
          --------------------------------------------------------- */
       SLIDES.forEach((s, i) => {
         const sec = document.createElement('section');
-        const isFull = s.type === 'poetry' || s.type === 'finale';
+        const isFull = s.type === 'quote-lion' || s.type === 'poetry' || s.type === 'finale';
         sec.className = 'slide' + (isFull ? ' fullbleed-text' : '');
         sec.id = 's' + i;
 
@@ -2965,8 +3418,8 @@
         // Overview card
         const card = document.createElement('button');
         card.className = 'ov-card';
-        const thumbSrc = s.type === 'poetry' ? AGNI_BG : (s.type === 'finale' || !cnt ? LOGO : s.photos[0].src);
-        const thumbStyle = (s.type !== 'poetry' && (s.type === 'finale' || !cnt)) ? 'object-fit:contain;background:#fff;padding:10px;' : '';
+        const thumbSrc = s.type === 'quote-lion' ? CAT_LION_BG : (s.type === 'poetry' ? AGNI_BG : (s.type === 'finale' || !cnt ? LOGO : s.photos[0].src));
+        const thumbStyle = (s.type !== 'quote-lion' && s.type !== 'poetry' && (s.type === 'finale' || !cnt)) ? 'object-fit:contain;background:#fff;padding:10px;' : '';
         card.innerHTML =
           `<div class="ov-thumb"><img src="${thumbSrc}" style="${thumbStyle}" alt="${s.title}" loading="lazy">` +
           `<span class="ov-num">${String(i + 1).padStart(2, '0')}</span>` +
@@ -2994,6 +3447,9 @@
             p.classList.toggle('lit', litAll || idx === 0);
           });
         }
+        requestAnimationFrame(() => {
+          document.querySelectorAll('#s' + current + ' .mosaic-rail').forEach(updateMosaicRail);
+        });
       }
       function updateTimelineUI(t) {
         progress.style.width = Math.max(0, Math.min(100, t / totalDuration * 100)) + '%';
@@ -3039,6 +3495,7 @@
         const oldBody = sec.querySelector('.content');
         const newBody = buildSlideContent(s, i);
         if (oldBody) sec.replaceChild(newBody, oldBody);
+        requestAnimationFrame(() => sec.querySelectorAll('.mosaic-rail').forEach(updateMosaicRail));
 
         const hdrRight = sec.querySelector('.hdr-right');
         if (hdrRight) {
@@ -3102,7 +3559,7 @@
             if (!r.ok) return;
             const j = await r.json();
             if (!Array.isArray(j.tree)) return;
-            tree = j.tree.filter(item => item.type === 'blob' && item.path.startsWith('assets/images/slide-')).map(item => item.path);
+            tree = j.tree.filter(item => item.type === 'blob' && item.path.startsWith('assets/images/') && !item.path.startsWith('assets/images/brand/')).map(item => item.path);
             try { sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), tree })); } catch (_) { }
           } catch (_) {
             return; // Silent fallback to data/slides.json
@@ -3111,7 +3568,7 @@
 
         const byFolder = {};
         tree.forEach(path => {
-          const m = path.match(/^assets\/images\/(slide-\d+)\/([^/]+)$/);
+          const m = path.match(/^assets\/images\/(slide-\d+|pantnagar)\/([^/]+)$/);
           if (!m || !VALID_IMG.test(m[2]) || m[2].startsWith('.')) return;
           (byFolder[m[1]] ||= []).push(m[2]);
         });
@@ -3165,6 +3622,8 @@
 
       preloadAll();
       syncFoldersFromGitHub();
+      window.addEventListener('resize', () => requestAnimationFrame(refreshAllMosaics));
+      window.addEventListener('orientationchange', () => setTimeout(refreshAllMosaics, 150));
 
       function start() {
         if (!document.body.classList.contains('force-landscape') &&

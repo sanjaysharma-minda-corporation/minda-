@@ -1,32 +1,23 @@
 {
   "project": "Spark Minda MCL Noida - Journey & Transformation",
   "logo": "assets/images/brand/spark-minda-logo.png",
+  "catLionBg": "assets/images/brand/cat-lion-shadow.jpg",
+  "catLionOrig": "assets/images/brand/cat-lion-ppt-original.jpg",
   "agniBg": "assets/images/brand/agni-transformation.jpg",
-  "audio": "assets/audio/narration.mp3",
+  "audio": "assets/audio/narration.mp3?v=715.75",
   "slides": [
     {
       "folder": "slide-01",
       "title": "SPARK MINDA GROUP & MCL NOIDA",
       "eyebrow": "SLIDE 01 · INNOVATION · QUALITY · GROWTH",
       "type": "dynamic",
-      "duration": 33.36,
-      "text": "Spark Minda Group automotive components industry ka ek jaana-maana naam hai. MCL Noida plant ek flourishing manufacturing facility thi — world-class infrastructure, advanced systems, aur highly skilled team ke saath.",
+      "duration": 31.58,
+      "text": "Spark Minda Group automotive components industry ka ek jaana-maana naam hai. MCL Noida plant ek flourishing manufacturing facility thi — world-class infrastructure, advanced systems aur skilled team ke saath.",
       "photos": [
         {
           "src": "assets/images/slide-01/image1.png",
           "name": "image1.png",
-          "label": "MCL Noida · Image 1",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image2.png",
-          "name": "image2.png",
-          "label": "MCL Noida · Image 2",
+          "label": "Team Briefing & Recognition Podium",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -37,7 +28,7 @@
         {
           "src": "assets/images/slide-01/image3.png",
           "name": "image3.png",
-          "label": "MCL Noida · Image 3",
+          "label": "Leadership Plant Corridor Visit",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -48,7 +39,7 @@
         {
           "src": "assets/images/slide-01/image4.png",
           "name": "image4.png",
-          "label": "MCL Noida · Image 4",
+          "label": "HR & Admin Information Gallery Team",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -59,120 +50,10 @@
         {
           "src": "assets/images/slide-01/image5.png",
           "name": "image5.png",
-          "label": "MCL Noida · Image 5",
+          "label": "World Environment Day Celebration",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image6.png",
-          "name": "image6.png",
-          "label": "MCL Noida · Image 6",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image7.jpeg",
-          "name": "image7.jpeg",
-          "label": "MCL Noida · Image 7",
-          "w": 521,
-          "h": 398,
-          "ratio": 1.309,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image8.jpeg",
-          "name": "image8.jpeg",
-          "label": "MCL Noida · Image 8",
-          "w": 521,
-          "h": 412,
-          "ratio": 1.2646,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image9.jpeg",
-          "name": "image9.jpeg",
-          "label": "MCL Noida · Image 9",
-          "w": 495,
-          "h": 398,
-          "ratio": 1.2437,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image10.jpeg",
-          "name": "image10.jpeg",
-          "label": "MCL Noida · Image 10",
-          "w": 502,
-          "h": 394,
-          "ratio": 1.2741,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image11.jpeg",
-          "name": "image11.jpeg",
-          "label": "MCL Noida · Image 11",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image12.jpeg",
-          "name": "image12.jpeg",
-          "label": "MCL Noida · Image 12",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image13.jpeg",
-          "name": "image13.jpeg",
-          "label": "MCL Noida · Image 13",
-          "w": 495,
-          "h": 412,
-          "ratio": 1.2015,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image14.jpeg",
-          "name": "image14.jpeg",
-          "label": "MCL Noida · Image 14",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image15.jpeg",
-          "name": "image15.jpeg",
-          "label": "MCL Noida · Image 15",
-          "w": 521,
-          "h": 425,
-          "ratio": 1.2259,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -180,54 +61,10 @@
         {
           "src": "assets/images/slide-01/image16.jpeg",
           "name": "image16.jpeg",
-          "label": "MCL Noida · Image 16",
+          "label": "Team Walkthrough on Shop Floor",
           "w": 470,
           "h": 388,
           "ratio": 1.2113,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image17.jpeg",
-          "name": "image17.jpeg",
-          "label": "MCL Noida · Image 17",
-          "w": 521,
-          "h": 373,
-          "ratio": 1.3968,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image18.jpg",
-          "name": "image18.jpg",
-          "label": "MCL Noida · Image 18",
-          "w": 1400,
-          "h": 1050,
-          "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image19.jpg",
-          "name": "image19.jpg",
-          "label": "MCL Noida · Image 19",
-          "w": 720,
-          "h": 1280,
-          "ratio": 0.5625,
-          "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-01/image20.jpg",
-          "name": "image20.jpg",
-          "label": "MCL Noida · Image 20",
-          "w": 1400,
-          "h": 1050,
-          "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -237,103 +74,37 @@
     {
       "folder": "slide-02",
       "title": "THE PINK LINE & ADVANCED INFRASTRUCTURE",
-      "eyebrow": "SLIDE 02 · WOMEN EMPOWERMENT · IOT · AUTOMATION",
+      "eyebrow": "SLIDE 02 · WOMEN-LED · IOT · INDEXING · GALLERY",
       "type": "dynamic",
-      "duration": 34.73,
-      "text": "Hamari Pink Line women employees dwara operate, supervise aur manage ki jaati thi. IoT-enabled facilities, dedicated testing lab, automated indexing systems, aur plant policy gallery humare work culture ki pehchaan thi.",
+      "duration": 32.0,
+      "text": "Hamari Pink Line women employees dwara operate, supervise aur manage ki jaati thi. IoT-enabled facilities, dedicated testing lab, automatic indexing systems aur plant policy gallery humari pehchaan thi.",
       "photos": [
         {
-          "src": "assets/images/slide-02/image1.png",
-          "name": "image1.png",
-          "label": "MCL Noida · Image 1",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
+          "src": "assets/images/slide-02/01-pink-line-women.jpg",
+          "name": "01-pink-line-women.jpg",
+          "label": "Pink Line · Women-Led Operations",
+          "w": 372,
+          "h": 316,
+          "ratio": 1.1772,
           "portrait": false,
           "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-02/image2.png",
-          "name": "image2.png",
-          "label": "MCL Noida · Image 2",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
+          "src": "assets/images/slide-02/02-pink-line-brp-conveyor.jpg",
+          "name": "02-pink-line-brp-conveyor.jpg",
+          "label": "Pink Line · BRP Export Conveyor",
+          "w": 1280,
+          "h": 963,
+          "ratio": 1.3292,
           "portrait": false,
           "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-02/image3.png",
-          "name": "image3.png",
-          "label": "MCL Noida · Image 3",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image4.png",
-          "name": "image4.png",
-          "label": "MCL Noida · Image 4",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image5.png",
-          "name": "image5.png",
-          "label": "MCL Noida · Image 5",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image6.png",
-          "name": "image6.png",
-          "label": "MCL Noida · Image 6",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image7.jpeg",
-          "name": "image7.jpeg",
-          "label": "MCL Noida · Image 7",
-          "w": 521,
-          "h": 398,
-          "ratio": 1.309,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image8.jpeg",
-          "name": "image8.jpeg",
-          "label": "MCL Noida · Image 8",
-          "w": 521,
-          "h": 412,
-          "ratio": 1.2646,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image9.jpeg",
-          "name": "image9.jpeg",
-          "label": "MCL Noida · Image 9",
+          "src": "assets/images/slide-02/03-iot-monitoring-dashboard.jpeg",
+          "name": "03-iot-monitoring-dashboard.jpeg",
+          "label": "Live IoT Production Monitoring Dashboard",
           "w": 495,
           "h": 398,
           "ratio": 1.2437,
@@ -342,42 +113,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-02/image10.jpeg",
-          "name": "image10.jpeg",
-          "label": "MCL Noida · Image 10",
-          "w": 502,
-          "h": 394,
-          "ratio": 1.2741,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image11.jpeg",
-          "name": "image11.jpeg",
-          "label": "MCL Noida · Image 11",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image12.jpeg",
-          "name": "image12.jpeg",
-          "label": "MCL Noida · Image 12",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image13.jpeg",
-          "name": "image13.jpeg",
-          "label": "MCL Noida · Image 13",
+          "src": "assets/images/slide-02/04-automatic-indexing-machine.jpeg",
+          "name": "04-automatic-indexing-machine.jpeg",
+          "label": "Automatic Indexing Rotary Machine",
           "w": 495,
           "h": 412,
           "ratio": 1.2015,
@@ -386,9 +124,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-02/image14.jpeg",
-          "name": "image14.jpeg",
-          "label": "MCL Noida · Image 14",
+          "src": "assets/images/slide-02/05-testing-lab-engineering.jpeg",
+          "name": "05-testing-lab-engineering.jpeg",
+          "label": "Testing Lab & Engineering Support",
           "w": 506,
           "h": 412,
           "ratio": 1.2282,
@@ -397,67 +135,12 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-02/image15.jpeg",
-          "name": "image15.jpeg",
-          "label": "MCL Noida · Image 15",
-          "w": 521,
-          "h": 425,
-          "ratio": 1.2259,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image16.jpeg",
-          "name": "image16.jpeg",
-          "label": "MCL Noida · Image 16",
-          "w": 470,
-          "h": 388,
-          "ratio": 1.2113,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image17.jpeg",
-          "name": "image17.jpeg",
-          "label": "MCL Noida · Image 17",
-          "w": 521,
-          "h": 373,
-          "ratio": 1.3968,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image18.jpg",
-          "name": "image18.jpg",
-          "label": "MCL Noida · Image 18",
-          "w": 1400,
-          "h": 1050,
-          "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image19.jpg",
-          "name": "image19.jpg",
-          "label": "MCL Noida · Image 19",
-          "w": 720,
-          "h": 1280,
-          "ratio": 0.5625,
-          "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-02/image20.jpg",
-          "name": "image20.jpg",
-          "label": "MCL Noida · Image 20",
-          "w": 1400,
-          "h": 1050,
-          "ratio": 1.3333,
+          "src": "assets/images/slide-02/06-plant-policy-gallery.png",
+          "name": "06-plant-policy-gallery.png",
+          "label": "Plant Policy & Information Gallery",
+          "w": 333,
+          "h": 250,
+          "ratio": 1.332,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -469,13 +152,13 @@
       "title": "WORLD-CLASS MANUFACTURING CAPABILITIES",
       "eyebrow": "SLIDE 03 · PAINT SHOP · ED FACILITY · BRP EXPORT",
       "type": "dynamic",
-      "duration": 32.17,
-      "text": "Fully developed Paint Shop, world-class ED facility (locks & keyless systems), BRP Export Line, advanced automation aur har department ki teamwork se humara plant continuously grow kar raha tha.",
+      "duration": 30.27,
+      "text": "Fully developed Paint Shop, world-class ED facility (locks & keyless systems), BRP Export Line, advanced automation aur department teamwork se humara plant continuously grow kar raha tha.",
       "photos": [
         {
-          "src": "assets/images/slide-03/photo-6.jpg",
-          "name": "photo-6.jpg",
-          "label": "BRP Export & Assembly Line",
+          "src": "assets/images/slide-03/image6.png",
+          "name": "image6.png",
+          "label": "BRP Export Line · Automated Station",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -484,9 +167,31 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-03/photo-12.jpg",
-          "name": "photo-12.jpg",
-          "label": "Department Team Coordination",
+          "src": "assets/images/slide-03/image7.jpeg",
+          "name": "image7.jpeg",
+          "label": "Automated Yellow & Blue Assembly Line",
+          "w": 521,
+          "h": 398,
+          "ratio": 1.309,
+          "portrait": false,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-03/image10.jpeg",
+          "name": "image10.jpeg",
+          "label": "High-Productivity Assembly Line",
+          "w": 502,
+          "h": 394,
+          "ratio": 1.2741,
+          "portrait": false,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-03/image12.jpeg",
+          "name": "image12.jpeg",
+          "label": "Cross-Department Team Coordination",
           "w": 506,
           "h": 412,
           "ratio": 1.2282,
@@ -495,35 +200,13 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-03/photo-19.jpg",
-          "name": "photo-19.jpg",
-          "label": "ED & Surface Treatment Facility",
+          "src": "assets/images/slide-03/image19.jpg",
+          "name": "image19.jpg",
+          "label": "World-Class ED & Surface Treatment Facility",
           "w": 720,
           "h": 1280,
           "ratio": 0.5625,
           "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-03/photo-21.jpg",
-          "name": "photo-21.jpg",
-          "label": "Pink Line · BRP Export Line",
-          "w": 1280,
-          "h": 963,
-          "ratio": 1.3292,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-03/photo-42.jpg",
-          "name": "photo-42.jpg",
-          "label": "Assembly & Quality Inspection Bench",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
           "panorama": false,
           "doc": false
         }
@@ -534,8 +217,8 @@
       "title": "THE UNFORTUNATE INCIDENT",
       "eyebrow": "SLIDE 04 · 30 MAY 2026 · 4:15 PM",
       "type": "incident",
-      "duration": 29.36,
-      "text": "Lekin 30 May 2026 ko shaam 4:15 PM par ek unfortunate fire incident hua, jisse plant aur infrastructure ko kaafi nuksaan hua. Saalon ki mehnat se bani facility ko dobara rebuild karna ek bahut bada challenge tha.",
+      "duration": 27.3,
+      "text": "Lekin 30 May 2026 ko shaam 4:15 PM par ek unfortunate fire incident hua, jisse plant aur infrastructure ko kaafi nuksaan hua. Saalon ki mehnat se bani facility ko rebuild karna ek bada challenge tha.",
       "photos": [
         {
           "src": "assets/images/slide-04/photo-23.jpg",
@@ -564,29 +247,29 @@
     {
       "folder": "slide-05",
       "title": "EMERGENCY RESPONSE & SAFE EVACUATION",
-      "eyebrow": "SLIDE 05 · ERT ACTIVATED 4:17 PM · ZERO INJURIES",
+      "eyebrow": "SLIDE 05 · ERT 4:17 PM · ZERO INJURIES · 4:36 AM",
       "type": "ert",
-      "duration": 32.14,
-      "text": "4:17 PM par ERT activate ki gayi aur sabhi associates ko safely evacuate karaya gaya. Kisi ko koi injury nahi hui. 31 May subah 4:36 AM par fire ko control karke extinguish kar diya gaya.",
+      "duration": 31.5,
+      "text": "4:17 PM par ERT activate ki gayi aur sabhi associates ko safely evacuate karaya gaya — kisi ko koi injury nahi hui. 31 May subah 4:36 AM par fire extinguish kar diya gaya.",
       "photos": [
         {
-          "src": "assets/images/slide-05/photo-23.jpg",
-          "name": "photo-23.jpg",
-          "label": "30 May Fire Incident · Exterior",
-          "w": 1280,
-          "h": 712,
-          "ratio": 1.7978,
+          "src": "assets/images/slide-05/image8.jpeg",
+          "name": "image8.jpeg",
+          "label": "Shop-Floor Quality & Safety KPI Board",
+          "w": 521,
+          "h": 412,
+          "ratio": 1.2646,
           "portrait": false,
-          "panorama": true,
+          "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-05/photo-24.jpg",
-          "name": "photo-24.jpg",
-          "label": "Fire-Damaged Facility Aftermath",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
+          "src": "assets/images/slide-05/image17.jpeg",
+          "name": "image17.jpeg",
+          "label": "Safety Briefing & Floor Alignment",
+          "w": 521,
+          "h": 373,
+          "ratio": 1.3968,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -595,16 +278,25 @@
     },
     {
       "folder": "slide-06",
+      "title": "THE WORDS THAT GAVE US STRENGTH",
+      "eyebrow": "SLIDE 06 · CHAIRMAN ASHOK MINDA JI · CAT & LION",
+      "type": "quote-lion",
+      "duration": 63.27,
+      "text": "Aap jo ho abhi billi ke samaan ho, jiska sab kuch kho chuka hai… Lekin agar aap apni parchhai dekhoge, toh aap SHER ho! Aapke andar itni capabilities hain.",
+      "photos": []
+    },
+    {
+      "folder": "slide-07",
       "title": "IMMEDIATE ACTIONS & COMMUNICATION",
-      "eyebrow": "SLIDE 06 · WAR ROOM · SAFETY ADVISORY",
+      "eyebrow": "SLIDE 07 · SAFETY ADVISORY · WAR ROOM",
       "type": "info-gallery",
-      "duration": 39.66,
-      "text": "Safety, customer communication aur business continuity par immediate focus raha. Group-wide Safety Advisory release ki gayi, MCL Noida mein War Room bana, aur customer-wise champions nominate kiye gaye.",
+      "duration": 36.35,
+      "text": "Safety, customer communication aur business continuity par immediate focus raha. Group-wide Safety Advisory release ki gayi, MCL Noida mein War Room bana, aur customer-wise champions nominate hue.",
       "highlights": [
         {
           "k": "01",
           "h": "Customer Coordination",
-          "p": "Immediate notification & continuous updates"
+          "p": "Immediate alert & continuous updates"
         },
         {
           "k": "02",
@@ -619,9 +311,9 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-06/photo-14.jpg",
-          "name": "photo-14.jpg",
-          "label": "Control Room & Strategy Meeting",
+          "src": "assets/images/slide-07/image14.jpeg",
+          "name": "image14.jpeg",
+          "label": "War Room & Strategy Coordination",
           "w": 506,
           "h": 412,
           "ratio": 1.2282,
@@ -630,23 +322,12 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-06/photo-27.jpg",
-          "name": "photo-27.jpg",
-          "label": "Customer Welcome & Recovery Review",
-          "w": 1280,
-          "h": 960,
-          "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-06/photo-46.jpg",
-          "name": "photo-46.jpg",
-          "label": "War Room & Engineering Office",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
+          "src": "assets/images/slide-07/image15.jpeg",
+          "name": "image15.jpeg",
+          "label": "Leadership Conference & Planning",
+          "w": 521,
+          "h": 425,
+          "ratio": 1.2259,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -654,11 +335,11 @@
       ]
     },
     {
-      "folder": "slide-07",
+      "folder": "slide-08",
       "title": "NOIDA CONTROL ROOM & TEN CFTs",
-      "eyebrow": "SLIDE 07 · CENTRAL COMMAND · ZERO LINE STOPPAGE",
+      "eyebrow": "SLIDE 08 · CENTRAL COMMAND · ZERO LINE STOPPAGE",
       "type": "info-gallery",
-      "duration": 31.07,
+      "duration": 31.29,
       "text": "Noida mein central Control Room Mr. Akash Minda Ji, Pramod Ji aur Mr. Sumit Doseja Ji ke leadership mein operate hua. Yahin se 10 dedicated Cross-Functional Teams (CFTs) form ki gayi.",
       "highlights": [
         {
@@ -669,7 +350,7 @@
         {
           "k": "LEAD",
           "h": "Pramod Ji & Mr. Sumit Doseja Ji",
-          "p": "Coordination & daily tracking"
+          "p": "Coordination & restoration tracking"
         },
         {
           "k": "10 CFTs",
@@ -679,34 +360,23 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-07/photo-14.jpg",
-          "name": "photo-14.jpg",
-          "label": "Control Room & Strategy Meeting",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-07/photo-28.jpg",
-          "name": "photo-28.jpg",
-          "label": "Plant Policy & Information Gallery",
-          "w": 1280,
-          "h": 960,
+          "src": "assets/images/slide-08/image18.jpg",
+          "name": "image18.jpg",
+          "label": "Control Room & Floor Review",
+          "w": 1400,
+          "h": 1050,
           "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
         },
         {
-          "src": "assets/images/slide-07/photo-46.jpg",
-          "name": "photo-46.jpg",
-          "label": "War Room & Engineering Office",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
+          "src": "assets/images/slide-08/image20.jpg",
+          "name": "image20.jpg",
+          "label": "Automated Operators & Production Flow",
+          "w": 1400,
+          "h": 1050,
+          "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -714,11 +384,11 @@
       ]
     },
     {
-      "folder": "slide-08",
+      "folder": "pantnagar",
       "title": "PANTNAGAR TEAM: YAMAHA, SUZUKI & PAINT SHOP",
-      "eyebrow": "SLIDE 08 · SUPPORT CENTRE · PANTNAGAR",
+      "eyebrow": "SLIDE 09 · SUPPORT CENTRE · PANTNAGAR",
       "type": "roster-gallery",
-      "duration": 33.47,
+      "duration": 32.21,
       "text": "Mr. Mahender Singh Bhati Ji aur Mr. L. M. Joshi Ji ke leadership mein team ne B. C. Sharma Ji aur Neeraj Sharma Ji ke saath Pantnagar mein restoration sambhala.",
       "roster": [
         {
@@ -744,9 +414,9 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-08/photo-59.jpg",
+          "src": "assets/images/pantnagar/photo-59.jpg",
           "name": "photo-59.jpg",
-          "label": "Yamaha Team Discussion",
+          "label": "Pantnagar · Yamaha Line Discussion",
           "w": 767,
           "h": 652,
           "ratio": 1.1764,
@@ -755,9 +425,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-08/photo-60.jpg",
+          "src": "assets/images/pantnagar/photo-60.jpg",
           "name": "photo-60.jpg",
-          "label": "Yamaha Customer Review",
+          "label": "Pantnagar · Customer Review Session",
           "w": 838,
           "h": 618,
           "ratio": 1.356,
@@ -766,9 +436,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-08/photo-61.jpg",
+          "src": "assets/images/pantnagar/photo-61.jpg",
           "name": "photo-61.jpg",
-          "label": "Yamaha On-Floor Alignment",
+          "label": "Pantnagar · On-Floor Alignment",
           "w": 831,
           "h": 689,
           "ratio": 1.2061,
@@ -777,12 +447,12 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-08/photo-68.jpg",
-          "name": "photo-68.jpg",
-          "label": "Business Head & HOD Meeting",
-          "w": 967,
-          "h": 841,
-          "ratio": 1.1498,
+          "src": "assets/images/pantnagar/photo-62.jpg",
+          "name": "photo-62.jpg",
+          "label": "Pantnagar · Line Readiness Check",
+          "w": 1280,
+          "h": 960,
+          "ratio": 1.3333,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -790,11 +460,11 @@
       ]
     },
     {
-      "folder": "slide-09",
+      "folder": "slide-10",
       "title": "PUNE TEAM: HONDA & HERO",
-      "eyebrow": "SLIDE 09 · SUPPORT CENTRE · PUNE",
+      "eyebrow": "SLIDE 10 · SUPPORT CENTRE · PUNE",
       "type": "roster-gallery",
-      "duration": 25.66,
+      "duration": 31.25,
       "text": "Pune plant bhi recovery ka important support centre bana. Honda production Ganesh Kadam Ji ne aur Hero supplies Sukhpal Ji ne manage ki.",
       "roster": [
         {
@@ -807,14 +477,14 @@
         },
         {
           "role": "Support Mission",
-          "name": "Uninterrupted customer deliveries using Pune infrastructure"
+          "name": "Uninterrupted deliveries using Pune infrastructure"
         }
       ],
       "photos": [
         {
-          "src": "assets/images/slide-09/photo-31.jpg",
+          "src": "assets/images/slide-10/photo-31.jpg",
           "name": "photo-31.jpg",
-          "label": "Restored Operations Area",
+          "label": "Pune Plant · Honda Line Support",
           "w": 648,
           "h": 486,
           "ratio": 1.3333,
@@ -823,23 +493,12 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-09/photo-32.jpg",
+          "src": "assets/images/slide-10/photo-32.jpg",
           "name": "photo-32.jpg",
-          "label": "Facility Restoration Milestone",
+          "label": "Pune Plant · Hero Supply Readiness",
           "w": 648,
           "h": 486,
           "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-09/photo-36.jpg",
-          "name": "photo-36.jpg",
-          "label": "New Assembly Line Setup",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
           "portrait": false,
           "panorama": false,
           "doc": false
@@ -847,12 +506,12 @@
       ]
     },
     {
-      "folder": "slide-10",
+      "folder": "slide-11",
       "title": "NOIDA TEAM: RESTORATION & SUPPORT",
-      "eyebrow": "SLIDE 10 · FUNCTIONAL LEADERSHIP · MCL NOIDA",
+      "eyebrow": "SLIDE 11 · FUNCTIONAL LEADERSHIP · MCL NOIDA",
       "type": "roster-gallery",
-      "duration": 41.23,
-      "text": "MCL Noida mein har department ne milkar restoration aage badhaya — JCB, ED setup, Maintenance, Purchase, Marketing aur Quality teams ne poori zimmedari sambhali.",
+      "duration": 41.37,
+      "text": "MCL Noida mein JCB (Vinod Koul Ji), ED (Girish Ji & Shailendra Ji), Maintenance (Sanjay Sharma Ji), Purchase, Marketing aur Quality teams ne poori zimmedari sambhali.",
       "roster": [
         {
           "role": "JCB Operations",
@@ -860,7 +519,7 @@
         },
         {
           "role": "ED Infrastructure",
-          "name": "Girish Shailendra Ji"
+          "name": "Girish Ji & Shailendra Ji"
         },
         {
           "role": "Maintenance",
@@ -881,74 +540,9 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-10/photo-26.jpg",
-          "name": "photo-26.jpg",
-          "label": "Production Floor Review & Recovery",
-          "w": 635,
-          "h": 477,
-          "ratio": 1.3312,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-10/photo-27.jpg",
-          "name": "photo-27.jpg",
-          "label": "Customer Welcome & Recovery Review",
-          "w": 1280,
-          "h": 960,
-          "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-10/photo-29.jpg",
-          "name": "photo-29.jpg",
-          "label": "Rebuilding Progress · Shop Floor",
-          "w": 960,
-          "h": 1280,
-          "ratio": 0.75,
-          "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-10/photo-30.jpg",
-          "name": "photo-30.jpg",
-          "label": "Rebuilding Progress · New Setup",
-          "w": 960,
-          "h": 1280,
-          "ratio": 0.75,
-          "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-10/photo-37.jpg",
-          "name": "photo-37.jpg",
-          "label": "Organised Production Area",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        }
-      ]
-    },
-    {
-      "folder": "slide-11",
-      "title": "CUSTOMER APPROVALS & UNINTERRUPTED SUPPLIES",
-      "eyebrow": "SLIDE 11 · ON-THE-SPOT APPROVALS · TRUST",
-      "type": "dynamic",
-      "duration": 38.63,
-      "text": "Pantnagar aur Pune plants ke liye on-the-spot customer approvals liye gaye. Parallel efforts ke through humne kisi bhi customer ki production line ko rukne nahi diya.",
-      "photos": [
-        {
           "src": "assets/images/slide-11/photo-26.jpg",
           "name": "photo-26.jpg",
-          "label": "Production Floor Review & Recovery",
+          "label": "Noida Restoration Floor Review",
           "w": 635,
           "h": 477,
           "ratio": 1.3312,
@@ -959,7 +553,7 @@
         {
           "src": "assets/images/slide-11/photo-27.jpg",
           "name": "photo-27.jpg",
-          "label": "Customer Welcome & Recovery Review",
+          "label": "Recovery Planning & Floor Check",
           "w": 1280,
           "h": 960,
           "ratio": 1.3333,
@@ -968,9 +562,41 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-11/photo-33.jpg",
+          "src": "assets/images/slide-11/photo-29.jpg",
+          "name": "photo-29.jpg",
+          "label": "Rebuilding Progress · Shop Floor",
+          "w": 960,
+          "h": 1280,
+          "ratio": 0.75,
+          "portrait": true,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-11/photo-30.jpg",
+          "name": "photo-30.jpg",
+          "label": "Rebuilding Progress · Line Setup",
+          "w": 960,
+          "h": 1280,
+          "ratio": 0.75,
+          "portrait": true,
+          "panorama": false,
+          "doc": false
+        }
+      ]
+    },
+    {
+      "folder": "slide-12",
+      "title": "CUSTOMER APPROVALS & UNINTERRUPTED SUPPLIES",
+      "eyebrow": "SLIDE 12 · ON-THE-SPOT APPROVALS · TRUST",
+      "type": "dynamic",
+      "duration": 36.8,
+      "text": "Pantnagar aur Pune plants ke liye on-the-spot customer approvals liye gaye. Parallel efforts se kisi bhi customer ki production line ko rukne nahi diya gaya.",
+      "photos": [
+        {
+          "src": "assets/images/slide-12/photo-33.jpg",
           "name": "photo-33.jpg",
-          "label": "Customer Team on Shop Floor",
+          "label": "Customer Handholding & Review",
           "w": 635,
           "h": 477,
           "ratio": 1.3312,
@@ -979,7 +605,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-11/photo-34.jpg",
+          "src": "assets/images/slide-12/photo-34.jpg",
           "name": "photo-34.jpg",
           "label": "Customer Line Walkthrough",
           "w": 627,
@@ -990,9 +616,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-11/photo-35.jpg",
+          "src": "assets/images/slide-12/photo-35.jpg",
           "name": "photo-35.jpg",
-          "label": "Joint Production Review",
+          "label": "Uninterrupted Delivery Review",
           "w": 662,
           "h": 496,
           "ratio": 1.3347,
@@ -1003,12 +629,12 @@
       ]
     },
     {
-      "folder": "slide-12",
+      "folder": "slide-13",
       "title": "RESTORATION MILESTONES: 31 MAY & 1 JUNE",
-      "eyebrow": "SLIDE 12 · RAPID RESPONSE TIMELINE",
+      "eyebrow": "SLIDE 13 · RAPID RESPONSE TIMELINE",
       "type": "timeline-gallery",
-      "duration": 43.99,
-      "text": "31 May subah 11:00 AM se hi temporary readiness, IT restoration, Pantnagar & Pune allocation, aur 10 CFTs form ho gayi. 1 June 10:00 AM permanent facility work start hua.",
+      "duration": 44.48,
+      "text": "31 May subah 11:00 AM se hi temporary readiness, IT restoration, Pantnagar & Pune allocation aur 10 CFTs form ho gayi. 1 June 10:00 AM permanent facility work start hua.",
       "events": [
         {
           "t": "31 May · 11:00 AM",
@@ -1037,20 +663,9 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-12/photo-14.jpg",
-          "name": "photo-14.jpg",
-          "label": "Control Room & Strategy Meeting",
-          "w": 506,
-          "h": 412,
-          "ratio": 1.2282,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-12/photo-28.jpg",
+          "src": "assets/images/slide-13/photo-28.jpg",
           "name": "photo-28.jpg",
-          "label": "Plant Policy & Information Gallery",
+          "label": "Plant Information Gallery Review",
           "w": 1280,
           "h": 960,
           "ratio": 1.3333,
@@ -1059,9 +674,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-12/photo-46.jpg",
+          "src": "assets/images/slide-13/photo-46.jpg",
           "name": "photo-46.jpg",
-          "label": "War Room & Engineering Office",
+          "label": "Temporary Office & IT Restoration",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -1072,12 +687,12 @@
       ]
     },
     {
-      "folder": "slide-13",
+      "folder": "slide-14",
       "title": "PRODUCTION & INFRASTRUCTURE RESTORATION",
-      "eyebrow": "SLIDE 13 · 2 JUNE – 7 JUNE MILESTONES",
+      "eyebrow": "SLIDE 14 · 2 JUNE – 7 JUNE MILESTONES",
       "type": "timeline-gallery",
-      "duration": 43.97,
-      "text": "2 June store readiness, 3 June Electronic Division, 4 June Pantnagar invoicing & Noida Mechanical Assembly, 6 June Pune Honda & Hero, aur 7 June Control Unit supply & inspection shuru hui.",
+      "duration": 50.28,
+      "text": "2 June store readiness, 3 June Electronic Division, 4 June Pantnagar invoicing & Noida Mechanical Assembly, 6 June Pune Honda & Hero, aur 7 June Control Unit supply shuru hui.",
       "events": [
         {
           "t": "02 Jun · 05:00 PM",
@@ -1101,14 +716,14 @@
         },
         {
           "t": "07 Jun",
-          "d": "Control Unit supply & inspection activities started"
+          "d": "Control Unit supply & inspection started"
         }
       ],
       "photos": [
         {
-          "src": "assets/images/slide-13/photo-38.jpg",
+          "src": "assets/images/slide-14/photo-38.jpg",
           "name": "photo-38.jpg",
-          "label": "Main Store & RQC Office",
+          "label": "Main Store & RQC Office (2 June)",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -1117,7 +732,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-13/photo-39.jpg",
+          "src": "assets/images/slide-14/photo-39.jpg",
           "name": "photo-39.jpg",
           "label": "Organized Material Crates",
           "w": 333,
@@ -1128,7 +743,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-13/photo-40.jpg",
+          "src": "assets/images/slide-14/photo-40.jpg",
           "name": "photo-40.jpg",
           "label": "Mezzanine Store Infrastructure",
           "w": 333,
@@ -1139,7 +754,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-13/photo-41.jpg",
+          "src": "assets/images/slide-14/photo-41.jpg",
           "name": "photo-41.jpg",
           "label": "Child Part & Bin Storage",
           "w": 333,
@@ -1150,9 +765,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-13/photo-43.jpg",
+          "src": "assets/images/slide-14/photo-43.jpg",
           "name": "photo-43.jpg",
-          "label": "Electronic Division Setup",
+          "label": "Electronic Division Setup (3 June)",
           "w": 333,
           "h": 250,
           "ratio": 1.332,
@@ -1161,7 +776,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-13/photo-44.jpg",
+          "src": "assets/images/slide-14/photo-44.jpg",
           "name": "photo-44.jpg",
           "label": "Finished Goods Store Racking",
           "w": 333,
@@ -1174,15 +789,15 @@
       ]
     },
     {
-      "folder": "slide-14",
+      "folder": "slide-15",
       "title": "REBUILDING A STRONGER MCL NOIDA",
-      "eyebrow": "SLIDE 14 · STRONGER · ORGANISED · EFFICIENT",
+      "eyebrow": "SLIDE 15 · STRONGER · ORGANISED · EFFICIENT",
       "type": "dynamic",
-      "duration": 36.13,
+      "duration": 29.41,
       "text": "Ek taraf Pantnagar aur Pune support kar rahe the, doosri taraf MCL Noida mein hum ek stronger, better organised aur more efficient manufacturing facility establish kar rahe the.",
       "photos": [
         {
-          "src": "assets/images/slide-14/photo-36.jpg",
+          "src": "assets/images/slide-15/photo-36.jpg",
           "name": "photo-36.jpg",
           "label": "New Assembly Line Setup",
           "w": 333,
@@ -1193,7 +808,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-14/photo-37.jpg",
+          "src": "assets/images/slide-15/photo-37.jpg",
           "name": "photo-37.jpg",
           "label": "Organised Production Area",
           "w": 333,
@@ -1204,7 +819,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-14/photo-42.jpg",
+          "src": "assets/images/slide-15/photo-42.jpg",
           "name": "photo-42.jpg",
           "label": "Assembly & Quality Inspection Bench",
           "w": 333,
@@ -1215,7 +830,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-14/photo-48.jpg",
+          "src": "assets/images/slide-15/photo-48.jpg",
           "name": "photo-48.jpg",
           "label": "New Main Manufacturing Floor",
           "w": 1500,
@@ -1226,7 +841,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-14/photo-49.jpg",
+          "src": "assets/images/slide-15/photo-49.jpg",
           "name": "photo-49.jpg",
           "label": "Production & Material Flow Zone",
           "w": 1500,
@@ -1237,7 +852,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-14/photo-50.jpg",
+          "src": "assets/images/slide-15/photo-50.jpg",
           "name": "photo-50.jpg",
           "label": "MCL Noida Facility Exterior",
           "w": 1500,
@@ -1250,17 +865,17 @@
       ]
     },
     {
-      "folder": "slide-15",
+      "folder": "slide-16",
       "title": "LEADERSHIP & CUSTOMER CONFIDENCE",
-      "eyebrow": "SLIDE 15 · ASHOK MINDA JI · AKASH MINDA JI · YAMAHA",
+      "eyebrow": "SLIDE 16 · ASHOK MINDA JI · AKASH MINDA JI · YAMAHA",
       "type": "dynamic",
-      "duration": 36.28,
+      "duration": 30.86,
       "text": "Chairman Mr. Ashok Minda Ji aur Mr. Akash Minda Ji ne Yamaha, Suzuki aur Hero lines ka review kiya. Yamaha team ne naye setup aur on-time delivery ko appreciate kiya.",
       "photos": [
         {
-          "src": "assets/images/slide-15/photo-54.jpg",
+          "src": "assets/images/slide-16/photo-54.jpg",
           "name": "photo-54.jpg",
-          "label": "Leadership Visit on Production Line",
+          "label": "Chairman Ashok Minda Ji Visit",
           "w": 633,
           "h": 519,
           "ratio": 1.2197,
@@ -1269,9 +884,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-15/photo-55.jpg",
+          "src": "assets/images/slide-16/photo-55.jpg",
           "name": "photo-55.jpg",
-          "label": "Leadership Walkthrough",
+          "label": "Leadership Line Walkthrough",
           "w": 608,
           "h": 532,
           "ratio": 1.1429,
@@ -1280,9 +895,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-15/photo-56.jpg",
+          "src": "assets/images/slide-16/photo-56.jpg",
           "name": "photo-56.jpg",
-          "label": "Line Readiness Review",
+          "label": "Yamaha, Suzuki & Hero Line Review",
           "w": 1280,
           "h": 960,
           "ratio": 1.3333,
@@ -1291,9 +906,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-15/photo-57.jpg",
+          "src": "assets/images/slide-16/photo-57.jpg",
           "name": "photo-57.jpg",
-          "label": "Shop-Floor Inspection",
+          "label": "Shop-Floor Readiness Inspection",
           "w": 960,
           "h": 1280,
           "ratio": 0.75,
@@ -1302,50 +917,39 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-15/photo-58.jpg",
+          "src": "assets/images/slide-16/photo-58.jpg",
           "name": "photo-58.jpg",
-          "label": "Production Line Review",
+          "label": "New Setup Verification",
           "w": 960,
           "h": 1280,
           "ratio": 0.75,
           "portrait": true,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-15/photo-59.jpg",
-          "name": "photo-59.jpg",
-          "label": "Yamaha Team Discussion",
-          "w": 767,
-          "h": 652,
-          "ratio": 1.1764,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-15/photo-62.jpg",
-          "name": "photo-62.jpg",
-          "label": "Yamaha Line Readiness Check",
-          "w": 1280,
-          "h": 960,
-          "ratio": 1.3333,
-          "portrait": false,
           "panorama": false,
           "doc": false
         }
       ]
     },
     {
-      "folder": "slide-16",
+      "folder": "slide-17",
       "title": "YAMAHA AUDIT AT PANTNAGAR",
-      "eyebrow": "SLIDE 16 · MR. AKUTAGAWA SHIN-SAN · QUALITY REVIEW",
+      "eyebrow": "SLIDE 17 · MR. AKUTAGAWA SHIN-SAN · QUALITY REVIEW",
       "type": "dynamic",
-      "duration": 18.49,
+      "duration": 22.22,
       "text": "Pantnagar facility mein Mr. Akutagawa Shin-san dwara Yamaha audit visit kiya gaya — manufacturing processes aur quality systems ka comprehensive review.",
       "photos": [
         {
-          "src": "assets/images/slide-16/photo-63.jpg",
+          "src": "assets/images/slide-17/01-pantnagar-audit-team.jpg",
+          "name": "01-pantnagar-audit-team.jpg",
+          "label": "Yamaha Audit · Pantnagar Team",
+          "w": 1280,
+          "h": 960,
+          "ratio": 1.3333,
+          "portrait": false,
+          "panorama": false,
+          "doc": false
+        },
+        {
+          "src": "assets/images/slide-17/photo-63.jpg",
           "name": "photo-63.jpg",
           "label": "Yamaha Audit · TPM Hall Review",
           "w": 721,
@@ -1356,7 +960,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-16/photo-64.jpg",
+          "src": "assets/images/slide-17/photo-64.jpg",
           "name": "photo-64.jpg",
           "label": "Yamaha Audit · Mr. Akutagawa Shin-san",
           "w": 959,
@@ -1367,7 +971,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-16/photo-65.jpg",
+          "src": "assets/images/slide-17/photo-65.jpg",
           "name": "photo-65.jpg",
           "label": "Yamaha Audit · Process Inspection",
           "w": 960,
@@ -1378,7 +982,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-16/photo-66.jpg",
+          "src": "assets/images/slide-17/photo-66.jpg",
           "name": "photo-66.jpg",
           "label": "Yamaha Audit · Line Review",
           "w": 1062,
@@ -1389,7 +993,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-16/photo-67.jpg",
+          "src": "assets/images/slide-17/photo-67.jpg",
           "name": "photo-67.jpg",
           "label": "Yamaha Audit · Closing Review",
           "w": 691,
@@ -1402,11 +1006,11 @@
       ]
     },
     {
-      "folder": "slide-17",
+      "folder": "slide-18",
       "title": "SAFETY, LEARNING & CONTINUOUS IMPROVEMENT",
-      "eyebrow": "SLIDE 17 · GROUP SAFETY INITIATIVES",
+      "eyebrow": "SLIDE 18 · GROUP SAFETY INITIATIVES",
       "type": "info-gallery",
-      "duration": 38.74,
+      "duration": 35.45,
       "text": "De-risking lines, 3rd-party safety audits, higher safety budget, GCEO/ED reviews, Gemba training by Sawamura San, Spark Minda Safety Manual aur preventive fire checks par focus raha.",
       "highlights": [
         {
@@ -1427,18 +1031,7 @@
       ],
       "photos": [
         {
-          "src": "assets/images/slide-17/photo-28.jpg",
-          "name": "photo-28.jpg",
-          "label": "Plant Policy & Information Gallery",
-          "w": 1280,
-          "h": 960,
-          "ratio": 1.3333,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-17/photo-45.jpg",
+          "src": "assets/images/slide-18/photo-45.jpg",
           "name": "photo-45.jpg",
           "label": "Dedicated Testing Laboratory",
           "w": 333,
@@ -1449,18 +1042,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-17/photo-46.jpg",
-          "name": "photo-46.jpg",
-          "label": "War Room & Engineering Office",
-          "w": 333,
-          "h": 250,
-          "ratio": 1.332,
-          "portrait": false,
-          "panorama": false,
-          "doc": false
-        },
-        {
-          "src": "assets/images/slide-17/photo-47.jpg",
+          "src": "assets/images/slide-18/photo-47.jpg",
           "name": "photo-47.jpg",
           "label": "Safety & Gemba Training Room",
           "w": 333,
@@ -1473,15 +1055,15 @@
       ]
     },
     {
-      "folder": "slide-18",
+      "folder": "slide-19",
       "title": "TEAM APPRECIATION & 38 EXTERNAL AWARDS",
-      "eyebrow": "SLIDE 18 · HOD APPRECIATION · EXCELLENCE",
+      "eyebrow": "SLIDE 19 · HOD APPRECIATION · EXCELLENCE",
       "type": "awards-mixed",
-      "duration": 24.75,
+      "duration": 25.05,
       "text": "Business Head Mr. Mahender Singh Bhati Ji ne sabhi HODs ko appreciate kiya. Humari organisation ko ab tak 38 external awards mil chuke hain — team dedication aur trust ka result.",
       "photos": [
         {
-          "src": "assets/images/slide-18/photo-68.jpg",
+          "src": "assets/images/slide-19/photo-68.jpg",
           "name": "photo-68.jpg",
           "label": "Business Head & HOD Meeting",
           "w": 967,
@@ -1492,7 +1074,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-18/photo-69.jpg",
+          "src": "assets/images/slide-19/photo-69.jpg",
           "name": "photo-69.jpg",
           "label": "Leadership Recognition Session",
           "w": 828,
@@ -1503,7 +1085,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-18/photo-70.jpg",
+          "src": "assets/images/slide-19/photo-70.jpg",
           "name": "photo-70.jpg",
           "label": "Team Appreciation",
           "w": 1080,
@@ -1514,9 +1096,9 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-18/photo-71.jpg",
+          "src": "assets/images/slide-19/photo-71.jpg",
           "name": "photo-71.jpg",
-          "label": "Celebrating Our Team",
+          "label": "Celebrating Our People",
           "w": 1280,
           "h": 855,
           "ratio": 1.4971,
@@ -1525,7 +1107,7 @@
           "doc": false
         },
         {
-          "src": "assets/images/slide-18/photo-76.jpg",
+          "src": "assets/images/slide-19/photo-76.jpg",
           "name": "photo-76.jpg",
           "label": "Suzuki · Best Localization (VA-VE) 2026",
           "w": 1127,
@@ -1536,7 +1118,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-78.jpg",
+          "src": "assets/images/slide-19/photo-78.jpg",
           "name": "photo-78.jpg",
           "label": "Mahindra · Supplier Excellence F25/F26",
           "w": 1141,
@@ -1547,7 +1129,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-81.jpg",
+          "src": "assets/images/slide-19/photo-81.jpg",
           "name": "photo-81.jpg",
           "label": "Ather · Valued Partnership Award 2026",
           "w": 1500,
@@ -1558,7 +1140,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-82.jpg",
+          "src": "assets/images/slide-19/photo-82.jpg",
           "name": "photo-82.jpg",
           "label": "CII National 5S · Silver Award 2026",
           "w": 1274,
@@ -1569,7 +1151,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-83.jpg",
+          "src": "assets/images/slide-19/photo-83.jpg",
           "name": "photo-83.jpg",
           "label": "ACMA Quality Circle · 3rd Position 2026",
           "w": 1282,
@@ -1580,7 +1162,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-86.jpg",
+          "src": "assets/images/slide-19/photo-86.jpg",
           "name": "photo-86.jpg",
           "label": "GASE Kaizen Maturity · Platinum 2026",
           "w": 1451,
@@ -1591,7 +1173,7 @@
           "doc": true
         },
         {
-          "src": "assets/images/slide-18/photo-88.jpg",
+          "src": "assets/images/slide-19/photo-88.jpg",
           "name": "photo-88.jpg",
           "label": "CII Champions Trophy · 3 Star 2026",
           "w": 1415,
@@ -1604,20 +1186,20 @@
       ]
     },
     {
-      "folder": "slide-19",
+      "folder": "slide-20",
       "title": "AGNI: THE GREAT TEACHER",
-      "eyebrow": "SLIDE 19 · CLOSING POEM & REFLECTION",
+      "eyebrow": "SLIDE 20 · CLOSING POEM & REFLECTION",
       "type": "poetry",
-      "duration": 52.02,
+      "duration": 48.11,
       "text": "अग्नि एक महान शिक्षक है। सभ्यताओं के इतिहास में, अग्नि सदैव परिवर्तन का प्रतीक रही है। अग्नि उस नए निर्माण के लिए स्थान तैयार करती है, जो जन्म लेने वाला है।",
       "photos": []
     },
     {
-      "folder": "slide-20",
+      "folder": "slide-21",
       "title": "STRONGER TOGETHER. MOVING FORWARD.",
-      "eyebrow": "SLIDE 20 · SPARK MINDA · THANK YOU",
+      "eyebrow": "SLIDE 21 · SPARK MINDA · THANK YOU",
       "type": "finale",
-      "duration": 4.69,
+      "duration": 4.7,
       "text": "Spark Minda. Stronger Together. Moving Forward. Thank You.",
       "photos": []
     }
